@@ -15,7 +15,8 @@ const TYPES = [
 	'board-esp32-c3-supermini',
 	'board-esp32-p4-function-ev',
 	'board-seeed-xiao-esp32c6',
-	'board-seeed-xiao-rp2040'
+	'board-seeed-xiao-rp2040',
+	'board-stc89c52'
 ];
 
 describe('redrawn boards', () => {
@@ -30,13 +31,14 @@ describe('redrawn boards', () => {
 			const gold = (tag: string) => tag.includes('fill="#cba552"') || tag.includes('fill:#cba552');
 			for (const match of text.matchAll(/<rect\b[^>]*>/g)) {
 				if (!gold(match[0])) continue;
-				if (!match[0].includes('rx="4.6"')) continue;
 				const numbers = Object.fromEntries(
 					[...match[0].matchAll(/(?:^|\s)(x|y|width|height)="([-\d.]+)"/g)].map((m) => [
 						m[1],
 						Number(m[2])
 					])
 				);
+				// A pad is a small tag; the package body and its shadow are not.
+				if (!(numbers.width <= 40 && numbers.height <= 40)) continue;
 				pads.push({ x: numbers.x + numbers.width / 2, y: numbers.y + numbers.height / 2 });
 			}
 			// Drawings that came with their own pads keep them as rounded paths, so
