@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="-79.5 -99 159 198" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M64.1,-82.7C67.411,-82.7 70.1,-80.011 70.1,-76.7L70.1,76.7C70.1,80.011 67.411,82.7 64.1,82.7L-64.1,82.7C-67.411,82.7 -70.1,80.011 -70.1,76.7L-70.1,-76.7C-70.1,-80.011 -67.411,-82.7 -64.1,-82.7L64.1,-82.7Z" style="fill:url(#_Linear1);stroke:rgb(7,9,10);stroke-width:1.2px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M63.1,-79.7C65.308,-79.7 67.1,-77.908 67.1,-75.7L67.1,75.7C67.1,77.908 65.308,79.7 63.1,79.7L-63.1,79.7C-65.308,79.7 -67.1,77.908 -67.1,75.7L-67.1,-75.7C-67.1,-77.908 -65.308,-79.7 -63.1,-79.7L63.1,-79.7Z" style="fill:none;stroke:rgb(89,99,106);stroke-opacity:0.35;stroke-width:0.4px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M15,-58C16.104,-58 17,-57.104 17,-56L17,-26C17,-24.896 16.104,-24 15,-24L-15,-24C-16.104,-24 -17,-24.896 -17,-26L-17,-56C-17,-57.104 -16.104,-58 -15,-58L15,-58Z" style="fill:rgb(35,40,44);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,51.8)">
+        <text x="-9.034px" y="0px" style="font-family:'Helvetica';font-size:5px;fill:rgb(216,212,200);">RP2040</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M10,-16C10.552,-16 11,-15.552 11,-15L11,-4C11,-3.448 10.552,-3 10,-3L-10,-3C-10.552,-3 -11,-3.448 -11,-4L-11,-15C-11,-15.552 -10.552,-16 -10,-16L10,-16Z" style="fill:rgb(42,48,52);stroke:rgb(102,111,117);stroke-width:0.4px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,79.376416,84.3)">
+        <text x="-6.769px" y="0px" style="font-family:'Helvetica';font-size:4.2px;fill:rgb(216,212,200);">FLASH</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M29,64C30.656,64 32,65.344 32,67L32,95C32,96.656 30.656,98 29,98L-29,98C-30.656,98 -32,96.656 -32,95L-32,67C-32,65.344 -30.656,64 -29,64L29,64Z" style="fill:url(#_Linear2);stroke:rgb(95,104,110);stroke-width:0.7px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,134.8)">
+        <text x="-17.587px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">XIAO RP2040</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,-65C-54.561,-65 -52.5,-62.939 -52.5,-60.4L-52.5,-59.6C-52.5,-57.061 -54.561,-55 -57.1,-55L-62.9,-55C-65.439,-55 -67.5,-57.061 -67.5,-59.6L-67.5,-60.4C-67.5,-62.939 -65.439,-65 -62.9,-65L-57.1,-65Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,32.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D0</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,-45C-54.561,-45 -52.5,-42.939 -52.5,-40.4L-52.5,-39.6C-52.5,-37.061 -54.561,-35 -57.1,-35L-62.9,-35C-65.439,-35 -67.5,-37.061 -67.5,-39.6L-67.5,-40.4C-67.5,-42.939 -65.439,-45 -62.9,-45L-57.1,-45Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,52.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D1</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,-25C-54.561,-25 -52.5,-22.939 -52.5,-20.4L-52.5,-19.6C-52.5,-17.061 -54.561,-15 -57.1,-15L-62.9,-15C-65.439,-15 -67.5,-17.061 -67.5,-19.6L-67.5,-20.4C-67.5,-22.939 -65.439,-25 -62.9,-25L-57.1,-25Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,72.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D2</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,-5C-54.561,-5 -52.5,-2.939 -52.5,-0.4L-52.5,0.4C-52.5,2.939 -54.561,5 -57.1,5L-62.9,5C-65.439,5 -67.5,2.939 -67.5,0.4L-67.5,-0.4C-67.5,-2.939 -65.439,-5 -62.9,-5L-57.1,-5Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,92.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,15C-54.561,15 -52.5,17.061 -52.5,19.6L-52.5,20.4C-52.5,22.939 -54.561,25 -57.1,25L-62.9,25C-65.439,25 -67.5,22.939 -67.5,20.4L-67.5,19.6C-67.5,17.061 -65.439,15 -62.9,15L-57.1,15Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,112.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D4</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,35C-54.561,35 -52.5,37.061 -52.5,39.6L-52.5,40.4C-52.5,42.939 -54.561,45 -57.1,45L-62.9,45C-65.439,45 -67.5,42.939 -67.5,40.4L-67.5,39.6C-67.5,37.061 -65.439,35 -62.9,35L-57.1,35Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,132.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D5</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M-57.1,55C-54.561,55 -52.5,57.061 -52.5,59.6L-52.5,60.4C-52.5,62.939 -54.561,65 -57.1,65L-62.9,65C-65.439,65 -67.5,62.939 -67.5,60.4L-67.5,59.6C-67.5,57.061 -65.439,55 -62.9,55L-57.1,55Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,34.9,152.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D6</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,-65C65.439,-65 67.5,-62.939 67.5,-60.4L67.5,-59.6C67.5,-57.061 65.439,-55 62.9,-55L57.1,-55C54.561,-55 52.5,-57.061 52.5,-59.6L52.5,-60.4C52.5,-62.939 54.561,-65 57.1,-65L62.9,-65Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,32.8)">
+        <text x="-3.425px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">5V</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,-45C65.439,-45 67.5,-42.939 67.5,-40.4L67.5,-39.6C67.5,-37.061 65.439,-35 62.9,-35L57.1,-35C54.561,-35 52.5,-37.061 52.5,-39.6L52.5,-40.4C52.5,-42.939 54.561,-45 57.1,-45L62.9,-45Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,52.8)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,-25C65.439,-25 67.5,-22.939 67.5,-20.4L67.5,-19.6C67.5,-17.061 65.439,-15 62.9,-15L57.1,-15C54.561,-15 52.5,-17.061 52.5,-19.6L52.5,-20.4C52.5,-22.939 54.561,-25 57.1,-25L62.9,-25Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,72.8)">
+        <text x="-4.982px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">3V3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,-5C65.439,-5 67.5,-2.939 67.5,-0.4L67.5,0.4C67.5,2.939 65.439,5 62.9,5L57.1,5C54.561,5 52.5,2.939 52.5,0.4L52.5,-0.4C52.5,-2.939 54.561,-5 57.1,-5L62.9,-5Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,92.8)">
+        <text x="-5.137px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D10</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,15C65.439,15 67.5,17.061 67.5,19.6L67.5,20.4C67.5,22.939 65.439,25 62.9,25L57.1,25C54.561,25 52.5,22.939 52.5,20.4L52.5,19.6C52.5,17.061 54.561,15 57.1,15L62.9,15Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,112.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D9</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,35C65.439,35 67.5,37.061 67.5,39.6L67.5,40.4C67.5,42.939 65.439,45 62.9,45L57.1,45C54.561,45 52.5,42.939 52.5,40.4L52.5,39.6C52.5,37.061 54.561,35 57.1,35L62.9,35Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,132.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D8</text>
+    </g>
+    <g transform="matrix(1,0,0,1,79.4,92.8)">
+        <path d="M62.9,55C65.439,55 67.5,57.061 67.5,59.6L67.5,60.4C67.5,62.939 65.439,65 62.9,65L57.1,65C54.561,65 52.5,62.939 52.5,60.4L52.5,59.6C52.5,57.061 54.561,55 57.1,55L62.9,55Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,127.9,152.8)">
+        <text x="-3.579px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">D7</text>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,330.8,-330.8,0,-70.1,-248.1)"><stop offset="0" style="stop-color:rgb(34,41,45);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(20,26,29);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,68,-68,0,-32,30)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>

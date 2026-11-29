@@ -1,121 +1,328 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-103.0 -259.0 206.0 467.0">
-	<defs>
-		<linearGradient id="pcb" x1="0" y1="-203.9" x2="0" y2="203.9" gradientUnits="userSpaceOnUse">
-			<stop offset="0" stop-color="#22292d"/><stop offset="1" stop-color="#141a1d"/>
-		</linearGradient>
-		<linearGradient id="can" x1="0" y1="-233.9" x2="0" y2="-113.9" gradientUnits="userSpaceOnUse">
-			<stop offset="0" stop-color="#c9ced2"/><stop offset="0.55" stop-color="#a7aeb3"/><stop offset="1" stop-color="#8f979d"/>
-		</linearGradient>
-		<linearGradient id="usb" x1="0" y1="143.9" x2="0" y2="203.9" gradientUnits="userSpaceOnUse">
-			<stop offset="0" stop-color="#d7dbde"/><stop offset="1" stop-color="#9aa2a8"/>
-		</linearGradient>
-	</defs>
-	<rect x="-100.00" y="-203.94" width="200.00" height="407.87" rx="8" fill="url(#pcb)" stroke="#07090a" stroke-width="1.2"/>
-	<rect x="-97.00" y="-200.94" width="194.00" height="401.87" rx="6" fill="none" stroke="#59636a" stroke-width="0.4" opacity="0.35"/>
-	<rect x="-70.87" y="-253.94" width="141.73" height="52.00" fill="#151a1c" stroke="#3b4348" stroke-width="0.5"/>
-	<path d="M -64.9 -228.9 L -56.9 -222.9 L -48.9 -234.9 L -40.9 -222.9 L -32.9 -234.9 L -24.9 -222.9 L -16.9 -234.9 L -8.9 -222.9 L -0.9 -234.9 L 7.1 -222.9 L 15.1 -234.9 L 23.1 -222.9" fill="none" stroke="#c9a24c" stroke-width="1.1" opacity="0.7"/>
-	<rect x="-70.87" y="-203.94" width="141.73" height="122.05" fill="url(#can)" stroke="#3b4348" stroke-width="0.5"/>
-	<rect x="-66.87" y="-199.94" width="133.73" height="114.05" fill="none" stroke="#7d858b" stroke-width="0.4"/>
-	<rect x="-75.87" y="-202.54" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-202.54" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-193.61" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-193.61" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-184.68" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-184.68" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-175.76" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-175.76" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-166.83" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-166.83" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-157.90" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-157.90" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-148.98" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-148.98" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-140.05" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-140.05" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-131.12" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-131.12" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-122.20" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-122.20" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-113.27" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-113.27" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-104.34" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-104.34" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-95.42" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-95.42" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-75.87" y="-86.49" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="70.87" y="-86.49" width="5" height="3.2" fill="#c9a24c"/>
-	<rect x="-97.50" y="-196.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-191.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -191.54)">3V3</text>
-	<rect x="-97.50" y="-176.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-171.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -171.54)">RST</text>
-	<rect x="-97.50" y="-156.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-151.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -151.54)">4</text>
-	<rect x="-97.50" y="-136.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-131.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -131.54)">5</text>
-	<rect x="-97.50" y="-116.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-111.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -111.54)">6</text>
-	<rect x="-97.50" y="-96.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-91.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -91.54)">7</text>
-	<rect x="-97.50" y="-76.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-71.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -71.54)">0</text>
-	<rect x="-97.50" y="-56.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-51.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -51.54)">1</text>
-	<rect x="-97.50" y="-36.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-31.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -31.54)">8</text>
-	<rect x="-97.50" y="-16.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="-11.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 -11.54)">10</text>
-	<rect x="-97.50" y="3.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="8.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 8.46)">11</text>
-	<rect x="-97.50" y="23.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="28.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 28.46)">2</text>
-	<rect x="-97.50" y="43.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="48.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 48.46)">3</text>
-	<rect x="-97.50" y="63.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="68.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 68.46)">5V</text>
-	<rect x="-97.50" y="83.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="88.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 88.46)">G</text>
-	<rect x="-97.50" y="103.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-79.20" y="108.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -79.20 108.46)">NC</text>
-	<rect x="82.50" y="-196.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-191.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -191.54)">G</text>
-	<rect x="82.50" y="-176.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-171.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -171.54)">TX</text>
-	<rect x="82.50" y="-156.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-151.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -151.54)">RX</text>
-	<rect x="82.50" y="-136.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-131.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -131.54)">15</text>
-	<rect x="82.50" y="-116.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-111.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -111.54)">23</text>
-	<rect x="82.50" y="-96.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-91.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -91.54)">22</text>
-	<rect x="82.50" y="-76.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-71.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -71.54)">21</text>
-	<rect x="82.50" y="-56.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-51.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -51.54)">20</text>
-	<rect x="82.50" y="-36.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-31.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -31.54)">19</text>
-	<rect x="82.50" y="-16.54" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="-11.54" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 -11.54)">18</text>
-	<rect x="82.50" y="3.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="8.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 8.46)">9</text>
-	<rect x="82.50" y="23.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="28.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 28.46)">G</text>
-	<rect x="82.50" y="43.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="48.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 48.46)">13</text>
-	<rect x="82.50" y="63.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="68.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 68.46)">12</text>
-	<rect x="82.50" y="83.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="88.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 88.46)">G</text>
-	<rect x="82.50" y="103.46" width="15" height="10" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="79.20" y="108.46" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 79.20 108.46)">NC</text>
-	<rect x="-35.20" y="148.06" width="70.39" height="57.87" rx="3" fill="url(#usb)" stroke="#5f686e" stroke-width="0.7"/>
-	<rect x="-32.20" y="151.06" width="64.39" height="51.87" rx="2" fill="#2c3236"/>
-	<rect x="-52.94" y="68.89" width="24" height="26" rx="3" fill="#343a3e" stroke="#666f75" stroke-width="0.6"/>
-	<circle cx="-40.94" cy="81.89" r="7" fill="url(#usb)" stroke="#5f686e" stroke-width="0.6"/>
-	<text x="-40.94" y="63.89" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle">RESET</text>
-	<rect x="28.94" y="68.89" width="24" height="26" rx="3" fill="#343a3e" stroke="#666f75" stroke-width="0.6"/>
-	<circle cx="40.94" cy="81.89" r="7" fill="url(#usb)" stroke="#5f686e" stroke-width="0.6"/>
-	<text x="40.94" y="63.89" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.4" text-anchor="middle">BOOT</text>
-	<rect x="-74.87" y="48.91" width="8" height="14" rx="2" fill="#2a3034" stroke="#6b747a" stroke-width="0.5"/>
-	<text x="0" y="20.00" fill="#8d969c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" opacity="0.8">ESP32-C6-DevKitC-1</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="-103 -233.5 206 467" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92,-203.94C96.415,-203.94 100,-200.355 100,-195.94L100,195.93C100,200.345 96.415,203.93 92,203.93L-92,203.93C-96.415,203.93 -100,200.345 -100,195.93L-100,-195.94C-100,-200.355 -96.415,-203.94 -92,-203.94L92,-203.94Z" style="fill:url(#_Linear1);stroke:rgb(7,9,10);stroke-width:1.2px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M91,-200.94C94.311,-200.94 97,-198.251 97,-194.94L97,194.93C97,198.241 94.311,200.93 91,200.93L-91,200.93C-94.311,200.93 -97,198.241 -97,194.93L-97,-194.94C-97,-198.251 -94.311,-200.94 -91,-200.94L91,-200.94Z" style="fill:none;stroke:rgb(89,99,106);stroke-opacity:0.35;stroke-width:0.4px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,19.5,0)">
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-70.87" y="-253.94" width="141.73" height="52" style="fill:rgb(21,26,28);stroke:rgb(59,67,72);stroke-width:0.5px;"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-70.87" y="-203.94" width="141.73" height="122.05" style="fill:url(#_Linear2);stroke:rgb(59,67,72);stroke-width:0.5px;"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-66.87" y="-199.94" width="133.73" height="114.05" style="fill:none;stroke:rgb(125,133,139);stroke-width:0.4px;"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-202.54" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-202.54" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-193.61" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-193.61" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-184.68" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-184.68" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-175.76" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-175.76" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-166.83" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-166.83" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-157.9" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-157.9" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-148.98" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-148.98" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-140.05" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-140.05" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-131.12" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-131.12" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-122.2" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-122.2" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-113.27" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-113.27" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-104.34" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-104.34" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-95.42" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-95.42" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="-75.87" y="-86.49" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+        <g transform="matrix(0.742981,0,0,1,83.5,259)">
+            <rect x="70.87" y="-86.49" width="5" height="3.2" style="fill:rgb(201,162,76);"/>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-196.54C-84.561,-196.54 -82.5,-194.479 -82.5,-191.94L-82.5,-191.14C-82.5,-188.601 -84.561,-186.54 -87.1,-186.54L-92.9,-186.54C-95.439,-186.54 -97.5,-188.601 -97.5,-191.14L-97.5,-191.94C-97.5,-194.479 -95.439,-196.54 -92.9,-196.54L-87.1,-196.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,67.46)">
+        <text x="-5.694px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">3V3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-176.54C-84.561,-176.54 -82.5,-174.479 -82.5,-171.94L-82.5,-171.14C-82.5,-168.601 -84.561,-166.54 -87.1,-166.54L-92.9,-166.54C-95.439,-166.54 -97.5,-168.601 -97.5,-171.14L-97.5,-171.94C-97.5,-174.479 -95.439,-176.54 -92.9,-176.54L-87.1,-176.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,87.46)">
+        <text x="-6.4px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">RST</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-156.54C-84.561,-156.54 -82.5,-154.479 -82.5,-151.94L-82.5,-151.14C-82.5,-148.601 -84.561,-146.54 -87.1,-146.54L-92.9,-146.54C-95.439,-146.54 -97.5,-148.601 -97.5,-151.14L-97.5,-151.94C-97.5,-154.479 -95.439,-156.54 -92.9,-156.54L-87.1,-156.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,107.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">4</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-136.54C-84.561,-136.54 -82.5,-134.479 -82.5,-131.94L-82.5,-131.14C-82.5,-128.601 -84.561,-126.54 -87.1,-126.54L-92.9,-126.54C-95.439,-126.54 -97.5,-128.601 -97.5,-131.14L-97.5,-131.94C-97.5,-134.479 -95.439,-136.54 -92.9,-136.54L-87.1,-136.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,127.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">5</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-116.54C-84.561,-116.54 -82.5,-114.479 -82.5,-111.94L-82.5,-111.14C-82.5,-108.601 -84.561,-106.54 -87.1,-106.54L-92.9,-106.54C-95.439,-106.54 -97.5,-108.601 -97.5,-111.14L-97.5,-111.94C-97.5,-114.479 -95.439,-116.54 -92.9,-116.54L-87.1,-116.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,147.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">6</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-96.54C-84.561,-96.54 -82.5,-94.479 -82.5,-91.94L-82.5,-91.14C-82.5,-88.601 -84.561,-86.54 -87.1,-86.54L-92.9,-86.54C-95.439,-86.54 -97.5,-88.601 -97.5,-91.14L-97.5,-91.94C-97.5,-94.479 -95.439,-96.54 -92.9,-96.54L-87.1,-96.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,167.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">7</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-76.54C-84.561,-76.54 -82.5,-74.479 -82.5,-71.94L-82.5,-71.14C-82.5,-68.601 -84.561,-66.54 -87.1,-66.54L-92.9,-66.54C-95.439,-66.54 -97.5,-68.601 -97.5,-71.14L-97.5,-71.94C-97.5,-74.479 -95.439,-76.54 -92.9,-76.54L-87.1,-76.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,187.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">0</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-56.54C-84.561,-56.54 -82.5,-54.479 -82.5,-51.94L-82.5,-51.14C-82.5,-48.601 -84.561,-46.54 -87.1,-46.54L-92.9,-46.54C-95.439,-46.54 -97.5,-48.601 -97.5,-51.14L-97.5,-51.94C-97.5,-54.479 -95.439,-56.54 -92.9,-56.54L-87.1,-56.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,207.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">1</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-36.54C-84.561,-36.54 -82.5,-34.479 -82.5,-31.94L-82.5,-31.14C-82.5,-28.601 -84.561,-26.54 -87.1,-26.54L-92.9,-26.54C-95.439,-26.54 -97.5,-28.601 -97.5,-31.14L-97.5,-31.94C-97.5,-34.479 -95.439,-36.54 -92.9,-36.54L-87.1,-36.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,227.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">8</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,-16.54C-84.561,-16.54 -82.5,-14.479 -82.5,-11.94L-82.5,-11.14C-82.5,-8.601 -84.561,-6.54 -87.1,-6.54L-92.9,-6.54C-95.439,-6.54 -97.5,-8.601 -97.5,-11.14L-97.5,-11.94C-97.5,-14.479 -95.439,-16.54 -92.9,-16.54L-87.1,-16.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,247.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">10</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,3.46C-84.561,3.46 -82.5,5.521 -82.5,8.06L-82.5,8.86C-82.5,11.399 -84.561,13.46 -87.1,13.46L-92.9,13.46C-95.439,13.46 -97.5,11.399 -97.5,8.86L-97.5,8.06C-97.5,5.521 -95.439,3.46 -92.9,3.46L-87.1,3.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,267.46)">
+        <text x="-3.323px" y="0px" style="font-family:'Helvetica';font-size:6.4px;letter-spacing:-0.47px;fill:rgb(216,212,200);">1<tspan style="letter-spacing:0.47px">1</tspan></text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,23.46C-84.561,23.46 -82.5,25.521 -82.5,28.06L-82.5,28.86C-82.5,31.399 -84.561,33.46 -87.1,33.46L-92.9,33.46C-95.439,33.46 -97.5,31.399 -97.5,28.86L-97.5,28.06C-97.5,25.521 -95.439,23.46 -92.9,23.46L-87.1,23.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,287.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">2</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,43.46C-84.561,43.46 -82.5,45.521 -82.5,48.06L-82.5,48.86C-82.5,51.399 -84.561,53.46 -87.1,53.46L-92.9,53.46C-95.439,53.46 -97.5,51.399 -97.5,48.86L-97.5,48.06C-97.5,45.521 -95.439,43.46 -92.9,43.46L-87.1,43.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,307.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,63.46C-84.561,63.46 -82.5,65.521 -82.5,68.06L-82.5,68.86C-82.5,71.399 -84.561,73.46 -87.1,73.46L-92.9,73.46C-95.439,73.46 -97.5,71.399 -97.5,68.86L-97.5,68.06C-97.5,65.521 -95.439,63.46 -92.9,63.46L-87.1,63.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,327.46)">
+        <text x="-3.914px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">5V</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,83.46C-84.561,83.46 -82.5,85.521 -82.5,88.06L-82.5,88.86C-82.5,91.399 -84.561,93.46 -87.1,93.46L-92.9,93.46C-95.439,93.46 -97.5,91.399 -97.5,88.86L-97.5,88.06C-97.5,85.521 -95.439,83.46 -92.9,83.46L-87.1,83.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,347.46)">
+        <text x="-2.489px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-87.1,103.46C-84.561,103.46 -82.5,105.521 -82.5,108.06L-82.5,108.86C-82.5,111.399 -84.561,113.46 -87.1,113.46L-92.9,113.46C-95.439,113.46 -97.5,111.399 -97.5,108.86L-97.5,108.06C-97.5,105.521 -95.439,103.46 -92.9,103.46L-87.1,103.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,29.8,367.46)">
+        <text x="-4.622px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">NC</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-196.54C95.439,-196.54 97.5,-194.479 97.5,-191.94L97.5,-191.14C97.5,-188.601 95.439,-186.54 92.9,-186.54L87.1,-186.54C84.561,-186.54 82.5,-188.601 82.5,-191.14L82.5,-191.94C82.5,-194.479 84.561,-196.54 87.1,-196.54L92.9,-196.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,67.46)">
+        <text x="-2.489px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-176.54C95.439,-176.54 97.5,-174.479 97.5,-171.94L97.5,-171.14C97.5,-168.601 95.439,-166.54 92.9,-166.54L87.1,-166.54C84.561,-166.54 82.5,-168.601 82.5,-171.14L82.5,-171.94C82.5,-174.479 84.561,-176.54 87.1,-176.54L92.9,-176.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,87.46)">
+        <text x="-4.089px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">TX</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-156.54C95.439,-156.54 97.5,-154.479 97.5,-151.94L97.5,-151.14C97.5,-148.601 95.439,-146.54 92.9,-146.54L87.1,-146.54C84.561,-146.54 82.5,-148.601 82.5,-151.14L82.5,-151.94C82.5,-154.479 84.561,-156.54 87.1,-156.54L92.9,-156.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,107.46)">
+        <text x="-4.445px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">RX</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-136.54C95.439,-136.54 97.5,-134.479 97.5,-131.94L97.5,-131.14C97.5,-128.601 95.439,-126.54 92.9,-126.54L87.1,-126.54C84.561,-126.54 82.5,-128.601 82.5,-131.14L82.5,-131.94C82.5,-134.479 84.561,-136.54 87.1,-136.54L92.9,-136.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,127.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">15</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-116.54C95.439,-116.54 97.5,-114.479 97.5,-111.94L97.5,-111.14C97.5,-108.601 95.439,-106.54 92.9,-106.54L87.1,-106.54C84.561,-106.54 82.5,-108.601 82.5,-111.14L82.5,-111.94C82.5,-114.479 84.561,-116.54 87.1,-116.54L92.9,-116.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,147.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">23</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-96.54C95.439,-96.54 97.5,-94.479 97.5,-91.94L97.5,-91.14C97.5,-88.601 95.439,-86.54 92.9,-86.54L87.1,-86.54C84.561,-86.54 82.5,-88.601 82.5,-91.14L82.5,-91.94C82.5,-94.479 84.561,-96.54 87.1,-96.54L92.9,-96.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,167.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">22</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-76.54C95.439,-76.54 97.5,-74.479 97.5,-71.94L97.5,-71.14C97.5,-68.601 95.439,-66.54 92.9,-66.54L87.1,-66.54C84.561,-66.54 82.5,-68.601 82.5,-71.14L82.5,-71.94C82.5,-74.479 84.561,-76.54 87.1,-76.54L92.9,-76.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,187.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">21</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-56.54C95.439,-56.54 97.5,-54.479 97.5,-51.94L97.5,-51.14C97.5,-48.601 95.439,-46.54 92.9,-46.54L87.1,-46.54C84.561,-46.54 82.5,-48.601 82.5,-51.14L82.5,-51.94C82.5,-54.479 84.561,-56.54 87.1,-56.54L92.9,-56.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,207.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">20</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-36.54C95.439,-36.54 97.5,-34.479 97.5,-31.94L97.5,-31.14C97.5,-28.601 95.439,-26.54 92.9,-26.54L87.1,-26.54C84.561,-26.54 82.5,-28.601 82.5,-31.14L82.5,-31.94C82.5,-34.479 84.561,-36.54 87.1,-36.54L92.9,-36.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,227.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">19</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,-16.54C95.439,-16.54 97.5,-14.479 97.5,-11.94L97.5,-11.14C97.5,-8.601 95.439,-6.54 92.9,-6.54L87.1,-6.54C84.561,-6.54 82.5,-8.601 82.5,-11.14L82.5,-11.94C82.5,-14.479 84.561,-16.54 87.1,-16.54L92.9,-16.54Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,247.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">18</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,3.46C95.439,3.46 97.5,5.521 97.5,8.06L97.5,8.86C97.5,11.399 95.439,13.46 92.9,13.46L87.1,13.46C84.561,13.46 82.5,11.399 82.5,8.86L82.5,8.06C82.5,5.521 84.561,3.46 87.1,3.46L92.9,3.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,267.46)">
+        <text x="-1.78px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">9</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,23.46C95.439,23.46 97.5,25.521 97.5,28.06L97.5,28.86C97.5,31.399 95.439,33.46 92.9,33.46L87.1,33.46C84.561,33.46 82.5,31.399 82.5,28.86L82.5,28.06C82.5,25.521 84.561,23.46 87.1,23.46L92.9,23.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,287.46)">
+        <text x="-2.489px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,43.46C95.439,43.46 97.5,45.521 97.5,48.06L97.5,48.86C97.5,51.399 95.439,53.46 92.9,53.46L87.1,53.46C84.561,53.46 82.5,51.399 82.5,48.86L82.5,48.06C82.5,45.521 84.561,43.46 87.1,43.46L92.9,43.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,307.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">13</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,63.46C95.439,63.46 97.5,65.521 97.5,68.06L97.5,68.86C97.5,71.399 95.439,73.46 92.9,73.46L87.1,73.46C84.561,73.46 82.5,71.399 82.5,68.86L82.5,68.06C82.5,65.521 84.561,63.46 87.1,63.46L92.9,63.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,327.46)">
+        <text x="-3.559px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">12</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,83.46C95.439,83.46 97.5,85.521 97.5,88.06L97.5,88.86C97.5,91.399 95.439,93.46 92.9,93.46L87.1,93.46C84.561,93.46 82.5,91.399 82.5,88.86L82.5,88.06C82.5,85.521 84.561,83.46 87.1,83.46L92.9,83.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,347.46)">
+        <text x="-2.489px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M92.9,103.46C95.439,103.46 97.5,105.521 97.5,108.06L97.5,108.86C97.5,111.399 95.439,113.46 92.9,113.46L87.1,113.46C84.561,113.46 82.5,111.399 82.5,108.86L82.5,108.06C82.5,105.521 84.561,103.46 87.1,103.46L92.9,103.46Z" style="fill:rgb(203,165,82);stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,182.2,367.46)">
+        <text x="-4.622px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">NC</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M32.19,148.06C33.846,148.06 35.19,149.404 35.19,151.06L35.19,202.93C35.19,204.586 33.846,205.93 32.19,205.93L-32.2,205.93C-33.856,205.93 -35.2,204.586 -35.2,202.93L-35.2,151.06C-35.2,149.404 -33.856,148.06 -32.2,148.06L32.19,148.06Z" style="fill:url(#_Linear3);stroke:rgb(95,104,110);stroke-width:0.7px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M-31.94,68.89C-30.284,68.89 -28.94,70.234 -28.94,71.89L-28.94,91.89C-28.94,93.546 -30.284,94.89 -31.94,94.89L-49.94,94.89C-51.596,94.89 -52.94,93.546 -52.94,91.89L-52.94,71.89C-52.94,70.234 -51.596,68.89 -49.94,68.89L-31.94,68.89Z" style="fill:rgb(52,58,62);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <circle cx="-40.94" cy="81.89" r="7" style="fill:url(#_Linear4);stroke:rgb(95,104,110);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,62.06,322.89)">
+        <text x="-10.669px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">RESET</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <path d="M49.94,68.89C51.596,68.89 52.94,70.234 52.94,71.89L52.94,91.89C52.94,93.546 51.596,94.89 49.94,94.89L31.94,94.89C30.284,94.89 28.94,93.546 28.94,91.89L28.94,71.89C28.94,70.234 30.284,68.89 31.94,68.89L49.94,68.89Z" style="fill:rgb(52,58,62);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,103,259)">
+        <circle cx="40.94" cy="81.89" r="7" style="fill:url(#_Linear5);stroke:rgb(95,104,110);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,143.94,322.89)">
+        <text x="-9.067px" y="0px" style="font-family:'Helvetica';font-size:6.4px;fill:rgb(216,212,200);">BOOT</text>
+    </g>
+    <g transform="matrix(1,0,0,1,103,279)">
+        <text x="-57.686px" y="0px" style="font-family:'Helvetica';font-size:12px;fill:rgb(141,150,156);">ESP32-C6-DevKitC-1</text>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,407.8,-407.8,0,0,-203.9)"><stop offset="0" style="stop-color:rgb(34,41,45);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(20,26,29);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,120,-120,0,0,-233.9)"><stop offset="0" style="stop-color:rgb(201,206,210);stop-opacity:1"/><stop offset="0.55" style="stop-color:rgb(167,174,179);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(143,151,157);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,60,-60,0,0,143.9)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,60,-60,0,0,143.9)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear5" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,60,-60,0,0,143.9)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+    </defs>
 </svg>

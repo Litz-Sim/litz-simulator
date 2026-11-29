@@ -2,7 +2,7 @@
 
 Litz Breadboard is a browser-based breadboard editor built on the Litz simulation engine. The editing flow follows Wokwi, wires are strictly orthogonal like Fritzing, and the canvas layout takes cues from LCEDA (EasyEDA). You place boards and parts on a virtual breadboard, wire them up, and the editor derives the `diagram.json` that Litz consumes.
 
-Everything runs client-side. Simulation uses [`@litz-sim/litz`](https://www.npmjs.com/package/@litz-sim/litz) 0.9.1 compiled to WebAssembly: pressing Run boots one chip per board on the canvas, all chips share the same circuit, and serial output, LEDs, buttons, and seven-segment displays update live.
+Everything runs client-side. Simulation uses [`@litz-sim/litz`](https://www.npmjs.com/package/@litz-sim/litz) 0.11.0 compiled to WebAssembly: pressing Run boots one chip per board on the canvas, all chips share the same circuit, and serial output, LEDs, buttons, and seven-segment displays update live.
 
 ## Quick start
 
@@ -32,7 +32,7 @@ The canvas supports full-size (830-hole) and half-size (400-hole) breadboards. H
 
 The part library has about 175 entries: development boards, lights and displays, passives, switches and inputs, sensors, motors and drivers, logic ICs, communication and storage, and power. Part names, pins, and attributes are kept aligned with the Litz catalog.
 
-Supported boards include ESP32-C3/C6, ESP32-P4, ESP32-S31, Arduino Uno/Nano/Pro Mini, Raspberry Pi Pico, and the Litz RV32 reference board.
+Supported boards include ESP32-C3/C6, ESP32-P4, ESP32-S31, Arduino Uno/Nano/Pro Mini, Arduino Mega 2560, Arduino Leonardo, the ATtiny85 breakout, the CH32V003 breakout, Raspberry Pi Pico and Pico 2, the ESP32-C3 SuperMini, the Seeed XIAO ESP32C6 and RP2040, and the Litz RV32 reference board.
 
 ### Placing and moving
 
@@ -42,15 +42,19 @@ You can marquee-select, Shift-click to add to the selection, and drag a whole se
 
 ### Wiring
 
-The wire tool draws horizontal and vertical segments only. Wires run between part pins and breadboard holes, and the nine-color palette keeps a busy board readable.
+The wire tool draws horizontal and vertical segments only. Wires run between part pins and breadboard holes, and leave a pin at right angles before they turn.
 
-Dragging a wire segment moves its middle channel, which is stored as the `bend` value in the document. Wires that cross boards connect the boards into one shared net.
+A net wears one colour. A wire takes the colour of the net it joins, a new net takes a colour its neighbours on the same parts do not wear, and recolouring one wire recolours its whole net. Hovering a wire lights up its net and fades the rest.
+
+Dragging a wire moves its middle channel, which is stored as the `bend` value in the document. Wires that cross boards connect the boards into one shared net.
 
 ### Code panel
 
 The bottom Code tab embeds CodeMirror. The browser on the left lists each development board's storage, the volumes of every microSD card and W25Q flash in the circuit, and each board's flash dump, next to the project's own file. `diagram.json` is read-only and regenerated from the canvas on every change, so you can inspect exactly what the simulator receives.
 
 A board running MicroPython or CircuitPython shows its files as Python, with the entry file marked. Files can be added and deleted; they are stored in the document, not in the browser. Completion covers Python (`time`, `machine`, `board`, `microcontroller`) and identifiers already present in the document. The top edge of the bottom panel can be dragged to resize it.
+
+A board whose chip the editor can assemble also lists `program.asm`, in an assembly mode with completion for the chip's mnemonics and registers. The editor assembles it as you type and shows the byte count, or the first error with its line, under the source.
 
 A storage part's volume is a FAT filesystem the firmware mounts: files added or imported there are formatted onto the card when the session starts, and the files the firmware writes come back into the sidebar when it stops. Text files open in the editor; binary files can be downloaded. The `size` attribute on the part sets the capacity. A board's flash is read the same way after a run: selecting it shows the size and exports the raw image.
 
@@ -213,6 +217,8 @@ Every development board picks its own program in the inspector's Program section
 | MicroPython   | `main.py` on the board's storage                    | ESP32-C3 `micropython-esp32c3.bin`, ESP32-C6 `micropython-esp32c6.bin`, RP2040 `micropython-rp2040.bin` |
 | CircuitPython | `code.py` on the board's storage                    | ESP32-C3 `circuitpython-esp32c3.bin`                                                                    |
 
+The 8051 boards take neither: the editor assembles `program.asm` for them. A new file starts as a loop that toggles P1.0, and Run boots the assembled bytes. A source that does not assemble stops the run and names the line in the Log panel.
+
 The Python images and the Mask ROMs are not stored in git. `pnpm firmware` (also run by `pnpm dev` and `pnpm build`) downloads them from micropython.org, circuitpython.org and Espressif's `esp-rom-elfs` release, checks each SHA-256, and converts the RP2040 UF2 into the flat flash image the runner takes. The ESP32-C6 runs MicroPython only: CircuitPython enables BLE, which this engine models on the C3 alone. The RP2040 runs MicroPython only: CircuitPython's boot2 writes into ROM, which the RP2040 model refuses.
 
 A board with no matching built-in image needs an uploaded one. Uploads accept `.bin`, `.hex`, `.elf`, or `.uf2` and are cached in IndexedDB under a content hash; the document keeps only the file name and hash, so exporting a project does not embed megabytes of firmware. Files larger than the browser's storage quota fall back to the in-memory copy for the current tab. ESP32 boards that run a merged Python image also need a Mask ROM ELF; the packaged images pair one automatically.
@@ -247,7 +253,7 @@ A link can also live on a server, so the projects stay reachable while the lapto
 
 | Panel     | Purpose                                                                                                                                                                                      |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code      | Inspect the generated `diagram.json`.                                                                                                                                                        |
+| Code      | The generated `diagram.json`, board files, `program.asm`, and flash dumps.                                                                                                                   |
 | Serial    | Live terminal for one board at a time, with tabs to switch boards when the session has several. Keys go to the board as typed, and Enter sends LF, CR, or CRLF. The badge shows 115200 baud. |
 | Plot      | Plot up to four numeric channels parsed from the selected board's serial output.                                                                                                             |
 | Screen    | The circuit's whole-frame panels — OLED, TFT, e-paper, Nokia 5110, MAX7219 — at an integer zoom, with touch input for panels wired to an XPT2046.                                            |
@@ -265,7 +271,7 @@ A multimeter is a part, not a probe. Place one, wire its red `+` lead and black 
 
 ### Debugger
 
-The Debug panel works on every board whose core the engine can debug: the RISC-V ESP32 family and the ARMv6-M RP2040, plus any custom WebAssembly chip that answers the debug calls. Pick a board when the canvas has more than one, then step a single instruction or continue until a breakpoint or step budget is reached. The register file is labelled for the core (`x0`–`x31` on RISC-V, `r0`–`r12`, `sp` and `lr` on the RP2040), with a disassembly listing and hexadecimal memory.
+The Debug panel works on every board whose core the engine can debug: the RISC-V ESP32 family and CH32V003, and the ARMv6-M RP2040, plus any custom WebAssembly chip that answers the debug calls. Pick a board when the canvas has more than one, then step a single instruction or continue until a breakpoint or step budget is reached. The register file is labelled for the core (`x0`–`x31` on RISC-V, `r0`–`r12`, `sp` and `lr` on the RP2040), with a disassembly listing and hexadecimal memory.
 
 Click any disassembly line to toggle a breakpoint at its address; addresses can also be entered manually. Hitting a breakpoint while running pauses the session automatically. This debugger reads and writes machine state directly inside the browser and does not use the GDB protocol.
 
@@ -295,7 +301,7 @@ The inspector exposes device-specific controls and live state: distance for an H
 
 ## Limitations
 
-- Built-in native firmware exists only for ESP32-C3, ATmega328P, and RP2040. C6/P4/S31 boards need a matching `.bin`, and the Litz RV32 board needs a WebAssembly MCU component.
+- Built-in native firmware exists only for ESP32-C3, ATmega328P, and RP2040. C6/P4/S31 boards, the Mega 2560, the Leonardo, the ATtiny85, the CH32V003 and the Pico 2 (RP2350) need a matching image, and the Litz RV32 board needs a WebAssembly MCU component.
 - MicroPython on the RP2040 runs the entry file from the raw REPL rather than through a soft reset, so a program that returns leaves the interpreter in raw mode instead of at the friendly prompt.
 - Classic ESP32 and ESP32-S3 are Xtensa. The current WebAssembly build does not include those cores, so the part library omits both boards.
 - AVR boards have no debugger: the panel reports that the core cannot be debugged.

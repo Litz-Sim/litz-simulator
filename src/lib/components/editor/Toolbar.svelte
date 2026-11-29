@@ -15,12 +15,11 @@
 	const hasParts = $derived(doc.selected.some((s) => s.kind !== 'wire'));
 
 	function pickColor(value: string): void {
-		doc.wireColor = value;
 		if (selectedWire) doc.setWireColor(selectedWire.id, value);
 		paletteOpen = false;
 	}
 
-	const currentColor = $derived(selectedWire?.color ?? doc.wireColor);
+	const currentColor = $derived(selectedWire?.color ?? '');
 	const ghost =
 		'flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900 disabled:opacity-35 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-11';
 
@@ -142,7 +141,8 @@
 			title={m.wire_color()}
 			aria-haspopup="dialog"
 			aria-expanded={paletteOpen}
-			class="flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-2 text-[11px] text-stone-600 shadow-sm transition-colors hover:border-stone-400 hover:text-stone-900 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:px-3"
+			disabled={!selectedWire}
+			class="flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-2 text-[11px] text-stone-600 shadow-sm transition-colors enabled:hover:border-stone-400 enabled:hover:text-stone-900 disabled:opacity-40 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:px-3"
 			onclick={(event) => {
 				event.stopPropagation();
 				togglePalette(event);

@@ -1,160 +1,450 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-92.0 -222.0 184.0 452.0">
-	<defs>
-		<linearGradient id="pcb" x1="0" y1="-1" x2="0" y2="1">
-			<stop offset="0" stop-color="#22292d"/><stop offset="1" stop-color="#141a1d"/>
-		</linearGradient>
-		<linearGradient id="metal" x1="0" y1="-1" x2="0" y2="1">
-			<stop offset="0" stop-color="#d7dbde"/><stop offset="1" stop-color="#9aa2a8"/>
-		</linearGradient>
-	</defs>
-	<rect x="-82.68" y="-200.79" width="165.35" height="401.57" rx="6" fill="url(#pcb)" stroke="#07090a" stroke-width="1.2"/>
-	<rect x="-79.68" y="-197.79" width="159.35" height="395.57" rx="4" fill="none" stroke="#59636a" stroke-width="0.4" opacity="0.35"/>
-	<rect x="-77.50" y="-195.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -190.00)">GP0</text>
-	<rect x="-77.50" y="-175.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -170.00)">GP1</text>
-	<rect x="-77.50" y="-155.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -150.00)">G</text>
-	<rect x="-77.50" y="-135.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -130.00)">GP2</text>
-	<rect x="-77.50" y="-115.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -110.00)">GP3</text>
-	<rect x="-77.50" y="-95.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -90.00)">GP4</text>
-	<rect x="-77.50" y="-75.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -70.00)">GP5</text>
-	<rect x="-77.50" y="-55.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -50.00)">G</text>
-	<rect x="-77.50" y="-35.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -30.00)">GP6</text>
-	<rect x="-77.50" y="-15.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="-10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 -10.00)">GP7</text>
-	<rect x="-77.50" y="5.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 10.00)">GP8</text>
-	<rect x="-77.50" y="25.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 30.00)">GP9</text>
-	<rect x="-77.50" y="45.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 50.00)">G</text>
-	<rect x="-77.50" y="65.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 70.00)">GP10</text>
-	<rect x="-77.50" y="85.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 90.00)">GP11</text>
-	<rect x="-77.50" y="105.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 110.00)">GP12</text>
-	<rect x="-77.50" y="125.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 130.00)">GP13</text>
-	<rect x="-77.50" y="145.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 150.00)">G</text>
-	<rect x="-77.50" y="165.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 170.00)">GP14</text>
-	<rect x="-77.50" y="185.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-58.50" y="190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -58.50 190.00)">GP15</text>
-	<rect x="62.50" y="-195.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -190.00)">VBUS</text>
-	<rect x="62.50" y="-175.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -170.00)">VSYS</text>
-	<rect x="62.50" y="-155.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -150.00)">G</text>
-	<rect x="62.50" y="-135.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -130.00)">3V3EN</text>
-	<rect x="62.50" y="-115.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -110.00)">3V3</text>
-	<rect x="62.50" y="-95.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -90.00)">VREF</text>
-	<rect x="62.50" y="-75.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -70.00)">GP28</text>
-	<rect x="62.50" y="-55.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -50.00)">G</text>
-	<rect x="62.50" y="-35.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -30.00)">GP27</text>
-	<rect x="62.50" y="-15.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="-10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 -10.00)">GP26</text>
-	<rect x="62.50" y="5.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 10.00)">RUN</text>
-	<rect x="62.50" y="25.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 30.00)">GP22</text>
-	<rect x="62.50" y="45.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 50.00)">G</text>
-	<rect x="62.50" y="65.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 70.00)">GP21</text>
-	<rect x="62.50" y="85.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 90.00)">GP20</text>
-	<rect x="62.50" y="105.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 110.00)">GP19</text>
-	<rect x="62.50" y="125.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 130.00)">GP18</text>
-	<rect x="62.50" y="145.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 150.00)">G</text>
-	<rect x="62.50" y="165.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 170.00)">GP17</text>
-	<rect x="62.50" y="185.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="58.50" y="190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 58.50 190.00)">GP16</text>
-	<rect x="-32.00" y="-206.79" width="64.00" height="50.00" rx="3" fill="url(#metal)" stroke="#5f686e" stroke-width="0.7"/>
-	<rect x="-28.00" y="-202.79" width="56.00" height="42.00" rx="2" fill="#2c3236"/>
-	<rect x="-12.00" y="-150.79" width="24" height="24" rx="3" fill="#343a3e" stroke="#666f75" stroke-width="0.6"/>
-	<circle cx="0.00" cy="-138.79" r="7.1" fill="url(#metal)" stroke="#5f686e" stroke-width="0.5"/>
-	<text x="0.00" y="-116.79" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.2" text-anchor="middle" dominant-baseline="middle" opacity="1.0">BOOTSEL</text>
-	<rect x="-27.50" y="2.50" width="55" height="55" rx="2" fill="#23282c" stroke="#666f75" stroke-width="0.6"/>
-	<circle cx="-21.50" cy="8.50" r="1.6" fill="#0f1416"/>
-	<rect x="-26.06" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-26.06" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="3.94" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="3.94" width="4" height="4" fill="#cba552"/>
-	<rect x="-19.19" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-19.19" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="10.81" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="10.81" width="4" height="4" fill="#cba552"/>
-	<rect x="-12.31" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-12.31" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="17.69" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="17.69" width="4" height="4" fill="#cba552"/>
-	<rect x="-5.44" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-5.44" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="24.56" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="24.56" width="4" height="4" fill="#cba552"/>
-	<rect x="1.44" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="1.44" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="31.44" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="31.44" width="4" height="4" fill="#cba552"/>
-	<rect x="8.31" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="8.31" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="38.31" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="38.31" width="4" height="4" fill="#cba552"/>
-	<rect x="15.19" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="15.19" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="45.19" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="45.19" width="4" height="4" fill="#cba552"/>
-	<rect x="22.06" y="-1.50" width="4" height="4" fill="#cba552"/>
-	<rect x="22.06" y="57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-31.50" y="52.06" width="4" height="4" fill="#cba552"/>
-	<rect x="27.50" y="52.06" width="4" height="4" fill="#cba552"/>
-	<text x="0.00" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.2" text-anchor="middle" dominant-baseline="middle" opacity="0.75">RP2040</text>
-	<rect x="-17.00" y="-59.00" width="34" height="28" rx="2" fill="#23282c" stroke="#666f75" stroke-width="0.6"/>
-	<circle cx="-11.00" cy="-53.00" r="1.6" fill="#0f1416"/>
-	<rect x="-14.75" y="-63.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-14.75" y="-31.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-21.00" y="-57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="17.00" y="-57.50" width="4" height="4" fill="#cba552"/>
-	<rect x="-6.25" y="-63.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-6.25" y="-31.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-21.00" y="-50.50" width="4" height="4" fill="#cba552"/>
-	<rect x="17.00" y="-50.50" width="4" height="4" fill="#cba552"/>
-	<rect x="2.25" y="-63.00" width="4" height="4" fill="#cba552"/>
-	<rect x="2.25" y="-31.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-21.00" y="-43.50" width="4" height="4" fill="#cba552"/>
-	<rect x="17.00" y="-43.50" width="4" height="4" fill="#cba552"/>
-	<rect x="10.75" y="-63.00" width="4" height="4" fill="#cba552"/>
-	<rect x="10.75" y="-31.00" width="4" height="4" fill="#cba552"/>
-	<rect x="-21.00" y="-36.50" width="4" height="4" fill="#cba552"/>
-	<rect x="17.00" y="-36.50" width="4" height="4" fill="#cba552"/>
-	<text x="0.00" y="-45.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.2" text-anchor="middle" dominant-baseline="middle" opacity="0.75">W25Q</text>
-	<rect x="-9" y="78" width="18" height="12" rx="1.5" fill="#23282c" stroke="#666f75" stroke-width="0.5"/>
-	<rect x="-3" y="96" width="6" height="12" rx="1" fill="#2a3034" stroke="#666f75" stroke-width="0.4"/>
-	<circle cx="-24" cy="186.8" r="5" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="-24.00" y="174.79" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0">SWCLK</text>
-	<circle cx="0" cy="186.8" r="5" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="0.00" y="174.79" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0">GND</text>
-	<circle cx="24" cy="186.8" r="5" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
-	<text x="24.00" y="174.79" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0">SWDIO</text>
-	<text x="0.00" y="118.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" dominant-baseline="middle" opacity="0.8">Raspberry Pi Pico</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="-92 -226 184 452" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M76.67,-200.79C79.981,-200.79 82.67,-198.101 82.67,-194.79L82.67,194.78C82.67,198.091 79.981,200.78 76.67,200.78L-76.68,200.78C-79.991,200.78 -82.68,198.091 -82.68,194.78L-82.68,-194.79C-82.68,-198.101 -79.991,-200.79 -76.68,-200.79L76.67,-200.79Z" style="fill:url(#_Linear1);stroke:rgb(7,9,10);stroke-width:1.2px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M75.67,-197.79C77.878,-197.79 79.67,-195.998 79.67,-193.79L79.67,193.78C79.67,195.988 77.878,197.78 75.67,197.78L-75.68,197.78C-77.888,197.78 -79.68,195.988 -79.68,193.78L-79.68,-193.79C-79.68,-195.998 -77.888,-197.79 -75.68,-197.79L75.67,-197.79Z" style="fill:none;stroke:rgb(89,99,106);stroke-opacity:0.35;stroke-width:0.4px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-195C-64.561,-195 -62.5,-192.939 -62.5,-190.4L-62.5,-189.6C-62.5,-187.061 -64.561,-185 -67.1,-185L-72.9,-185C-75.439,-185 -77.5,-187.061 -77.5,-189.6L-77.5,-190.4C-77.5,-192.939 -75.439,-195 -72.9,-195L-67.1,-195Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,32)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP0</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-175C-64.561,-175 -62.5,-172.939 -62.5,-170.4L-62.5,-169.6C-62.5,-167.061 -64.561,-165 -67.1,-165L-72.9,-165C-75.439,-165 -77.5,-167.061 -77.5,-169.6L-77.5,-170.4C-77.5,-172.939 -75.439,-175 -72.9,-175L-67.1,-175Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,52)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP1</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-155C-64.561,-155 -62.5,-152.939 -62.5,-150.4L-62.5,-149.6C-62.5,-147.061 -64.561,-145 -67.1,-145L-72.9,-145C-75.439,-145 -77.5,-147.061 -77.5,-149.6L-77.5,-150.4C-77.5,-152.939 -75.439,-155 -72.9,-155L-67.1,-155Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,72)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-135C-64.561,-135 -62.5,-132.939 -62.5,-130.4L-62.5,-129.6C-62.5,-127.061 -64.561,-125 -67.1,-125L-72.9,-125C-75.439,-125 -77.5,-127.061 -77.5,-129.6L-77.5,-130.4C-77.5,-132.939 -75.439,-135 -72.9,-135L-67.1,-135Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,92)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP2</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-115C-64.561,-115 -62.5,-112.939 -62.5,-110.4L-62.5,-109.6C-62.5,-107.061 -64.561,-105 -67.1,-105L-72.9,-105C-75.439,-105 -77.5,-107.061 -77.5,-109.6L-77.5,-110.4C-77.5,-112.939 -75.439,-115 -72.9,-115L-67.1,-115Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,112)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-95C-64.561,-95 -62.5,-92.939 -62.5,-90.4L-62.5,-89.6C-62.5,-87.061 -64.561,-85 -67.1,-85L-72.9,-85C-75.439,-85 -77.5,-87.061 -77.5,-89.6L-77.5,-90.4C-77.5,-92.939 -75.439,-95 -72.9,-95L-67.1,-95Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,132)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP4</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-75C-64.561,-75 -62.5,-72.939 -62.5,-70.4L-62.5,-69.6C-62.5,-67.061 -64.561,-65 -67.1,-65L-72.9,-65C-75.439,-65 -77.5,-67.061 -77.5,-69.6L-77.5,-70.4C-77.5,-72.939 -75.439,-75 -72.9,-75L-67.1,-75Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,152)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP5</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-55C-64.561,-55 -62.5,-52.939 -62.5,-50.4L-62.5,-49.6C-62.5,-47.061 -64.561,-45 -67.1,-45L-72.9,-45C-75.439,-45 -77.5,-47.061 -77.5,-49.6L-77.5,-50.4C-77.5,-52.939 -75.439,-55 -72.9,-55L-67.1,-55Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,172)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-35C-64.561,-35 -62.5,-32.939 -62.5,-30.4L-62.5,-29.6C-62.5,-27.061 -64.561,-25 -67.1,-25L-72.9,-25C-75.439,-25 -77.5,-27.061 -77.5,-29.6L-77.5,-30.4C-77.5,-32.939 -75.439,-35 -72.9,-35L-67.1,-35Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,192)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP6</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,-15C-64.561,-15 -62.5,-12.939 -62.5,-10.4L-62.5,-9.6C-62.5,-7.061 -64.561,-5 -67.1,-5L-72.9,-5C-75.439,-5 -77.5,-7.061 -77.5,-9.6L-77.5,-10.4C-77.5,-12.939 -75.439,-15 -72.9,-15L-67.1,-15Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,212)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP7</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,5C-64.561,5 -62.5,7.061 -62.5,9.6L-62.5,10.4C-62.5,12.939 -64.561,15 -67.1,15L-72.9,15C-75.439,15 -77.5,12.939 -77.5,10.4L-77.5,9.6C-77.5,7.061 -75.439,5 -72.9,5L-67.1,5Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,232)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP8</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,25C-64.561,25 -62.5,27.061 -62.5,29.6L-62.5,30.4C-62.5,32.939 -64.561,35 -67.1,35L-72.9,35C-75.439,35 -77.5,32.939 -77.5,30.4L-77.5,29.6C-77.5,27.061 -75.439,25 -72.9,25L-67.1,25Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,252)">
+        <text x="-5.603px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP9</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,45C-64.561,45 -62.5,47.061 -62.5,49.6L-62.5,50.4C-62.5,52.939 -64.561,55 -67.1,55L-72.9,55C-75.439,55 -77.5,52.939 -77.5,50.4L-77.5,49.6C-77.5,47.061 -75.439,45 -72.9,45L-67.1,45Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,272)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,65C-64.561,65 -62.5,67.061 -62.5,69.6L-62.5,70.4C-62.5,72.939 -64.561,75 -67.1,75L-72.9,75C-75.439,75 -77.5,72.939 -77.5,70.4L-77.5,69.6C-77.5,67.061 -75.439,65 -72.9,65L-67.1,65Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,292)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP10</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,85C-64.561,85 -62.5,87.061 -62.5,89.6L-62.5,90.4C-62.5,92.939 -64.561,95 -67.1,95L-72.9,95C-75.439,95 -77.5,92.939 -77.5,90.4L-77.5,89.6C-77.5,87.061 -75.439,85 -72.9,85L-67.1,85Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,312)">
+        <text x="-6.954px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP<tspan style="letter-spacing:-0.41px">1</tspan><tspan style="letter-spacing:0.41px">1</tspan></text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,105C-64.561,105 -62.5,107.061 -62.5,109.6L-62.5,110.4C-62.5,112.939 -64.561,115 -67.1,115L-72.9,115C-75.439,115 -77.5,112.939 -77.5,110.4L-77.5,109.6C-77.5,107.061 -75.439,105 -72.9,105L-67.1,105Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,332)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP12</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,125C-64.561,125 -62.5,127.061 -62.5,129.6L-62.5,130.4C-62.5,132.939 -64.561,135 -67.1,135L-72.9,135C-75.439,135 -77.5,132.939 -77.5,130.4L-77.5,129.6C-77.5,127.061 -75.439,125 -72.9,125L-67.1,125Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,352)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP13</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,145C-64.561,145 -62.5,147.061 -62.5,149.6L-62.5,150.4C-62.5,152.939 -64.561,155 -67.1,155L-72.9,155C-75.439,155 -77.5,152.939 -77.5,150.4L-77.5,149.6C-77.5,147.061 -75.439,145 -72.9,145L-67.1,145Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,372)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,165C-64.561,165 -62.5,167.061 -62.5,169.6L-62.5,170.4C-62.5,172.939 -64.561,175 -67.1,175L-72.9,175C-75.439,175 -77.5,172.939 -77.5,170.4L-77.5,169.6C-77.5,167.061 -75.439,165 -72.9,165L-67.1,165Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,392)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP14</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M-67.1,185C-64.561,185 -62.5,187.061 -62.5,189.6L-62.5,190.4C-62.5,192.939 -64.561,195 -67.1,195L-72.9,195C-75.439,195 -77.5,192.939 -77.5,190.4L-77.5,189.6C-77.5,187.061 -75.439,185 -72.9,185L-67.1,185Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,38.5,412)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP15</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-195C75.439,-195 77.5,-192.939 77.5,-190.4L77.5,-189.6C77.5,-187.061 75.439,-185 72.9,-185L67.1,-185C64.561,-185 62.5,-187.061 62.5,-189.6L62.5,-190.4C62.5,-192.939 64.561,-195 67.1,-195L72.9,-195Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,32)">
+        <text x="-7.625px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">VBUS</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-175C75.439,-175 77.5,-172.939 77.5,-170.4L77.5,-169.6C77.5,-167.061 75.439,-165 72.9,-165L67.1,-165C64.561,-165 62.5,-167.061 62.5,-169.6L62.5,-170.4C62.5,-172.939 64.561,-175 67.1,-175L72.9,-175Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,52)">
+        <text x="-7.47px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">VSYS</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-155C75.439,-155 77.5,-152.939 77.5,-150.4L77.5,-149.6C77.5,-147.061 75.439,-145 72.9,-145L67.1,-145C64.561,-145 62.5,-147.061 62.5,-149.6L62.5,-150.4C62.5,-152.939 64.561,-155 67.1,-155L72.9,-155Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,72)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-135C75.439,-135 77.5,-132.939 77.5,-130.4L77.5,-129.6C77.5,-127.061 75.439,-125 72.9,-125L67.1,-125C64.561,-125 62.5,-127.061 62.5,-129.6L62.5,-130.4C62.5,-132.939 64.561,-135 67.1,-135L72.9,-135Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,92)">
+        <text x="-8.872px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">3V3EN</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-115C75.439,-115 77.5,-112.939 77.5,-110.4L77.5,-109.6C77.5,-107.061 75.439,-105 72.9,-105L67.1,-105C64.561,-105 62.5,-107.061 62.5,-109.6L62.5,-110.4C62.5,-112.939 64.561,-115 67.1,-115L72.9,-115Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,112)">
+        <text x="-4.982px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">3V3</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-95C75.439,-95 77.5,-92.939 77.5,-90.4L77.5,-89.6C77.5,-87.061 75.439,-85 72.9,-85L67.1,-85C64.561,-85 62.5,-87.061 62.5,-89.6L62.5,-90.4C62.5,-92.939 64.561,-95 67.1,-95L72.9,-95Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,132)">
+        <text x="-7.468px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">VREF</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-75C75.439,-75 77.5,-72.939 77.5,-70.4L77.5,-69.6C77.5,-67.061 75.439,-65 72.9,-65L67.1,-65C64.561,-65 62.5,-67.061 62.5,-69.6L62.5,-70.4C62.5,-72.939 64.561,-75 67.1,-75L72.9,-75Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,152)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP28</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-55C75.439,-55 77.5,-52.939 77.5,-50.4L77.5,-49.6C77.5,-47.061 75.439,-45 72.9,-45L67.1,-45C64.561,-45 62.5,-47.061 62.5,-49.6L62.5,-50.4C62.5,-52.939 64.561,-55 67.1,-55L72.9,-55Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,172)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-35C75.439,-35 77.5,-32.939 77.5,-30.4L77.5,-29.6C77.5,-27.061 75.439,-25 72.9,-25L67.1,-25C64.561,-25 62.5,-27.061 62.5,-29.6L62.5,-30.4C62.5,-32.939 64.561,-35 67.1,-35L72.9,-35Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,192)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP27</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,-15C75.439,-15 77.5,-12.939 77.5,-10.4L77.5,-9.6C77.5,-7.061 75.439,-5 72.9,-5L67.1,-5C64.561,-5 62.5,-7.061 62.5,-9.6L62.5,-10.4C62.5,-12.939 64.561,-15 67.1,-15L72.9,-15Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,212)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP26</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,5C75.439,5 77.5,7.061 77.5,9.6L77.5,10.4C77.5,12.939 75.439,15 72.9,15L67.1,15C64.561,15 62.5,12.939 62.5,10.4L62.5,9.6C62.5,7.061 64.561,5 67.1,5L72.9,5Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,232)">
+        <text x="-6.066px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">RUN</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,25C75.439,25 77.5,27.061 77.5,29.6L77.5,30.4C77.5,32.939 75.439,35 72.9,35L67.1,35C64.561,35 62.5,32.939 62.5,30.4L62.5,29.6C62.5,27.061 64.561,25 67.1,25L72.9,25Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,252)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP22</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,45C75.439,45 77.5,47.061 77.5,49.6L77.5,50.4C77.5,52.939 75.439,55 72.9,55L67.1,55C64.561,55 62.5,52.939 62.5,50.4L62.5,49.6C62.5,47.061 64.561,45 67.1,45L72.9,45Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,272)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,65C75.439,65 77.5,67.061 77.5,69.6L77.5,70.4C77.5,72.939 75.439,75 72.9,75L67.1,75C64.561,75 62.5,72.939 62.5,70.4L62.5,69.6C62.5,67.061 64.561,65 67.1,65L72.9,65Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,292)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP21</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,85C75.439,85 77.5,87.061 77.5,89.6L77.5,90.4C77.5,92.939 75.439,95 72.9,95L67.1,95C64.561,95 62.5,92.939 62.5,90.4L62.5,89.6C62.5,87.061 64.561,85 67.1,85L72.9,85Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,312)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP20</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,105C75.439,105 77.5,107.061 77.5,109.6L77.5,110.4C77.5,112.939 75.439,115 72.9,115L67.1,115C64.561,115 62.5,112.939 62.5,110.4L62.5,109.6C62.5,107.061 64.561,105 67.1,105L72.9,105Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,332)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP19</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,125C75.439,125 77.5,127.061 77.5,129.6L77.5,130.4C77.5,132.939 75.439,135 72.9,135L67.1,135C64.561,135 62.5,132.939 62.5,130.4L62.5,129.6C62.5,127.061 64.561,125 67.1,125L72.9,125Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,352)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP18</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,145C75.439,145 77.5,147.061 77.5,149.6L77.5,150.4C77.5,152.939 75.439,155 72.9,155L67.1,155C64.561,155 62.5,152.939 62.5,150.4L62.5,149.6C62.5,147.061 64.561,145 67.1,145L72.9,145Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,372)">
+        <text x="-2.178px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">G</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,165C75.439,165 77.5,167.061 77.5,169.6L77.5,170.4C77.5,172.939 75.439,175 72.9,175L67.1,175C64.561,175 62.5,172.939 62.5,170.4L62.5,169.6C62.5,167.061 64.561,165 67.1,165L72.9,165Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,392)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP17</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M72.9,185C75.439,185 77.5,187.061 77.5,189.6L77.5,190.4C77.5,192.939 75.439,195 72.9,195L67.1,195C64.561,195 62.5,192.939 62.5,190.4L62.5,189.6C62.5,187.061 64.561,185 67.1,185L72.9,185Z" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(-0,-1,1,-0,150.5,412)">
+        <text x="-7.16px" y="0px" style="font-family:'Helvetica';font-size:5.6px;fill:rgb(216,212,200);">GP16</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M29,-206.79C30.656,-206.79 32,-205.446 32,-203.79L32,-159.79C32,-158.134 30.656,-156.79 29,-156.79L-29,-156.79C-30.656,-156.79 -32,-158.134 -32,-159.79L-32,-203.79C-32,-205.446 -30.656,-206.79 -29,-206.79L29,-206.79Z" style="fill:url(#_Linear2);stroke:rgb(95,104,110);stroke-width:0.7px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,247)">
+        <path d="M9,-150.79C10.656,-150.79 12,-149.446 12,-147.79L12,-129.79C12,-128.134 10.656,-126.79 9,-126.79L-9,-126.79C-10.656,-126.79 -12,-128.134 -12,-129.79L-12,-147.79C-12,-149.446 -10.656,-150.79 -9,-150.79L9,-150.79Z" style="fill:rgb(52,58,62);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,247)">
+        <circle cx="0" cy="-138.79" r="7.1" style="fill:url(#_Linear3);stroke:rgb(95,104,110);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,130.21)">
+        <text x="-12.281px" y="0px" style="font-family:'Helvetica';font-size:5.2px;fill:rgb(216,212,200);">BOOTSEL</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M25.5,2.5C26.604,2.5 27.5,3.396 27.5,4.5L27.5,55.5C27.5,56.604 26.604,57.5 25.5,57.5L-25.5,57.5C-26.604,57.5 -27.5,56.604 -27.5,55.5L-27.5,4.5C-27.5,3.396 -26.604,2.5 -25.5,2.5L25.5,2.5Z" style="fill:rgb(35,40,44);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <circle cx="-21.5" cy="8.5" r="1.6" style="fill:rgb(15,20,22);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-26.06" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-26.06" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="3.94" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="3.94" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-19.19" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-19.19" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="10.81" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="10.81" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-12.31" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-12.31" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="17.69" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="17.69" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-5.44" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-5.44" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="24.56" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="24.56" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="1.44" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="1.44" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="31.44" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="31.44" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="8.31" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="8.31" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="38.31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="38.31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="15.19" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="15.19" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="45.19" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="45.19" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="22.06" y="-1.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="22.06" y="57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-31.5" y="52.06" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="27.5" y="52.06" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,252)">
+        <text x="-9.396px" y="0px" style="font-family:'Helvetica';font-size:5.2px;fill:rgb(216,212,200);">RP2040</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <path d="M15,-59C16.104,-59 17,-58.104 17,-57L17,-33C17,-31.896 16.104,-31 15,-31L-15,-31C-16.104,-31 -17,-31.896 -17,-33L-17,-57C-17,-58.104 -16.104,-59 -15,-59L15,-59Z" style="fill:rgb(35,40,44);stroke:rgb(102,111,117);stroke-width:0.6px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <circle cx="-11" cy="-53" r="1.6" style="fill:rgb(15,20,22);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-14.75" y="-63" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-14.75" y="-31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-21" y="-57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="17" y="-57.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-6.25" y="-63" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-6.25" y="-31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-21" y="-50.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="17" y="-50.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="2.25" y="-63" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="2.25" y="-31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-21" y="-43.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="17" y="-43.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="10.75" y="-63" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="10.75" y="-31" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="-21" y="-36.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <rect x="17" y="-36.5" width="4" height="4" style="fill:#cba552;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,177)">
+        <text x="-7.368px" y="0px" style="font-family:'Helvetica';font-size:5.2px;fill:rgb(216,212,200);">W25Q</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <circle cx="-24" cy="186.8" r="5" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,68,396.79)">
+        <text x="-8.179px" y="0px" style="font-family:'Helvetica';font-size:4.6px;fill:rgb(216,212,200);">SWCLK</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <circle cx="0" cy="186.8" r="5" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,92,396.79)">
+        <text x="-5.111px" y="0px" style="font-family:'Helvetica';font-size:4.6px;fill:rgb(216,212,200);">GND</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,222)">
+        <circle cx="24" cy="186.8" r="5" style="fill:#cba552;stroke:rgb(125,98,36);stroke-width:0.5px;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,116,396.79)">
+        <text x="-7.794px" y="0px" style="font-family:'Helvetica';font-size:4.6px;fill:rgb(216,212,200);">SWDIO</text>
+    </g>
+    <g transform="matrix(1,0,0,1,92,340)">
+        <text x="-28.01px" y="0px" style="font-family:'Helvetica';font-size:7px;fill:rgb(216,212,200);">Raspberry Pi Pico</text>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,803.14,-803.14,0,-82.68,-602.36)"><stop offset="0" style="stop-color:rgb(34,41,45);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(20,26,29);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,100,-100,0,-32,-256.79)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,28.4,-28.4,0,-7.1,-160.09)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
+    </defs>
 </svg>

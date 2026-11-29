@@ -6,6 +6,7 @@ import { doc } from '#lib/sketch/doc.svelte';
 import { toLitzDiagram } from '#lib/sketch/export';
 import { ui } from '#lib/ui.svelte';
 import type {
+	AssemblyReport,
 	BoardRuntimeInfo,
 	ChipInfo,
 	DebugStop,
@@ -213,6 +214,7 @@ class SimController {
 		const boardId = doc.selectedBoardId;
 		if (!boardId) return '—';
 		const program = doc.programFor(boardId);
+		if (program.runtime === 'native' && program.asm !== undefined) return m.program_asm_file();
 		if (program.firmware) return program.firmware.name;
 		const board = this.boards.find((entry) => entry.id === boardId);
 		return bundledFirmware(board?.chip ?? null, program.runtime)?.name ?? '—';
@@ -233,6 +235,11 @@ class SimController {
 	get boardChip(): string | null {
 		const board = doc.sketch.parts.find((part) => part.type.startsWith('board-'));
 		return board ? (partDef(board.type).chip ?? null) : null;
+	}
+
+	/** Assemble for the code editor's status line; never starts a run. */
+	assemble(chip: string, source: string): Promise<AssemblyReport> {
+		return this.#backend.assemble(chip, source);
 	}
 
 	async start(): Promise<void> {
@@ -271,7 +278,19 @@ class SimController {
 				const bundled = bundledFirmware(board.chip, program.runtime);
 				let app: Uint8Array;
 				let name: string;
-				if (program.firmware) {
+				if (program.runtime === 'native' && program.asm !== undefined) {
+					// The board runs what the assembler produces. A source that
+					// does not assemble is a run that cannot start, not a warning.
+					const report = await this.#backend.assemble(board.chip ?? '', program.asm);
+					const first = report.diagnostics[0];
+					if (first) {
+						this.loading = false;
+						this.#fail(m.error_asm({ line: first.line, message: first.message }));
+						return;
+					}
+					app = report.bytes;
+					name = m.program_asm_file();
+				} else if (program.firmware) {
 					app = await readFirmware(program.firmware);
 					name = program.firmware.name;
 				} else {

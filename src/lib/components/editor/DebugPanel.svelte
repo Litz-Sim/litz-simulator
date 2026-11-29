@@ -30,17 +30,47 @@
 		void sim.revision;
 		return sim.registers;
 	});
+	// The chip's own register file decides the names: the 8051 reports its SFRs
+	// and the selected bank, the Cortex-M0 the r0-r12/sp/lr set, and the
+	// RISC-V cores x0 up.
+	const MCS51 = [
+		'ACC',
+		'B',
+		'DPL',
+		'DPH',
+		'SP',
+		'PSW',
+		'DPL1',
+		'DPH1',
+		'DPS',
+		'R0',
+		'R1',
+		'R2',
+		'R3',
+		'R4',
+		'R5',
+		'R6',
+		'R7'
+	];
 	const registerLabels = $derived.by((): { label: string; value: number }[] => {
 		const values = registers?.values ?? [];
-		const arm = /^rp2040/i.test(sim.boardRuntime[sim.debugBoard]?.name ?? '');
-		return values.flatMap((value, index) => {
-			if (arm) {
+		const chip = (sim.boardRuntime[sim.debugBoard]?.name ?? '').toLowerCase();
+		if (chip.startsWith('rp2')) {
+			return values.flatMap((value, index) => {
 				if (index > 14) return [];
 				const label = index < 13 ? `r${index}` : index === 13 ? 'sp' : 'lr';
 				return [{ label, value }];
-			}
-			return [{ label: `x${index}`, value }];
-		});
+			});
+		}
+		if (chip.startsWith('stc89c52')) {
+			return MCS51.flatMap((label, index) =>
+				index < values.length ? [{ label, value: values[index] }] : []
+			);
+		}
+		if (chip.startsWith('ch32v003')) {
+			return values.slice(0, 16).map((value, index) => ({ label: `x${index}`, value }));
+		}
+		return values.map((value, index) => ({ label: `x${index}`, value }));
 	});
 
 	onMount(() => {

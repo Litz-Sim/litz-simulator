@@ -26,6 +26,7 @@ import {
 	GRID,
 	WIRE_COLORS,
 	type BoardInstance,
+	type Box,
 	type Endpoint,
 	type PartInstance,
 	type Point,
@@ -34,7 +35,17 @@ import {
 	type Sketch,
 	type WireInstance
 } from '#lib/sketch/types';
-import { bendFromPoint, bendHandle, traceWire, wirePoints } from '#lib/sketch/wire';
+import {
+	bendFromPoint,
+	bendHandle,
+	defaultBend,
+	isDefaultBend,
+	pinNormal,
+	routeMidpoint,
+	routeWire,
+	tracePolyline,
+	type WireEnd
+} from '#lib/sketch/wire';
 import { ui } from '#lib/ui.svelte';
 
 /** A panel's glass, in the part's own unrotated coordinates. */
@@ -367,17 +378,29 @@ export class CanvasEngine {
 			if (doc.isSelected('board', board.id)) this.#outlineBoard(ctx, board, view.zoom);
 		}
 
-		for (const wire of sketch.wires) this.#drawWire(ctx, wire, view.zoom);
+		// Hovering a wire lights up the net it belongs to and fades the rest.
+		const focus = this.#hover?.kind === 'wire' ? doc.netWires(this.#hover.wire.id) : null;
+		for (const wire of sketch.wires) {
+			this.#drawWire(ctx, wire, view.zoom, focus ? !focus.has(wire.id) : false);
+		}
 		for (const part of sketch.parts) this.#drawPart(ctx, part, view.zoom);
 		this.#drawProbes(ctx, view.zoom);
 
 		if (this.#drag?.kind === 'connect') {
-			const from = doc.endpointPoint(this.#drag.from);
+			const from = this.#wireEnd(this.#drag.from);
 			if (from) {
 				ctx.save();
-				traceWire(ctx, from, this.#drag.point, []);
+				tracePolyline(
+					ctx,
+					routeWire(
+						from,
+						{ point: this.#drag.point },
+						defaultBend(),
+						this.#endBoxes([this.#drag.from])
+					)
+				);
 				ctx.strokeStyle = 'rgba(40, 44, 48, 0.5)';
-				ctx.lineWidth = 5;
+				ctx.lineWidth = 4;
 				ctx.lineCap = 'round';
 				ctx.setLineDash([10, 8]);
 				ctx.stroke();
@@ -527,43 +550,50 @@ export class CanvasEngine {
 		return null;
 	}
 
-	#drawWire(ctx: CanvasRenderingContext2D, wire: WireInstance, zoom: number): void {
-		const from = doc.endpointPoint(wire.from);
-		const to = doc.endpointPoint(wire.to);
-		if (!from || !to) return;
+	#drawWire(ctx: CanvasRenderingContext2D, wire: WireInstance, zoom: number, faded = false): void {
+		const ends = this.#wireEnds(wire);
+		if (!ends) return;
+		const route = routeWire(ends[0], ends[1], wire.bend, this.#endBoxes([wire.from, wire.to]));
+		const from = route[0];
+		const to = route[route.length - 1];
 
 		ctx.save();
 		ctx.lineCap = 'round';
 		ctx.lineJoin = 'round';
-		traceWire(ctx, from, to, wire.bend);
-		ctx.strokeStyle = 'rgba(28, 26, 22, 0.35)';
-		ctx.lineWidth = 10;
+		if (faded) ctx.globalAlpha = 0.2;
+		tracePolyline(ctx, route);
+		ctx.strokeStyle = 'rgba(28, 26, 22, 0.3)';
+		ctx.lineWidth = 6.5;
 		ctx.stroke();
 		ctx.strokeStyle = wire.color;
-		ctx.lineWidth = 7;
-		ctx.stroke();
-		ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-		ctx.lineWidth = 2.4;
+		ctx.lineWidth = 4.5;
 		ctx.stroke();
 		ctx.restore();
 
+		ctx.save();
+		if (faded) ctx.globalAlpha = 0.2;
 		for (const point of [from, to]) {
 			ctx.fillStyle = wire.color;
 			ctx.beginPath();
-			ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+			ctx.arc(point.x, point.y, 3.4, 0, Math.PI * 2);
 			ctx.fill();
 		}
+		ctx.restore();
 
 		if (doc.isSelected('wire', wire.id)) {
 			ctx.save();
 			ctx.strokeStyle = 'rgba(47, 111, 208, 0.85)';
 			ctx.lineWidth = 2 / zoom;
 			ctx.setLineDash([6 / zoom, 5 / zoom]);
-			traceWire(ctx, from, to, wire.bend);
+			tracePolyline(ctx, route);
 			ctx.stroke();
 			ctx.restore();
 			wire.bend.forEach((bend) => {
-				const handle = bendHandle(from, to, bend);
+				// A wire still on its default channel is routed for the user, so
+				// its handle sits on the route rather than on a chord.
+				const handle = isDefaultBend(wire.bend)
+					? routeMidpoint(route)
+					: bendHandle(ends[0], ends[1], bend);
 				ctx.fillStyle = '#ffffff';
 				ctx.strokeStyle = '#2f6fd0';
 				ctx.lineWidth = 2 / zoom;
@@ -573,6 +603,44 @@ export class CanvasEngine {
 				ctx.stroke();
 			});
 		}
+	}
+
+	/** Where a wire lands, and the way each pad faces. */
+	#wireEnd(endpoint: Endpoint): WireEnd | null {
+		const point = doc.endpointPoint(endpoint);
+		if (!point) return null;
+		if (endpoint.kind !== 'pin') return { point };
+		const part = doc.part(endpoint.part);
+		if (!part) return { point };
+		const def = partDef(part.type);
+		const pin = def.pins.find((entry) => entry.name === endpoint.pin);
+		if (!pin) return { point };
+		return { point, normal: pinNormal(pin, def.width, def.height, part.rotate) };
+	}
+
+	#wireEnds(wire: WireInstance): [WireEnd, WireEnd] | null {
+		const from = this.#wireEnd(wire.from);
+		const to = this.#wireEnd(wire.to);
+		return from && to ? [from, to] : null;
+	}
+
+	/** The bodies a wire has to get around: the parts it plugs into. */
+	#endBoxes(endpoints: readonly Endpoint[]): Box[] {
+		const boxes: Box[] = [];
+		for (const endpoint of endpoints) {
+			if (endpoint.kind !== 'pin') continue;
+			const part = doc.part(endpoint.part);
+			if (!part) continue;
+			const def = partDef(part.type);
+			boxes.push(boxOf(part, def.width, def.height));
+		}
+		return boxes;
+	}
+
+	#wireRoute(wire: WireInstance): Point[] | null {
+		const ends = this.#wireEnds(wire);
+		if (!ends) return null;
+		return routeWire(ends[0], ends[1], wire.bend, this.#endBoxes([wire.from, wire.to]));
 	}
 
 	#outlineBoard(ctx: CanvasRenderingContext2D, board: BoardInstance, zoom: number): void {
@@ -767,10 +835,9 @@ export class CanvasEngine {
 		// Wires are drawn under parts but over the bare board, so they take
 		// the pointer before an unwired hole does.
 		for (const wire of sketch.wires) {
-			const from = doc.endpointPoint(wire.from);
-			const to = doc.endpointPoint(wire.to);
-			if (!from || !to) continue;
-			if (distanceToPolyline(point, wirePoints(from, to, wire.bend)) < 7) {
+			const route = this.#wireRoute(wire);
+			if (!route) continue;
+			if (distanceToPolyline(point, route) < 7) {
 				return { kind: 'wire', wire, point };
 			}
 		}
@@ -1214,10 +1281,9 @@ export class CanvasEngine {
 		if (this.#drag?.kind === 'wire') {
 			const dragging = this.#drag;
 			const target = doc.sketch.wires.find((w) => w.id === dragging.wireId);
-			const from = target && doc.endpointPoint(target.from);
-			const to = target && doc.endpointPoint(target.to);
-			if (target && from && to) {
-				doc.updateBend(target.id, dragging.index, bendFromPoint(from, to, point));
+			const ends = target && this.#wireEnds(target);
+			if (target && ends) {
+				doc.updateBend(target.id, dragging.index, bendFromPoint(ends[0], ends[1], point));
 				this.#moved = true;
 				this.invalidate();
 			}
@@ -1486,7 +1552,15 @@ export class CanvasEngine {
 	}
 
 	toDataURL(): string {
-		return this.#canvas.toDataURL('image/png');
+		// A pointer resting on a wire lights its net and fades the rest, which
+		// has no place in an export.
+		const hover = this.#hover;
+		this.#hover = null;
+		this.draw();
+		const data = this.#canvas.toDataURL('image/png');
+		this.#hover = hover;
+		this.invalidate();
+		return data;
 	}
 }
 

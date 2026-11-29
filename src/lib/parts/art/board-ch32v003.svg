@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -130 220 260">
+	<defs>
+		<linearGradient id="pcb" x1="0" y1="-1" x2="0" y2="1">
+			<stop offset="0" stop-color="#22292d"/><stop offset="1" stop-color="#141a1d"/>
+		</linearGradient>
+		<linearGradient id="metal" x1="0" y1="-1" x2="0" y2="1">
+			<stop offset="0" stop-color="#d7dbde"/><stop offset="1" stop-color="#9aa2a8"/>
+		</linearGradient>
+	</defs>
+	<rect x="-100" y="-120" width="200" height="240" rx="5" fill="url(#pcb)" stroke="#07090a" stroke-width="1.2"/>
+	<rect x="-97" y="-117" width="194" height="234" rx="4" fill="none" stroke="#59636a" stroke-width="0.4" opacity="0.35"/>
+	<rect x="-28" y="-24" width="56" height="48" rx="2" fill="#1b2024" stroke="#666f75" stroke-width="0.7"/>
+	<circle cx="-18" cy="-14" r="3" fill="#0a0e10" stroke="#666f75" stroke-width="0.5"/>
+	<text x="0.00" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="0.55">CH32V003F4P6</text>
+	<rect x="-33" y="-21.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="28" y="-21.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="-33" y="-9.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="28" y="-9.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="-33" y="4.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="28" y="4.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="-33" y="16.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<rect x="28" y="16.5" width="5" height="5" rx="1" fill="#cba552"/>
+	<circle cx="40" cy="60" r="3" fill="#a13a32" stroke="#4a1c18" stroke-width="0.4"/>
+	<text x="40.00" y="73.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.4" text-anchor="middle" dominant-baseline="middle" opacity="0.6">PWR</text>
+	<text x="0.00" y="96.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="0.5">WCH RISC-V</text>
+	<rect x="-25.00" y="-107.50" width="10.00" height="15.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-20.00" y="-83.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.2" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -20.00 -83.00)">3V3</text>
+	<rect x="-5.00" y="-107.50" width="10.00" height="15.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="0.00" y="-83.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.2" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 0.00 -83.00)">GND</text>
+	<rect x="15.00" y="-107.50" width="10.00" height="15.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="20.00" y="-83.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.2" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 20.00 -83.00)">GND</text>
+	<rect x="-87.50" y="-65.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="-60.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -60.00)">PC0</text>
+	<rect x="-87.50" y="-45.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="-40.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -40.00)">PC1</text>
+	<rect x="-87.50" y="-25.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="-20.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -20.00)">PC2</text>
+	<rect x="-87.50" y="-5.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="0.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 0.00)">PC3</text>
+	<rect x="-87.50" y="15.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="20.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 20.00)">PC4</text>
+	<rect x="-87.50" y="35.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="40.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 40.00)">PC5</text>
+	<rect x="-87.50" y="55.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="60.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 60.00)">PC6</text>
+	<rect x="-87.50" y="75.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="80.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 80.00)">PC7</text>
+	<rect x="-87.50" y="95.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="-67.00" y="100.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 100.00)">PA1</text>
+	<rect x="72.50" y="-65.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="-60.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -60.00)">PA2</text>
+	<rect x="72.50" y="-45.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="-40.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -40.00)">PD0</text>
+	<rect x="72.50" y="-25.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="-20.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -20.00)">PD1</text>
+	<rect x="72.50" y="-5.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="0.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 0.00)">PD2</text>
+	<rect x="72.50" y="15.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="20.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 20.00)">PD3</text>
+	<rect x="72.50" y="35.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="40.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 40.00)">PD4</text>
+	<rect x="72.50" y="55.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="60.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 60.00)">PD5</text>
+	<rect x="72.50" y="75.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="80.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 80.00)">PD6</text>
+	<rect x="72.50" y="95.00" width="15.00" height="10.00" rx="4.6" fill="#cba552" stroke="#7d6224" stroke-width="0.5"/>
+	<text x="67.00" y="100.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 100.00)">PD7</text>
+</svg>

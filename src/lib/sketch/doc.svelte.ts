@@ -4,8 +4,8 @@ import { partDef } from '#lib/parts/registry';
 import { snapToGrid } from './geometry';
 import {
 	DEFAULT_PROBE_COLOR,
-	DEFAULT_WIRE_COLOR,
 	GRID,
+	WIRE_COLORS,
 	type BoardInstance,
 	type BoardProgram,
 	type BoardType,
@@ -22,11 +22,13 @@ import {
 	type VolumeFile,
 	type WireStyle
 } from './types';
+import { endpointKey, freshNetColor, netColor, netsOf } from './nets';
 import { normalizeProjectInfo } from './project-info';
 import { defaultBend } from './wire';
 
 const WORKSPACE_KEY = 'litz-board.workspace.v1';
 const LEGACY_KEY = 'litz-board.sketch.v1';
+const PALETTE: readonly string[] = WIRE_COLORS.map((color) => color.value);
 
 export interface Tab {
 	id: string;
@@ -86,7 +88,7 @@ export function normalizeProgram(raw: Partial<BoardProgram> | undefined): BoardP
 				)
 				.map((file) => ({ name: file.name, text: file.text }))
 		: [];
-	return {
+	const program: BoardProgram = {
 		runtime,
 		firmware: raw?.firmware ?? null,
 		rom: raw?.rom ?? null,
@@ -94,6 +96,8 @@ export function normalizeProgram(raw: Partial<BoardProgram> | undefined): BoardP
 		ptable: raw?.ptable ?? null,
 		files: hasFiles ? files : defaultProgram(runtime).files
 	};
+	if (typeof raw?.asm === 'string') program.asm = raw.asm;
+	return program;
 }
 
 function normalizePrograms(raw: Record<string, Partial<BoardProgram>> | undefined) {
@@ -149,8 +153,6 @@ class DocumentStore {
 	rev = $state(0);
 	canUndo = $state(false);
 	canRedo = $state(false);
-	/** Colour the next wire is drawn in. */
-	wireColor = $state(DEFAULT_WIRE_COLOR);
 	/** Wires are always routed orthogonally; kept on the wire for file compatibility. */
 	wireStyle: WireStyle = 'ortho';
 	/** Whether dragging snaps to the 20-unit grid. */
@@ -398,10 +400,30 @@ class DocumentStore {
 		});
 	}
 
+	/** The board's program without its assembly source, if it had one. */
+	#withoutAsm(boardId: string): BoardProgram {
+		const program = { ...this.programFor(boardId) };
+		delete program.asm;
+		return program;
+	}
+
 	setBoardFirmware(boardId: string, firmware: FirmwareRef | null): void {
 		this.mutate(() => {
-			const next = { ...this.programFor(boardId), firmware };
-			this.#storeProgram(boardId, next);
+			// Choosing an image ends the assembly program: one board runs one
+			// thing, and the image was the more recent choice.
+			this.#storeProgram(boardId, { ...this.#withoutAsm(boardId), firmware });
+		});
+	}
+
+	setBoardAsm(boardId: string, source: string): void {
+		this.mutate(() => {
+			this.#storeProgram(boardId, { ...this.programFor(boardId), asm: source });
+		});
+	}
+
+	clearBoardAsm(boardId: string): void {
+		this.mutate(() => {
+			this.#storeProgram(boardId, this.#withoutAsm(boardId));
 		});
 	}
 
@@ -602,12 +624,21 @@ class DocumentStore {
 		});
 	}
 
+	/** Colour is a property of the net, so every wire joined to this one follows. */
 	setWireColor(wireId: string, color: string): void {
-		const wire = this.sketch.wires.find((w) => w.id === wireId);
-		if (!wire) return;
+		const ids = this.netWires(wireId);
+		if (!ids.size) return;
 		this.mutate(() => {
-			wire.color = color;
+			for (const wire of this.sketch.wires) if (ids.has(wire.id)) wire.color = color;
 		});
+	}
+
+	/** The ids of the wires that share a net with this one. */
+	netWires(wireId: string): Set<string> {
+		const nets = netsOf(this.sketch.wires);
+		const net = nets.netOfWire.get(wireId);
+		if (net === undefined) return new Set();
+		return new Set(nets.wiresOf.get(net) ?? []);
 	}
 
 	// ---------------------------------------------------------------- probes
@@ -750,9 +781,14 @@ class DocumentStore {
 
 	// ----------------------------------------------------------------- wires
 
-	addWire(from: Endpoint, to: Endpoint, color = this.wireColor): void {
+	/**
+	 * A wire takes the colour of the net it joins, so one net reads as one
+	 * run. Two nets that meet copy the colour they merge under.
+	 */
+	addWire(from: Endpoint, to: Endpoint): void {
 		if (JSON.stringify(from) === JSON.stringify(to)) return;
-		const existing = this.sketch.wires.some(
+		const wires = this.sketch.wires;
+		const existing = wires.some(
 			(wire) =>
 				(JSON.stringify(wire.from) === JSON.stringify(from) &&
 					JSON.stringify(wire.to) === JSON.stringify(to)) ||
@@ -763,8 +799,29 @@ class DocumentStore {
 		const fromPoint = this.endpointPoint(from);
 		const toPoint = this.endpointPoint(to);
 		const bend = fromPoint && toPoint ? defaultBend() : [];
+
+		const nets = netsOf(wires);
+		const fromNet = nets.netAt.get(endpointKey(from));
+		const toNet = nets.netAt.get(endpointKey(to));
+		const inherited =
+			(fromNet === undefined ? undefined : netColor(wires, nets, fromNet)) ??
+			(toNet === undefined ? undefined : netColor(wires, nets, toNet));
+		const near: string[] = [];
+		for (const endpoint of [from, to]) {
+			if (endpoint.kind === 'pin' && !near.includes(endpoint.part)) near.push(endpoint.part);
+		}
+		const color = inherited ?? freshNetColor(wires, nets, PALETTE, near);
+		const merging =
+			fromNet !== undefined && toNet !== undefined && fromNet !== toNet
+				? [...(nets.wiresOf.get(fromNet) ?? []), ...(nets.wiresOf.get(toNet) ?? [])]
+				: null;
+
 		const wire = { id: this.#freeId('w'), from, to, color, bend, style: this.wireStyle };
-		this.mutate(() => this.sketch.wires.push(wire));
+		this.mutate(() => {
+			wires.push(wire);
+			if (!merging) return;
+			for (const other of wires) if (merging.includes(other.id)) other.color = color;
+		});
 		this.selected = [{ kind: 'wire', id: wire.id }];
 	}
 

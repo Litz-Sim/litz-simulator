@@ -17,8 +17,8 @@ interface UiState {
 	/** Height in pixels of the open bottom panel; dragging the divider changes it. */
 	bottomHeight: number;
 	/**
-	 * File shown in the bottom editor: `diagram.json`, or a board storage file
-	 * written as `storage:<board id>:<path>`.
+	 * File shown in the bottom editor: `diagram.json`, a board storage file
+	 * written as `storage:<board id>:<path>`, or `asm:<board id>`.
 	 */
 	codeFile: string;
 	/** Board whose console the Serial and Plot panels show; the first one when unset. */
@@ -70,6 +70,15 @@ export function parseVolumePath(value: string): { partId: string; path: string }
 	const split = rest.indexOf(':');
 	if (split <= 0) return null;
 	return { partId: rest.slice(0, split), path: rest.slice(split + 1) };
+}
+
+/** Key for a development board's assembly source. */
+export function asmPath(boardId: string): string {
+	return `asm:${boardId}`;
+}
+
+export function parseAsmPath(value: string): string | null {
+	return value.startsWith('asm:') ? value.slice('asm:'.length) : null;
 }
 
 /** Key for a development board's flash dump. */

@@ -124,6 +124,11 @@ export interface BoardProgram {
 	boot: FirmwareRef | null;
 	ptable: FirmwareRef | null;
 	files: ProgramFile[];
+	/**
+	 * Assembly source for a chip the editor assembles. Present means the board
+	 * runs the assembler's image instead of a firmware file.
+	 */
+	asm?: string;
 }
 
 export interface Sketch {
@@ -181,8 +186,6 @@ export const WIRE_COLORS = [
 	{ name: 'black', value: '#2f3235' },
 	{ name: 'white', value: '#f3f1ea' }
 ] as const;
-
-export const DEFAULT_WIRE_COLOR = '#c8352c';
 
 /** Probe label accents, distinct from the wire palette. */
 export const PROBE_COLORS = [

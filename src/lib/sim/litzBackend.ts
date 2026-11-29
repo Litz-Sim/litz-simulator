@@ -1,6 +1,7 @@
 import { loadLitz, type Display, type Litz, type Session } from '@litz-sim/litz';
 import { m } from '#lib/paraglide/messages.js';
 import type {
+	AssemblyReport,
 	BoardRuntimeInfo,
 	ChipInfo,
 	DebugStop,
@@ -39,6 +40,11 @@ export class LitzBackend implements SimBackend {
 	#displayCache = new Map<number, { version: number; frame: DisplayFrame }>();
 	/** Per-part panels, keyed by diagram id. */
 	#partCache = new Map<string, { version: number; frame: DisplayFrame }>();
+
+	async assemble(chip: string, source: string): Promise<AssemblyReport> {
+		const litz = await runtimePromise();
+		return litz.assemble(chip, source);
+	}
 
 	async load(diagramJson: string, assets?: SimAssets, options?: LoadOptions): Promise<void> {
 		const boards = assets?.boards ?? [];

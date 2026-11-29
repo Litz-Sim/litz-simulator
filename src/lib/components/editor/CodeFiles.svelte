@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { partDef } from '#lib/parts/registry';
 	import { m } from '#lib/paraglide/messages.js';
+	import { DEFAULT_ASSEMBLY, hasAssembler } from '#lib/sim/asm';
 	import { sim } from '#lib/sim/controller.svelte';
 	import { findEntry } from '#lib/sim/python';
 	import { base64ToBytes, bytesToBase64, encodeText, formatBytes } from '#lib/sim/volume';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import type { RuntimeMode, VolumeFile } from '#lib/sketch/types';
-	import { flashPath, storageFile, ui, volumePath } from '#lib/ui.svelte';
+	import { asmPath, flashPath, storageFile, ui, volumePath } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
 
 	/** Files above this size would not fit through the REPL in a useful time. */
@@ -46,6 +47,18 @@
 	function select(boardId: string, name: string): void {
 		ui.bottomOpen = true;
 		ui.codeFile = storageFile(boardId, name);
+	}
+
+	/** Open the board's assembly, creating the starter program on first use. */
+	function openAsm(boardId: string): void {
+		if (doc.programFor(boardId).asm === undefined) doc.setBoardAsm(boardId, DEFAULT_ASSEMBLY);
+		ui.bottomOpen = true;
+		ui.codeFile = asmPath(boardId);
+	}
+
+	function removeAsm(boardId: string): void {
+		doc.clearBoardAsm(boardId);
+		if (ui.codeFile === asmPath(boardId)) ui.codeFile = 'diagram.json';
 	}
 
 	function remove(boardId: string, name: string): void {
@@ -246,7 +259,36 @@
 			</div>
 
 			{#if program.runtime === 'native'}
-				<p class="px-2 py-1 text-[10px] text-stone-400">{m.code_native_hint()}</p>
+				{#if hasAssembler(def.chip)}
+					<div
+						class="group flex items-center rounded-md {ui.codeFile === asmPath(part.id)
+							? 'bg-white text-stone-900 shadow-sm ring-1 ring-stone-300'
+							: 'hover:bg-stone-200/70'}"
+					>
+						<button
+							type="button"
+							class="flex min-w-0 flex-1 items-center gap-1.5 px-1.5 py-1 text-left"
+							title={m.program_asm_file()}
+							onclick={() => openAsm(part.id)}
+						>
+							<Icon name="code" size={12} class="shrink-0 text-stone-400" />
+							<span class="truncate font-mono">{m.program_asm_file()}</span>
+						</button>
+						{#if program.asm !== undefined}
+							<button
+								type="button"
+								class="mr-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-stone-400 opacity-0 group-hover:opacity-100 hover:bg-stone-300 hover:text-stone-700 [@media(pointer:coarse)]:h-7 [@media(pointer:coarse)]:w-7 [@media(pointer:coarse)]:opacity-100"
+								title={m.code_delete_file()}
+								aria-label={m.code_delete_file()}
+								onclick={() => removeAsm(part.id)}
+							>
+								<Icon name="close" size={11} />
+							</button>
+						{/if}
+					</div>
+				{:else}
+					<p class="px-2 py-1 text-[10px] text-stone-400">{m.code_native_hint()}</p>
+				{/if}
 			{:else}
 				{#each program.files as file (file.name)}
 					<div

@@ -5,13 +5,16 @@
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { toLitzDiagram } from '#lib/sketch/export';
 	import {
+		parseAsmPath,
 		parseFlashPath,
 		parseStorageFile,
 		parseVolumePath,
 		ui,
 		type BottomTab
 	} from '#lib/ui.svelte';
+	import { partDef } from '#lib/parts/registry';
 	import AnalysisPanel from './AnalysisPanel.svelte';
+	import AssemblyEditor from './AssemblyEditor.svelte';
 	import CodeFiles from './CodeFiles.svelte';
 	import MeterPanel from './MeterPanel.svelte';
 	import CodeEditor from './CodeEditor.svelte';
@@ -56,6 +59,10 @@
 	const flashBoard = $derived(parseFlashPath(ui.codeFile));
 	const flashImage = $derived(flashBoard ? sim.flashFor(flashBoard) : null);
 
+	const asmBoard = $derived(parseAsmPath(ui.codeFile));
+	const asmProgram = $derived(asmBoard ? doc.programFor(asmBoard) : null);
+	const asmChip = $derived(asmBoard ? (partDef(doc.part(asmBoard)?.type ?? '')?.chip ?? '') : '');
+
 	const fileLabel = $derived(
 		storage
 			? storageLabel
@@ -63,7 +70,9 @@
 				? `${doc.part(volume.partId)?.type ?? volume.partId} / ${volume.path}`
 				: flashBoard
 					? `${flashBoard}.flash`
-					: ui.codeFile
+					: asmBoard
+						? `${asmBoard} / ${m.program_asm_file()}`
+						: ui.codeFile
 	);
 
 	function downloadFlash(): void {
@@ -170,6 +179,12 @@
 							{#key ui.codeFile}
 								{#if ui.codeFile === 'diagram.json'}
 									<CodeEditor value={diagramText} readonly />
+								{:else if asmBoard && asmProgram}
+									<AssemblyEditor
+										chip={asmChip}
+										value={asmProgram.asm ?? ''}
+										onchange={(text: string) => doc.setBoardAsm(asmBoard, text)}
+									/>
 								{:else if storage && storageFile}
 									<CodeEditor
 										value={storageFile.text}

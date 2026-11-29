@@ -83,6 +83,25 @@ export interface ChipInfo {
 	flash: { size: number; bootloader: number; partitionTable: number; app: number };
 }
 
+/** One name the assembled program defined, with the address it stands for. */
+export interface AssemblySymbol {
+	name: string;
+	value: number;
+}
+
+/** A source line the assembler refused, numbered from one. */
+export interface AssemblyDiagnostic {
+	line: number;
+	message: string;
+}
+
+export interface AssemblyReport {
+	/** The image the chip would run; empty when there are diagnostics. */
+	bytes: Uint8Array;
+	symbols: AssemblySymbol[];
+	diagnostics: AssemblyDiagnostic[];
+}
+
 export interface DisplayFrame {
 	width: number;
 	height: number;
@@ -131,6 +150,8 @@ export interface ScopeSnapshot {
 export interface SimBackend {
 	readonly kind: 'none' | 'mock' | 'litz-wasm';
 	load(diagramJson: string, assets?: SimAssets, options?: LoadOptions): Promise<void>;
+	/** Assemble for a chip by name; independent of what is loaded and running. */
+	assemble(chip: string, source: string): Promise<AssemblyReport>;
 	/** The backend the diagram booted, its clock and its flash layout. */
 	chipInfo(): ChipInfo | null;
 	/** Advance at most `steps` scheduling steps; returns simulated milliseconds. */
@@ -201,6 +222,10 @@ export class NullBackend implements SimBackend {
 	readonly kind = 'none';
 
 	async load(): Promise<void> {}
+
+	assemble(): Promise<AssemblyReport> {
+		return Promise.reject(new Error('the simulator module is not available'));
+	}
 
 	chipInfo(): ChipInfo | null {
 		return null;

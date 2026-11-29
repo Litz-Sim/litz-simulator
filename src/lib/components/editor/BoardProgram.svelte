@@ -5,7 +5,7 @@
 	import { sim } from '#lib/sim/controller.svelte';
 	import { doc, pythonEntry } from '#lib/sketch/doc.svelte';
 	import type { RuntimeMode } from '#lib/sketch/types';
-	import { ui } from '#lib/ui.svelte';
+	import { asmPath, ui } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
 
 	let { boardId, chip }: { boardId: string; chip: string | null } = $props();
@@ -63,6 +63,12 @@
 		if (name) ui.codeFile = `storage:${boardId}:${name}`;
 	}
 
+	function openAsm(): void {
+		ui.bottomOpen = true;
+		ui.bottomTab = 'code';
+		ui.codeFile = asmPath(boardId);
+	}
+
 	const button =
 		'flex h-7 items-center justify-center gap-1 rounded-md border border-stone-300 bg-white px-2 text-[11px] text-stone-700 hover:border-stone-400 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:text-[12px]';
 </script>
@@ -86,31 +92,42 @@
 	</div>
 
 	<div class="mt-2 rounded border border-stone-200 bg-white px-2 py-1.5">
-		<div class="flex items-center justify-between gap-2">
-			<span class="text-[11px] text-stone-500">{m.program_firmware()}</span>
-			{#if !program.firmware && bundled}
-				<span class="rounded bg-emerald-100 px-1 py-0.5 text-[9px] text-emerald-700">
-					{m.program_bundled()}
+		{#if program.runtime === 'native' && program.asm !== undefined}
+			<div class="flex items-center gap-2">
+				<span class="min-w-0 flex-1 truncate font-mono text-[11px] text-stone-800">
+					{m.program_asm_file()}
 				</span>
-			{/if}
-		</div>
-		<p
-			class="mt-0.5 truncate font-mono text-[11px] text-stone-800"
-			title={program.firmware?.name ?? bundled?.name ?? ''}
-		>
-			{program.firmware?.name ?? bundled?.name ?? m.program_missing_firmware()}
-		</p>
-		<div class="mt-1.5 flex gap-1">
-			<button type="button" class={button} onclick={() => firmwareInput.click()}>
-				<Icon name="upload" size={12} />
-				{m.program_upload()}
-			</button>
-			{#if program.firmware || program.rom || program.boot || program.ptable}
-				<button type="button" class={button} onclick={useBundled}>
-					{m.program_use_bundled()}
+				<button type="button" class={button} onclick={openAsm}>
+					{m.program_open_files()}
 				</button>
-			{/if}
-		</div>
+			</div>
+		{:else}
+			<div class="flex items-center justify-between gap-2">
+				<span class="text-[11px] text-stone-500">{m.program_firmware()}</span>
+				{#if !program.firmware && bundled}
+					<span class="rounded bg-emerald-100 px-1 py-0.5 text-[9px] text-emerald-700">
+						{m.program_bundled()}
+					</span>
+				{/if}
+			</div>
+			<p
+				class="mt-0.5 truncate font-mono text-[11px] text-stone-800"
+				title={program.firmware?.name ?? bundled?.name ?? ''}
+			>
+				{program.firmware?.name ?? bundled?.name ?? m.program_missing_firmware()}
+			</p>
+			<div class="mt-1.5 flex gap-1">
+				<button type="button" class={button} onclick={() => firmwareInput.click()}>
+					<Icon name="upload" size={12} />
+					{m.program_upload()}
+				</button>
+				{#if program.firmware || program.rom || program.boot || program.ptable}
+					<button type="button" class={button} onclick={useBundled}>
+						{m.program_use_bundled()}
+					</button>
+				{/if}
+			</div>
+		{/if}
 	</div>
 
 	{#if program.runtime !== 'native' && chip?.startsWith('esp32')}

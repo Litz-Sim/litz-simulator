@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -215 200 430">
+	<defs>
+		<linearGradient id="pkg" x1="0" y1="-1" x2="0" y2="1">
+			<stop offset="0" stop-color="#262d32"/><stop offset="1" stop-color="#151a1d"/>
+		</linearGradient>
+		<linearGradient id="leg" x1="0" y1="-1" x2="0" y2="1">
+			<stop offset="0" stop-color="#cfd4d7"/><stop offset="1" stop-color="#8f969b"/>
+		</linearGradient>
+	</defs>
+	<rect x="-80.00" y="-192.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-192.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-172.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-172.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-152.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-152.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-132.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-132.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-112.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-112.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-92.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-92.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-72.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-72.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-52.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-52.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-32.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-32.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="-12.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="-12.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="7.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="7.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="27.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="27.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="47.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="47.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="67.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="67.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="87.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="87.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="107.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="107.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="127.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="127.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="147.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="147.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="167.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="167.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-80.00" y="187.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="62.00" y="187.50" width="18.00" height="5.00" fill="url(#leg)" stroke="#6c7377" stroke-width="0.4"/>
+	<rect x="-62" y="-200" width="124" height="400" rx="6" fill="url(#pkg)" stroke="#07090a" stroke-width="1.2"/>
+	<rect x="-59.4" y="-197.4" width="118.8" height="394.8" rx="5" fill="none" stroke="#59636a" stroke-width="0.4" opacity="0.35"/>
+	<path d="M -12 -200 A 12 12 0 0 0 12 -200" fill="none" stroke="#666f75" stroke-width="0.7"/>
+	<circle cx="-48" cy="-186" r="2.4" fill="#0a0e10" stroke="#666f75" stroke-width="0.5"/>
+	<text x="0.00" y="-8.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle" opacity="0.8">STC89C52RC</text>
+	<text x="0.00" y="8.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5" text-anchor="middle" dominant-baseline="middle" opacity="0.5">MCS-51 · 11.0592 MHz</text>
+	<text x="0.00" y="22.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.4" text-anchor="middle" dominant-baseline="middle" opacity="0.4">40-pin DIP</text>
+	<rect x="-87.50" y="-195.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -190.00)">P1.1</text>
+	<rect x="72.50" y="-195.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -190.00)">P2.1</text>
+	<rect x="-87.50" y="-175.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -170.00)">P1.2</text>
+	<rect x="72.50" y="-175.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -170.00)">P2.2</text>
+	<rect x="-87.50" y="-155.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -150.00)">P1.3</text>
+	<rect x="72.50" y="-155.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -150.00)">P2.3</text>
+	<rect x="-87.50" y="-135.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -130.00)">P1.4</text>
+	<rect x="72.50" y="-135.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -130.00)">P2.4</text>
+	<rect x="-87.50" y="-115.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -110.00)">P1.5</text>
+	<rect x="72.50" y="-115.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -110.00)">P2.5</text>
+	<rect x="-87.50" y="-95.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -90.00)">P1.6</text>
+	<rect x="72.50" y="-95.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -90.00)">P2.6</text>
+	<rect x="-87.50" y="-75.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -70.00)">P1.7</text>
+	<rect x="72.50" y="-75.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="-70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 -70.00)">P2.7</text>
+	<rect x="-87.50" y="-55.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+	<rect x="72.50" y="-55.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+	<rect x="-87.50" y="-35.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -30.00)">P3.0</text>
+	<rect x="72.50" y="-35.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+	<rect x="-87.50" y="-15.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="-10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 -10.00)">P3.1</text>
+	<rect x="72.50" y="-15.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+	<rect x="-87.50" y="5.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 10.00)">P3.2</text>
+	<rect x="72.50" y="5.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="10.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 10.00)">P0.7</text>
+	<rect x="-87.50" y="25.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 30.00)">P3.3</text>
+	<rect x="72.50" y="25.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="30.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 30.00)">P0.6</text>
+	<rect x="-87.50" y="45.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 50.00)">P3.4</text>
+	<rect x="72.50" y="45.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="50.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 50.00)">P0.5</text>
+	<rect x="-87.50" y="65.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 70.00)">P3.5</text>
+	<rect x="72.50" y="65.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="70.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 70.00)">P0.4</text>
+	<rect x="-87.50" y="85.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 90.00)">P3.6</text>
+	<rect x="72.50" y="85.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="90.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 90.00)">P0.3</text>
+	<rect x="-87.50" y="105.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 110.00)">P3.7</text>
+	<rect x="72.50" y="105.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="110.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 110.00)">P0.2</text>
+	<rect x="-87.50" y="125.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+	<rect x="72.50" y="125.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="130.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 130.00)">P0.1</text>
+	<rect x="-87.50" y="145.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 150.00)">GND.2</text>
+	<rect x="72.50" y="145.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="150.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 150.00)">P0.0</text>
+	<rect x="-87.50" y="165.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 170.00)">GND.1</text>
+	<rect x="72.50" y="165.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="67.00" y="170.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 67.00 170.00)">VCC</text>
+	<rect x="-87.50" y="185.00" width="15.00" height="10.00" rx="3" fill="#cba552" stroke="#7d6224" stroke-width="0.5" opacity="1.0"/>
+	<text x="-67.00" y="190.00" fill="#d8d4c8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="5.6" text-anchor="middle" dominant-baseline="middle" opacity="1.0" transform="rotate(-90 -67.00 190.00)">P2.0</text>
+	<rect x="72.50" y="185.00" width="15.00" height="10.00" rx="3" fill="#7f868b" stroke="#5b6267" stroke-width="0.5" opacity="0.45"/>
+</svg>
