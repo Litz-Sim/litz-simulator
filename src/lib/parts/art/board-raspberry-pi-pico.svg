@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width="100%" height="100%" viewBox="-92 -226 184 452" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;">
+<g transform="translate(-92,-219)">
     <g transform="matrix(1,0,0,1,92,222)">
         <path d="M76.67,-200.79C79.981,-200.79 82.67,-198.101 82.67,-194.79L82.67,194.78C82.67,198.091 79.981,200.78 76.67,200.78L-76.68,200.78C-79.991,200.78 -82.68,198.091 -82.68,194.78L-82.68,-194.79C-82.68,-198.101 -79.991,-200.79 -76.68,-200.79L76.67,-200.79Z" style="fill:url(#_Linear1);stroke:rgb(7,9,10);stroke-width:1.2px;"/>
     </g>
@@ -447,4 +448,5 @@
         <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,100,-100,0,-32,-256.79)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
         <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,28.4,-28.4,0,-7.1,-160.09)"><stop offset="0" style="stop-color:rgb(215,219,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(154,162,168);stop-opacity:1"/></linearGradient>
     </defs>
+</g>
 </svg>
