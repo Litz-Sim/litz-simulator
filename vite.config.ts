@@ -19,6 +19,11 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 export default defineConfig({
+	// Yosys loads its WebAssembly through `new URL(..., import.meta.url)`
+	// next to its own bundle. Prebundling rewrites that URL into `.vite/deps`,
+	// where the binaries are not, so the dependency is served as-is.
+	optimizeDeps: { exclude: ['@yowasp/yosys'] },
+
 	plugins: [
 		tailwindcss(),
 		mdsvex({

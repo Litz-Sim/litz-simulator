@@ -202,7 +202,9 @@
 				{ label: m.menu_zoom_in(), hint: '+', run: () => canvasControl.engine?.zoomBy(1.2) },
 				{ label: m.menu_zoom_out(), hint: '−', run: () => canvasControl.engine?.zoomBy(1 / 1.2) },
 				{ separator: true },
-				{ label: m.menu_toggle_bottom(), run: () => (ui.bottomOpen = !ui.bottomOpen) }
+				{ label: m.menu_toggle_bottom(), run: () => (ui.bottomOpen = !ui.bottomOpen) },
+				{ separator: true },
+				{ label: m.menu_fpga(), run: () => void goto(resolve('/fpga')) }
 			]
 		},
 		{

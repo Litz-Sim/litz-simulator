@@ -11,6 +11,7 @@
 	import { cpp } from '@codemirror/lang-cpp';
 	import { python } from '@codemirror/lang-python';
 	import { StreamLanguage, type StreamParser } from '@codemirror/language';
+	import { verilog } from '@codemirror/legacy-modes/mode/verilog';
 	import { EditorState } from '@codemirror/state';
 	import { EditorView, keymap } from '@codemirror/view';
 	import { basicSetup } from 'codemirror';
@@ -169,6 +170,17 @@
 		}
 	};
 
+	const VERILOG_NAMES = `module endmodule input output inout wire reg logic signed unsigned
+		assign always initial begin end if else case casex casez endcase default for while repeat
+		forever function endfunction task endtask localparam parameter integer genvar generate
+		endgenerate posedge negedge`.split(/\s+/);
+
+	const verilogSources = completeFromList([
+		...VERILOG_NAMES.map((label) => ({ label, type: 'keyword' })),
+		{ label: '$display', type: 'function' },
+		{ label: '$finish', type: 'function' }
+	]);
+
 	let {
 		value,
 		readonly = false,
@@ -177,7 +189,7 @@
 	}: {
 		value: string;
 		readonly?: boolean;
-		language?: 'c' | 'python' | 'asm';
+		language?: 'c' | 'python' | 'asm' | 'verilog';
 		onchange?: (text: string) => void;
 	} = $props();
 
@@ -188,23 +200,27 @@
 		const syntax =
 			language === 'asm'
 				? StreamLanguage.define(asmParser)
-				: language === 'python'
-					? python()
-					: cpp();
+				: language === 'verilog'
+					? StreamLanguage.define(verilog)
+					: language === 'python'
+						? python()
+						: cpp();
 		const completion =
 			language === 'python'
 				? autocompletion({ override: [pythonSources, completeAnyWord] })
 				: language === 'asm'
 					? autocompletion({ override: [asmSources, completeAnyWord] })
-					: autocompletion({
-							override: [
-								chipSources,
-								ifNotIn(
-									IDF.map(([label]) => label),
-									completeAnyWord
-								)
-							]
-						});
+					: language === 'verilog'
+						? autocompletion({ override: [verilogSources, completeAnyWord] })
+						: autocompletion({
+								override: [
+									chipSources,
+									ifNotIn(
+										IDF.map(([label]) => label),
+										completeAnyWord
+									)
+								]
+							});
 		const extensions = [basicSetup, syntax, completion, EditorView.lineWrapping];
 		if (readonly) {
 			extensions.push(EditorState.readOnly.of(true));

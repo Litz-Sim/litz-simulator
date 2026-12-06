@@ -281,6 +281,16 @@ Canvas devices drive the running session directly. Push buttons can be pressed, 
 
 The inspector exposes device-specific controls and live state: distance for an HC-SR04, temperature and humidity for an NTC or DHT22, light level for a photoresistor module, voltage and current limit for a bench supply, shaft position for an encoder, axes for a joystick, and keys for a membrane keypad.
 
+## FPGA Playground
+
+View → FPGA Playground opens `/fpga`, a page that takes Verilog instead of a diagram. The source is synthesized by Yosys compiled to WebAssembly in a worker, and the netlist runs on the same page with LEDs, switches, a clock, a waveform and a port table.
+
+The design needs one top module. An input named `clk` or `clock` becomes the clock, `rst` or `reset` the reset button (the active-low `rst_n` forms idle high), `sw`, `sw0…` or `btn…` the switches, and outputs named `led` or `led0…` light the board. Every other port stays visible in the port table; unnamed inputs read zero, and registers start at zero.
+
+Synthesis stops before technology mapping, so the netlist keeps RTL cells (`$dff`, `$mux`, `$add`, …) and a two-valued interpreter evaluates them: combinational cells settle to a fixed point, flip-flops capture on clock edges, and resets follow the cell parameters. Small memories are mapped onto flops by Yosys; a cell the interpreter does not implement is reported by name rather than skipped.
+
+The first synthesis downloads the Yosys runtime (about 90 MB, 14 MB compressed) and the browser caches it. Later designs in the same tab synthesize in a few hundred milliseconds.
+
 ## Keyboard shortcuts
 
 | Key             | Action                                      |
