@@ -131,6 +131,16 @@ export interface BoardProgram {
 	asm?: string;
 }
 
+export interface SketchComment {
+	id: string;
+	author: string;
+	body: string;
+	pinX: number | null;
+	pinY: number | null;
+	resolved: boolean;
+	createdAt: number;
+}
+
 export interface Sketch {
 	format: 'litz-board';
 	version: 1;
@@ -146,6 +156,8 @@ export interface Sketch {
 	probes?: ProbeInstance[];
 	/** Files the host puts on a microSD card or W25Q flash, keyed by part id. */
 	volumes?: Record<string, VolumeFile[]>;
+	/** Review comments and canvas pins saved inside the project document. */
+	comments?: SketchComment[];
 }
 
 /** One file on a storage part's FAT volume; `data` is base64. */

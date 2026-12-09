@@ -235,85 +235,128 @@
 								</ul>
 							{/if}
 						</section>
-
-						<section class="space-y-2 border border-stone-200 p-3">
-							<h3 class="text-[12px] font-semibold text-stone-800">{m.hub_comments_section()}</h3>
-							<form
-								class="flex gap-2"
-								onsubmit={(e) => {
-									e.preventDefault();
-									if (!commentBody.trim()) return;
-									void hub.addComment({ body: commentBody.trim() }).then((ok) => {
-										if (ok) commentBody = '';
-									});
-								}}
-							>
-								<input
-									type="text"
-									bind:value={commentBody}
-									placeholder={m.hub_comment_placeholder()}
-									class="min-w-0 flex-1 border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
-								/>
-								<button
-									type="submit"
-									class="bg-[#1e201d] px-3 py-1 text-[11px] font-medium text-white hover:opacity-90"
-								>
-									{m.hub_comment_post()}
-								</button>
-							</form>
-							{#if hub.loadingComments}
-								<p class="text-[11px] text-stone-500">{m.hub_dialog_loading()}</p>
-							{:else if hub.comments.length === 0}
-								<p class="text-[11px] text-stone-500">{m.hub_comments_empty()}</p>
-							{:else}
-								<ul class="divide-y divide-stone-200 border border-stone-200">
-									{#each hub.comments as c (c.id)}
-										<li class="space-y-1 px-2.5 py-2 {c.resolved ? 'bg-stone-50 opacity-75' : ''}">
-											<div class="flex items-center justify-between gap-2">
-												<span class="text-[11px] font-semibold text-stone-800">
-													@{c.author_login}
-													{#if c.resolved}
-														<span class="ml-1 text-[10px] font-normal text-emerald-700">
-															({m.hub_comment_resolved()})
-														</span>
-													{/if}
-												</span>
-												<div class="flex items-center gap-2 text-[10px]">
-													{#if c.pin_x !== null && c.pin_y !== null}
-														<button
-															type="button"
-															class="text-amber-700 hover:underline"
-															onclick={() => {
-																ui.activeCommentId = c.id;
-																close();
-															}}
-														>
-															{m.hub_comment_jump()}
-														</button>
-													{/if}
-													<button
-														type="button"
-														class="text-stone-600 hover:text-stone-900"
-														onclick={() => void hub.toggleResolveComment(c.id, !c.resolved)}
-													>
-														{c.resolved ? m.hub_comment_reopen() : m.hub_comment_resolve()}
-													</button>
-													<button
-														type="button"
-														class="text-rose-600 hover:text-rose-800"
-														onclick={() => void hub.deleteComment(c.id)}
-													>
-														{m.hub_comment_delete()}
-													</button>
-												</div>
-											</div>
-											<p class="whitespace-pre-wrap text-[11px] text-stone-700">{c.body}</p>
-										</li>
-									{/each}
-								</ul>
-							{/if}
-						</section>
 					{/if}
+
+					<section class="space-y-2 border border-stone-200 p-3">
+						<h3 class="text-[12px] font-semibold text-stone-800">{m.hub_comments_section()}</h3>
+						<form
+							class="flex gap-2"
+							onsubmit={(e) => {
+								e.preventDefault();
+								if (!commentBody.trim()) return;
+								doc.addComment({
+									body: commentBody.trim(),
+									author: hub.user?.login ?? (doc.info.author || 'local')
+								});
+								commentBody = '';
+							}}
+						>
+							<input
+								type="text"
+								bind:value={commentBody}
+								placeholder={m.hub_comment_placeholder()}
+								class="min-w-0 flex-1 border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
+							/>
+							<button
+								type="submit"
+								class="bg-[#1e201d] px-3 py-1 text-[11px] font-medium text-white hover:opacity-90"
+							>
+								{m.hub_comment_post()}
+							</button>
+						</form>
+						{#if doc.comments.length === 0 && hub.comments.length === 0}
+							<p class="text-[11px] text-stone-500">{m.hub_comments_empty()}</p>
+						{:else}
+							<ul class="divide-y divide-stone-200 border border-stone-200">
+								{#each doc.comments as c (c.id)}
+									<li class="space-y-1 px-2.5 py-2 {c.resolved ? 'bg-stone-50 opacity-75' : ''}">
+										<div class="flex items-center justify-between gap-2">
+											<span class="text-[11px] font-semibold text-stone-800">
+												{c.author}
+												{#if c.resolved}
+													<span class="ml-1 text-[10px] font-normal text-emerald-700">
+														({m.hub_comment_resolved()})
+													</span>
+												{/if}
+											</span>
+											<div class="flex items-center gap-2 text-[10px]">
+												{#if c.pinX !== null && c.pinY !== null}
+													<button
+														type="button"
+														class="text-amber-700 hover:underline"
+														onclick={() => {
+															ui.activeCommentId = c.id;
+															close();
+														}}
+													>
+														{m.hub_comment_jump()}
+													</button>
+												{/if}
+												<button
+													type="button"
+													class="text-stone-600 hover:text-stone-900"
+													onclick={() => doc.toggleCommentResolved(c.id)}
+												>
+													{c.resolved ? m.hub_comment_reopen() : m.hub_comment_resolve()}
+												</button>
+												<button
+													type="button"
+													class="text-rose-600 hover:text-rose-800"
+													onclick={() => doc.deleteComment(c.id)}
+												>
+													{m.hub_comment_delete()}
+												</button>
+											</div>
+										</div>
+										<p class="whitespace-pre-wrap text-[11px] text-stone-700">{c.body}</p>
+									</li>
+								{/each}
+								{#each hub.comments as c (c.id)}
+									<li class="space-y-1 px-2.5 py-2 {c.resolved ? 'bg-stone-50 opacity-75' : ''}">
+										<div class="flex items-center justify-between gap-2">
+											<span class="text-[11px] font-semibold text-stone-800">
+												@{c.author_login}
+												{#if c.resolved}
+													<span class="ml-1 text-[10px] font-normal text-emerald-700">
+														({m.hub_comment_resolved()})
+													</span>
+												{/if}
+											</span>
+											<div class="flex items-center gap-2 text-[10px]">
+												{#if c.pin_x !== null && c.pin_y !== null}
+													<button
+														type="button"
+														class="text-amber-700 hover:underline"
+														onclick={() => {
+															ui.activeCommentId = c.id;
+															close();
+														}}
+													>
+														{m.hub_comment_jump()}
+													</button>
+												{/if}
+												<button
+													type="button"
+													class="text-stone-600 hover:text-stone-900"
+													onclick={() => void hub.toggleResolveComment(c.id, !c.resolved)}
+												>
+													{c.resolved ? m.hub_comment_reopen() : m.hub_comment_resolve()}
+												</button>
+												<button
+													type="button"
+													class="text-rose-600 hover:text-rose-800"
+													onclick={() => void hub.deleteComment(c.id)}
+												>
+													{m.hub_comment_delete()}
+												</button>
+											</div>
+										</div>
+										<p class="whitespace-pre-wrap text-[11px] text-stone-700">{c.body}</p>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</section>
 				{:else if tab === 'catalog'}
 					<div class="flex flex-col gap-2 sm:flex-row">
 						<input

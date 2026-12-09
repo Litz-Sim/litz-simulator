@@ -19,6 +19,7 @@ import {
 	type RuntimeMode,
 	type Selection,
 	type Sketch,
+	type SketchComment,
 	type VolumeFile,
 	type WireStyle
 } from './types';
@@ -1014,7 +1015,8 @@ class DocumentStore {
 						view: sketch.view ?? { panX: 0, panY: 0, zoom: 1 },
 						programs: normalizePrograms(sketch.programs),
 						probes: normalizeProbes(sketch.probes),
-						volumes: normalizeVolumes(sketch.volumes)
+						volumes: normalizeVolumes(sketch.volumes),
+						comments: normalizeComments(sketch.comments)
 					}
 				});
 			}
@@ -1159,6 +1161,64 @@ class DocumentStore {
 	breadboards(): { instance: BoardInstance; def: ReturnType<typeof boardDef> }[] {
 		return this.sketch.boards.map((instance) => ({ instance, def: boardDef(instance.type) }));
 	}
+
+	get comments(): SketchComment[] {
+		return this.sketch.comments ?? [];
+	}
+
+	addComment(input: {
+		body: string;
+		author?: string;
+		pinX?: number | null;
+		pinY?: number | null;
+	}): SketchComment {
+		const item: SketchComment = {
+			id: `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+			author: input.author?.trim() || this.info.author?.trim() || 'local',
+			body: input.body.trim(),
+			pinX: input.pinX ?? null,
+			pinY: input.pinY ?? null,
+			resolved: false,
+			createdAt: Math.floor(Date.now() / 1000)
+		};
+		this.sketch.comments = [...(this.sketch.comments ?? []), item];
+		this.bump();
+		return item;
+	}
+
+	toggleCommentResolved(id: string): void {
+		if (!this.sketch.comments) return;
+		this.sketch.comments = this.sketch.comments.map((c) =>
+			c.id === id ? { ...c, resolved: !c.resolved } : c
+		);
+		this.bump();
+	}
+
+	deleteComment(id: string): void {
+		if (!this.sketch.comments) return;
+		this.sketch.comments = this.sketch.comments.filter((c) => c.id !== id);
+		this.bump();
+	}
+}
+
+function normalizeComments(raw: unknown): SketchComment[] {
+	if (!Array.isArray(raw)) return [];
+	const out: SketchComment[] = [];
+	for (const item of raw) {
+		if (!item || typeof item !== 'object') continue;
+		const r = item as Record<string, unknown>;
+		if (typeof r.body !== 'string' || !r.body.trim()) continue;
+		out.push({
+			id: typeof r.id === 'string' && r.id ? r.id : `c-${out.length + 1}`,
+			author: typeof r.author === 'string' && r.author ? r.author : 'local',
+			body: r.body,
+			pinX: typeof r.pinX === 'number' ? r.pinX : null,
+			pinY: typeof r.pinY === 'number' ? r.pinY : null,
+			resolved: Boolean(r.resolved),
+			createdAt: typeof r.createdAt === 'number' ? r.createdAt : Math.floor(Date.now() / 1000)
+		});
+	}
+	return out;
 }
 
 export const doc = new DocumentStore();

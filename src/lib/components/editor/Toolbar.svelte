@@ -169,7 +169,7 @@
 		</button>
 
 		<div class="ml-auto flex items-center gap-1">
-			{#if hub.slug && liveView.mode !== 'viewer'}
+			{#if liveView.mode !== 'viewer'}
 				<button
 					type="button"
 					title={m.tool_pin()}

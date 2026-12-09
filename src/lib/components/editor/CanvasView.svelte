@@ -15,11 +15,47 @@
 	let engine: CanvasEngine | null = null;
 	let draftPin = $state<{ x: number; y: number } | null>(null);
 	let draftBody = $state('');
-	let posting = $state(false);
 
-	const pinnedComments = $derived(
-		hub.comments.filter((c) => c.pin_x !== null && c.pin_y !== null)
-	);
+	interface UnifiedPin {
+		id: string;
+		source: 'project' | 'hub';
+		author: string;
+		body: string;
+		pinX: number;
+		pinY: number;
+		resolved: boolean;
+	}
+
+	const pinnedComments = $derived.by(() => {
+		const list: UnifiedPin[] = [];
+		for (const c of doc.comments) {
+			if (c.pinX !== null && c.pinY !== null) {
+				list.push({
+					id: c.id,
+					source: 'project',
+					author: c.author,
+					body: c.body,
+					pinX: c.pinX,
+					pinY: c.pinY,
+					resolved: c.resolved
+				});
+			}
+		}
+		for (const c of hub.comments) {
+			if (c.pin_x !== null && c.pin_y !== null) {
+				list.push({
+					id: c.id,
+					source: 'hub',
+					author: c.author_login,
+					body: c.body,
+					pinX: c.pin_x,
+					pinY: c.pin_y,
+					resolved: Boolean(c.resolved)
+				});
+			}
+		}
+		return list;
+	});
 
 	function carries(event: DragEvent): boolean {
 		const types = event.dataTransfer?.types;
@@ -59,23 +95,17 @@
 		ui.activeCommentId = null;
 	}
 
-	async function submitPin(event: SubmitEvent): Promise<void> {
+	function submitPin(event: SubmitEvent): void {
 		event.preventDefault();
-		if (!draftPin || !draftBody.trim() || posting) return;
-		posting = true;
-		try {
-			const ok = await hub.addComment({
-				body: draftBody.trim(),
-				pin_x: draftPin.x,
-				pin_y: draftPin.y
-			});
-			if (ok) {
-				draftPin = null;
-				draftBody = '';
-			}
-		} finally {
-			posting = false;
-		}
+		if (!draftPin || !draftBody.trim()) return;
+		doc.addComment({
+			body: draftBody.trim(),
+			author: hub.user?.login ?? (doc.info.author || 'local'),
+			pinX: draftPin.x,
+			pinY: draftPin.y
+		});
+		draftPin = null;
+		draftBody = '';
 	}
 
 	onMount(() => {
@@ -120,8 +150,8 @@
 
 	<div class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
 		{#each pinnedComments as c, i (c.id)}
-			{@const sx = (c.pin_x ?? 0) * doc.sketch.view.zoom + doc.sketch.view.panX}
-			{@const sy = (c.pin_y ?? 0) * doc.sketch.view.zoom + doc.sketch.view.panY}
+			{@const sx = c.pinX * doc.sketch.view.zoom + doc.sketch.view.panX}
+			{@const sy = c.pinY * doc.sketch.view.zoom + doc.sketch.view.panY}
 			<div
 				class="pointer-events-auto absolute"
 				style="left: {sx}px; top: {sy}px; transform: translate(-50%, -100%);"
@@ -143,7 +173,7 @@
 						class="mt-1.5 w-64 border border-stone-300 bg-white p-2.5 text-[11px] shadow-md"
 					>
 						<div class="flex items-center justify-between gap-2">
-							<span class="font-semibold text-stone-900">@{c.author_login}</span>
+							<span class="font-semibold text-stone-900">{c.author}</span>
 							<button
 								type="button"
 								class="text-stone-400 hover:text-stone-700"
@@ -157,7 +187,10 @@
 							<button
 								type="button"
 								class="text-[10px] font-medium text-stone-600 hover:text-stone-900"
-								onclick={() => void hub.toggleResolveComment(c.id, !c.resolved)}
+								onclick={() => {
+									if (c.source === 'project') doc.toggleCommentResolved(c.id);
+									else void hub.toggleResolveComment(c.id, !c.resolved);
+								}}
 							>
 								{c.resolved ? m.hub_comment_reopen() : m.hub_comment_resolve()}
 							</button>
@@ -166,7 +199,8 @@
 								class="text-[10px] text-rose-600 hover:text-rose-800"
 								onclick={() => {
 									ui.activeCommentId = null;
-									void hub.deleteComment(c.id);
+									if (c.source === 'project') doc.deleteComment(c.id);
+									else void hub.deleteComment(c.id);
 								}}
 							>
 								{m.hub_comment_delete()}
@@ -201,7 +235,7 @@
 					</button>
 					<button
 						type="submit"
-						disabled={posting || !draftBody.trim()}
+						disabled={!draftBody.trim()}
 						class="bg-stone-900 px-2.5 py-1 text-[10px] font-medium text-white hover:bg-stone-700 disabled:opacity-50"
 					>
 						{m.hub_comment_post()}
