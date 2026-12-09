@@ -260,7 +260,6 @@ class HubClient {
 			if (!blobResp.ok) throw new Error(`Blob HTTP ${blobResp.status}`);
 			const blob = (await blobResp.json()) as { sha256: string };
 
-			const evalResult = evaluateAssertions(this.assignment.assertions_json);
 			const subResp = await fetch(
 				`${HUB_API_BASE}/api/assignments/${encodeURIComponent(this.assignment.id)}/submit`,
 				{
@@ -269,14 +268,13 @@ class HubClient {
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({
 						blob_sha256: blob.sha256,
-						score: evalResult.score,
-						passed: evalResult.passed,
-						report_json: evalResult.report
+						serial_output: (sim.serial ?? '').slice(-20000)
 					})
 				}
 			);
 			if (!subResp.ok) throw new Error(`Submit HTTP ${subResp.status}`);
-			this.submitStatus = m.hub_assignment_submitted({ score: String(evalResult.score) });
+			const graded = (await subResp.json()) as { score?: number };
+			this.submitStatus = m.hub_assignment_submitted({ score: String(graded.score ?? 0) });
 			return true;
 		} catch (err) {
 			this.error = err instanceof Error ? err.message : String(err);
@@ -417,70 +415,6 @@ class HubClient {
 			this.saving = false;
 		}
 	}
-}
-
-function evaluateAssertions(rawJson: string): {
-	score: number;
-	passed: boolean;
-	report: Record<string, unknown>;
-} {
-	let rules: Array<{
-		type?: string;
-		count?: number;
-		part_type?: string;
-		text?: string;
-		weight?: number;
-	}> = [];
-	try {
-		const parsed = JSON.parse(rawJson || '[]');
-		if (Array.isArray(parsed)) rules = parsed;
-	} catch {
-		rules = [];
-	}
-
-	const parts = doc.sketch.parts;
-	const wires = doc.sketch.wires;
-	const serial = sim.serial ?? '';
-
-	if (rules.length === 0) {
-		return {
-			score: 100,
-			passed: true,
-			report: { parts: parts.length, wires: wires.length, checks: [] }
-		};
-	}
-
-	const explicitTotal = rules.reduce((acc, r) => acc + (typeof r.weight === 'number' ? r.weight : 0), 0);
-	const defaultWeight = Math.round(100 / rules.length);
-	let earned = 0;
-	let totalWeight = 0;
-	const checks: Array<{ type: string; ok: boolean; weight: number }> = [];
-
-	for (const r of rules) {
-		const kind = String(r.type ?? '');
-		const weight = typeof r.weight === 'number' && r.weight > 0 ? r.weight : explicitTotal > 0 ? 0 : defaultWeight;
-		let ok = false;
-		if (kind === 'min_parts') {
-			ok = parts.length >= (r.count ?? 1);
-		} else if (kind === 'min_wires') {
-			ok = wires.length >= (r.count ?? 1);
-		} else if (kind === 'has_part_type' && r.part_type) {
-			ok = parts.some((p) => p.type === r.part_type);
-		} else if (kind === 'serial_contains' && r.text) {
-			ok = serial.includes(r.text);
-		}
-		if (ok) earned += weight;
-		totalWeight += weight;
-		checks.push({ type: kind, ok, weight });
-	}
-
-	const score = totalWeight > 0 ? Math.min(100, Math.round((earned * 100) / totalWeight)) : 100;
-	const passed = checks.every((c) => c.ok);
-	return {
-		score,
-		passed,
-		report: { parts: parts.length, wires: wires.length, checks }
-	};
 }
 
 function redirectToHubLogin(): void {
