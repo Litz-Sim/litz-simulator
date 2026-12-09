@@ -3,8 +3,12 @@ import { buildPackage, installPackage } from '#lib/parts/custom.svelte';
 import { doc } from '#lib/sketch/doc.svelte';
 import { ui } from '#lib/ui.svelte';
 
-export const HUB_API_BASE = import.meta.env.VITE_HUB_API ?? 'http://localhost:8787';
-export const HUB_FRONT_BASE = import.meta.env.VITE_HUB_FRONT ?? 'http://localhost:5173';
+export const HUB_API_BASE =
+	import.meta.env.VITE_HUB_API ??
+	(import.meta.env.DEV ? 'http://localhost:8787' : 'https://hub-api.litzsim.top');
+export const HUB_FRONT_BASE =
+	import.meta.env.VITE_HUB_FRONT ??
+	(import.meta.env.DEV ? 'http://localhost:5173' : 'https://hub.litzsim.top');
 
 interface HubProject {
 	slug: string;
