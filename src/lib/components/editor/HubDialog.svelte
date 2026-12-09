@@ -2,15 +2,19 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { link } from '#lib/sim/editorLink.svelte';
 	import { hub, HUB_FRONT_BASE, type HubVisibility } from '#lib/sim/hub.svelte';
+	import { liveView } from '#lib/sim/liveView.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { ui } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
 
 	let titleInput = $state('');
 	let visibilityInput = $state<HubVisibility>('public');
-	let tab = $state<'projects' | 'catalog'>('projects');
+	let tab = $state<'projects' | 'catalog' | 'collab'>('projects');
 	let catalogSearch = $state('');
 	let catalogKind = $state('');
+	let snapshotLabel = $state('');
+	let commentBody = $state('');
+	let copiedLive = $state(false);
 
 	const filteredCatalog = $derived.by(() => {
 		const q = catalogSearch.trim().toLowerCase();
@@ -104,10 +108,213 @@
 				>
 					{m.hub_dialog_tab_catalog()}
 				</button>
+				<button
+					type="button"
+					class="border-b-2 px-3 py-2 font-medium transition-colors {tab === 'collab'
+						? 'border-stone-800 text-stone-900'
+						: 'border-transparent text-stone-500 hover:text-stone-800'}"
+					onclick={() => {
+						tab = 'collab';
+						if (hub.slug) {
+							void hub.loadSnapshots(hub.slug);
+							void hub.loadComments(hub.slug);
+						}
+					}}
+				>
+					{m.hub_dialog_tab_collab()}
+				</button>
 			</div>
 
 			<div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-3 text-[12px]">
-				{#if tab === 'catalog'}
+				{#if tab === 'collab'}
+					<section class="space-y-2 border border-stone-200 bg-stone-50 p-3">
+						<div class="flex items-center justify-between gap-2">
+							<h3 class="text-[12px] font-semibold text-stone-800">{m.hub_live_section()}</h3>
+							{#if liveView.mode === 'host'}
+								<span class="bg-emerald-700 px-1.5 py-0.5 text-[10px] font-medium text-white">
+									{m.live_host_banner({ viewers: String(liveView.viewers) })}
+								</span>
+							{/if}
+						</div>
+						<p class="text-[11px] text-stone-600">{m.hub_live_desc()}</p>
+						<div class="flex flex-wrap items-center gap-2">
+							{#if liveView.mode === 'host'}
+								<button
+									type="button"
+									class="border border-stone-300 bg-white px-2.5 py-1 text-[11px] text-stone-800 hover:border-stone-400"
+									onclick={() => {
+										void navigator.clipboard?.writeText(liveView.shareUrl);
+										copiedLive = true;
+										setTimeout(() => (copiedLive = false), 1500);
+									}}
+								>
+									{copiedLive ? m.live_copied() : m.live_copy()}
+								</button>
+								<button
+									type="button"
+									class="border border-rose-300 bg-white px-2.5 py-1 text-[11px] text-rose-700 hover:bg-rose-50"
+									onclick={() => void liveView.stopHost()}
+								>
+									{m.live_stop()}
+								</button>
+							{:else if liveView.mode === 'off'}
+								<button
+									type="button"
+									disabled={liveView.starting}
+									class="bg-[#1e201d] px-3 py-1.5 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50"
+									onclick={() => void liveView.startHost()}
+								>
+									{m.live_start()}
+								</button>
+							{/if}
+							{#if hub.slug}
+								<button
+									type="button"
+									class="ml-auto border border-stone-300 bg-white px-2.5 py-1 text-[11px] text-stone-800 hover:border-stone-500"
+									onclick={() => void hub.forkCurrentProject()}
+								>
+									{m.hub_fork_btn()}
+								</button>
+							{/if}
+						</div>
+					</section>
+
+					{#if !hub.slug}
+						<p class="border border-stone-200 bg-stone-50 px-3 py-3 text-[11px] text-stone-500">
+							{m.hub_dialog_open_first()}
+						</p>
+					{:else}
+						<section class="space-y-2 border border-stone-200 p-3">
+							<h3 class="text-[12px] font-semibold text-stone-800">{m.hub_snapshots_section()}</h3>
+							<form
+								class="flex gap-2"
+								onsubmit={(e) => {
+									e.preventDefault();
+									const label = snapshotLabel.trim() || 'Snapshot';
+									void hub.createSnapshot(label).then((ok) => {
+										if (ok) snapshotLabel = '';
+									});
+								}}
+							>
+								<input
+									type="text"
+									bind:value={snapshotLabel}
+									placeholder={m.hub_snapshot_placeholder()}
+									class="min-w-0 flex-1 border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
+								/>
+								<button
+									type="submit"
+									class="bg-[#1e201d] px-3 py-1 text-[11px] font-medium text-white hover:opacity-90"
+								>
+									{m.hub_snapshot_save()}
+								</button>
+							</form>
+							{#if hub.loadingSnapshots}
+								<p class="text-[11px] text-stone-500">{m.hub_dialog_loading()}</p>
+							{:else if hub.snapshots.length === 0}
+								<p class="text-[11px] text-stone-500">{m.hub_snapshots_empty()}</p>
+							{:else}
+								<ul class="divide-y divide-stone-200 border border-stone-200">
+									{#each hub.snapshots as snap (snap.id)}
+										<li class="flex items-center justify-between gap-2 px-2.5 py-1.5">
+											<div class="min-w-0">
+												<div class="truncate font-medium text-stone-800">{snap.label}</div>
+												<div class="text-[10px] text-stone-400">
+													@{snap.author_login} · {new Date(snap.created_at * 1000).toLocaleString()}
+												</div>
+											</div>
+											<button
+												type="button"
+												class="shrink-0 border border-stone-300 bg-white px-2 py-0.5 text-[11px] text-stone-700 hover:border-stone-500"
+												onclick={() => void hub.restoreSnapshot(snap.id)}
+											>
+												{m.hub_snapshot_restore()}
+											</button>
+										</li>
+									{/each}
+								</ul>
+							{/if}
+						</section>
+
+						<section class="space-y-2 border border-stone-200 p-3">
+							<h3 class="text-[12px] font-semibold text-stone-800">{m.hub_comments_section()}</h3>
+							<form
+								class="flex gap-2"
+								onsubmit={(e) => {
+									e.preventDefault();
+									if (!commentBody.trim()) return;
+									void hub.addComment({ body: commentBody.trim() }).then((ok) => {
+										if (ok) commentBody = '';
+									});
+								}}
+							>
+								<input
+									type="text"
+									bind:value={commentBody}
+									placeholder={m.hub_comment_placeholder()}
+									class="min-w-0 flex-1 border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
+								/>
+								<button
+									type="submit"
+									class="bg-[#1e201d] px-3 py-1 text-[11px] font-medium text-white hover:opacity-90"
+								>
+									{m.hub_comment_post()}
+								</button>
+							</form>
+							{#if hub.loadingComments}
+								<p class="text-[11px] text-stone-500">{m.hub_dialog_loading()}</p>
+							{:else if hub.comments.length === 0}
+								<p class="text-[11px] text-stone-500">{m.hub_comments_empty()}</p>
+							{:else}
+								<ul class="divide-y divide-stone-200 border border-stone-200">
+									{#each hub.comments as c (c.id)}
+										<li class="space-y-1 px-2.5 py-2 {c.resolved ? 'bg-stone-50 opacity-75' : ''}">
+											<div class="flex items-center justify-between gap-2">
+												<span class="text-[11px] font-semibold text-stone-800">
+													@{c.author_login}
+													{#if c.resolved}
+														<span class="ml-1 text-[10px] font-normal text-emerald-700">
+															({m.hub_comment_resolved()})
+														</span>
+													{/if}
+												</span>
+												<div class="flex items-center gap-2 text-[10px]">
+													{#if c.pin_x !== null && c.pin_y !== null}
+														<button
+															type="button"
+															class="text-amber-700 hover:underline"
+															onclick={() => {
+																ui.activeCommentId = c.id;
+																close();
+															}}
+														>
+															{m.hub_comment_jump()}
+														</button>
+													{/if}
+													<button
+														type="button"
+														class="text-stone-600 hover:text-stone-900"
+														onclick={() => void hub.toggleResolveComment(c.id, !c.resolved)}
+													>
+														{c.resolved ? m.hub_comment_reopen() : m.hub_comment_resolve()}
+													</button>
+													<button
+														type="button"
+														class="text-rose-600 hover:text-rose-800"
+														onclick={() => void hub.deleteComment(c.id)}
+													>
+														{m.hub_comment_delete()}
+													</button>
+												</div>
+											</div>
+											<p class="whitespace-pre-wrap text-[11px] text-stone-700">{c.body}</p>
+										</li>
+									{/each}
+								</ul>
+							{/if}
+						</section>
+					{/if}
+				{:else if tab === 'catalog'}
 					<div class="flex flex-col gap-2 sm:flex-row">
 						<input
 							type="search"

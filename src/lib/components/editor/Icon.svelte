@@ -24,6 +24,7 @@
 	import LockOpen from '@lucide/svelte/icons/lock-open';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import Maximize2 from '@lucide/svelte/icons/maximize-2';
+	import MessageSquarePlus from '@lucide/svelte/icons/message-square-plus';
 	import Minus from '@lucide/svelte/icons/minus';
 	import Monitor from '@lucide/svelte/icons/monitor';
 	import MousePointer2 from '@lucide/svelte/icons/mouse-pointer-2';
@@ -31,6 +32,7 @@
 	import PanelBottom from '@lucide/svelte/icons/panel-bottom';
 	import Play from '@lucide/svelte/icons/play';
 	import Plus from '@lucide/svelte/icons/plus';
+	import Radio from '@lucide/svelte/icons/radio';
 	import Redo2 from '@lucide/svelte/icons/redo-2';
 	import RotateCw from '@lucide/svelte/icons/rotate-cw';
 	import Save from '@lucide/svelte/icons/save';
@@ -82,8 +84,10 @@
 		palette: Palette,
 		panel: PanelBottom,
 		parts: LayoutGrid,
+		pin: MessageSquarePlus,
 		play: Play,
 		plus: Plus,
+		radio: Radio,
 		redo: Redo2,
 		rotate: RotateCw,
 		save: Save,

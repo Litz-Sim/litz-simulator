@@ -61,6 +61,31 @@ export interface HubAssignment {
 	assertions_json: string;
 }
 
+export interface HubSnapshot {
+	id: string;
+	project_id: string;
+	author_id: string;
+	author_login: string;
+	label: string;
+	r2_key: string;
+	created_at: number;
+}
+
+export interface HubComment {
+	id: string;
+	project_id: string;
+	author_id: string;
+	author_login: string;
+	author_avatar: string;
+	body: string;
+	pin_x: number | null;
+	pin_y: number | null;
+	target_ref: string | null;
+	resolved: number;
+	created_at: number;
+	updated_at: number;
+}
+
 interface HubCatalogDetail {
 	item: {
 		slug: string;
@@ -97,6 +122,10 @@ class HubClient {
 	assignment = $state<HubAssignment | null>(null);
 	submitting = $state(false);
 	submitStatus = $state<string | null>(null);
+	snapshots = $state<HubSnapshot[]>([]);
+	loadingSnapshots = $state(false);
+	comments = $state<HubComment[]>([]);
+	loadingComments = $state(false);
 
 	async refreshMe(): Promise<HubUser | null> {
 		this.loadingMe = true;
@@ -224,7 +253,12 @@ class HubClient {
 			}
 			const meta = (await metaResp.json()) as HubProject;
 			const sha = meta.r2_key.replace(/^blobs\//, '');
-			return await this.loadBlob(sha, meta.slug, meta.title, meta.visibility ?? 'public');
+			const ok = await this.loadBlob(sha, meta.slug, meta.title, meta.visibility ?? 'public');
+			if (ok) {
+				void this.loadSnapshots(meta.slug);
+				void this.loadComments(meta.slug);
+			}
+			return ok;
 		} catch (err) {
 			this.error = err instanceof Error ? err.message : String(err);
 			return false;
@@ -459,6 +493,163 @@ class HubClient {
 			return null;
 		} finally {
 			this.saving = false;
+		}
+	}
+
+	async loadSnapshots(slug = this.slug): Promise<void> {
+		if (!slug) {
+			this.snapshots = [];
+			return;
+		}
+		this.loadingSnapshots = true;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(slug)}/snapshots`,
+				{ credentials: 'include' }
+			);
+			if (resp.ok) {
+				this.snapshots = (await resp.json()) as HubSnapshot[];
+			}
+		} finally {
+			this.loadingSnapshots = false;
+		}
+	}
+
+	async createSnapshot(label: string): Promise<boolean> {
+		if (!this.slug) return false;
+		this.error = null;
+		try {
+			const snapshot = JSON.parse(doc.projectJSON()) as unknown;
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/snapshots`,
+				{
+					method: 'POST',
+					credentials: 'include',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({
+						label: label.trim() || 'Snapshot',
+						snapshot_json: snapshot
+					})
+				}
+			);
+			if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+			await this.loadSnapshots(this.slug);
+			return true;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async restoreSnapshot(snapshotId: string): Promise<boolean> {
+		if (!this.slug) return false;
+		this.error = null;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/snapshots/${encodeURIComponent(snapshotId)}/restore`,
+				{ method: 'POST', credentials: 'include' }
+			);
+			if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+			return await this.loadFromHub(this.slug);
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async loadComments(slug = this.slug): Promise<void> {
+		if (!slug) {
+			this.comments = [];
+			return;
+		}
+		this.loadingComments = true;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(slug)}/comments`,
+				{ credentials: 'include' }
+			);
+			if (resp.ok) {
+				this.comments = (await resp.json()) as HubComment[];
+			}
+		} finally {
+			this.loadingComments = false;
+		}
+	}
+
+	async addComment(input: {
+		body: string;
+		pin_x?: number | null;
+		pin_y?: number | null;
+		target_ref?: string | null;
+	}): Promise<boolean> {
+		if (!this.slug) return false;
+		if (!this.user) {
+			this.login();
+			return false;
+		}
+		this.error = null;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/comments`,
+				{
+					method: 'POST',
+					credentials: 'include',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify(input)
+				}
+			);
+			if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+			await this.loadComments(this.slug);
+			return true;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async toggleResolveComment(id: string, resolved: boolean): Promise<void> {
+		if (!this.slug) return;
+		const resp = await fetch(
+			`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/comments/${encodeURIComponent(id)}/resolve`,
+			{
+				method: 'PATCH',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ resolved })
+			}
+		);
+		if (resp.ok) await this.loadComments(this.slug);
+	}
+
+	async deleteComment(id: string): Promise<void> {
+		if (!this.slug) return;
+		const resp = await fetch(
+			`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/comments/${encodeURIComponent(id)}`,
+			{ method: 'DELETE', credentials: 'include' }
+		);
+		if (resp.ok) await this.loadComments(this.slug);
+	}
+
+	async forkCurrentProject(): Promise<string | null> {
+		if (!this.slug) return null;
+		if (!this.user) {
+			this.login();
+			return null;
+		}
+		this.error = null;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}/fork`,
+				{ method: 'POST', credentials: 'include' }
+			);
+			if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+			const forked = (await resp.json()) as HubProject;
+			await this.loadFromHub(forked.slug);
+			void this.loadMyProjects();
+			return forked.slug;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return null;
 		}
 	}
 }

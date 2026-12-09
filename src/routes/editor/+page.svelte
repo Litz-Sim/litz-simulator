@@ -24,6 +24,7 @@
 	import { sim } from '#lib/sim/controller.svelte';
 	import { link } from '#lib/sim/editorLink.svelte';
 	import { hub, HUB_FRONT_BASE } from '#lib/sim/hub.svelte';
+	import { liveView } from '#lib/sim/liveView.svelte';
 	import * as live from '#lib/sim/live';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { projects } from '#lib/storage/projects.svelte';
@@ -34,6 +35,7 @@
 	// Below the xl breakpoint the side panels become drawers over the canvas.
 	let partsOpen = $state(false);
 	let inspectorOpen = $state(false);
+	let copiedLiveBanner = $state(false);
 	let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
 	onMount(() => {
@@ -45,6 +47,7 @@
 		}
 		const params = new URLSearchParams(location.search);
 		embedMode = params.get('embed') === '1';
+		const liveRoomId = params.get('live');
 		const assignmentId = params.get('assignment');
 		const hubSlug = params.get('hub');
 		const blobSha = params.get('blob');
@@ -55,7 +58,10 @@
 		if (!embedMode) {
 			void hub.refreshMe();
 		}
-		if (assignmentId) {
+		if (liveRoomId) {
+			tool = 'pan';
+			void liveView.joinViewer(liveRoomId);
+		} else if (assignmentId) {
 			void hub.loadAssignment(assignmentId).then((loaded) => {
 				if (loaded) requestAnimationFrame(() => canvasControl.engine?.fit());
 			});
@@ -96,11 +102,24 @@
 	$effect(() => {
 		void doc.rev;
 		void doc.activeTab;
+		if (liveView.mode === 'host') {
+			liveView.scheduleProjectSync();
+		}
+		if (liveView.mode === 'viewer') return;
 		clearTimeout(saveTimer);
 		saveTimer = setTimeout(() => {
 			doc.save();
 			projects.queue();
 		}, 500);
+	});
+
+	$effect(() => {
+		void sim.running;
+		void sim.ms;
+		void sim.serial;
+		if (liveView.mode === 'host') {
+			liveView.scheduleSimSync();
+		}
 	});
 
 	// Each document runs its own session: a tab switch never leaves another
@@ -166,6 +185,66 @@
 
 		<main class="relative min-w-0 flex-1 bg-[#f7f4ec]">
 			<CanvasView {tool} />
+
+			{#if liveView.mode !== 'off'}
+				<div
+					class="pointer-events-auto absolute top-3 left-1/2 z-30 flex -translate-x-1/2 flex-wrap items-center gap-2 border px-3 py-1.5 text-[11px] shadow-sm {liveView.mode ===
+					'host'
+						? 'border-emerald-700 bg-emerald-950 text-white'
+						: 'border-amber-600 bg-amber-50 text-stone-900'}"
+				>
+					<span class="h-2 w-2 rounded-full {liveView.mode === 'host' || liveView.hostOnline ? 'bg-emerald-400 animate-pulse' : 'bg-stone-400'}"></span>
+					{#if liveView.mode === 'host'}
+						<span class="font-medium">{m.live_host_banner({ viewers: String(liveView.viewers) })}</span>
+						<button
+							type="button"
+							class="border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] hover:bg-white/20"
+							onclick={() => {
+								void navigator.clipboard?.writeText(liveView.shareUrl);
+								copiedLiveBanner = true;
+								setTimeout(() => (copiedLiveBanner = false), 1500);
+							}}
+						>
+							{copiedLiveBanner ? m.live_copied() : m.live_copy()}
+						</button>
+						<button
+							type="button"
+							class="border border-rose-400/40 bg-rose-600/80 px-2 py-0.5 text-[10px] hover:bg-rose-600"
+							onclick={() => void liveView.stopHost()}
+						>
+							{m.live_stop()}
+						</button>
+					{:else}
+						<span class="font-medium">
+							{liveView.hostOnline
+								? m.live_viewer_banner({
+										host: liveView.hostLogin ?? 'host',
+										viewers: String(liveView.viewers)
+									})
+								: m.live_viewer_offline()}
+						</span>
+						{#if hub.slug}
+							<button
+								type="button"
+								class="bg-[#1e201d] px-2 py-0.5 text-[10px] font-medium text-white hover:opacity-90"
+								onclick={() => {
+									liveView.leaveViewer();
+									void hub.forkCurrentProject();
+								}}
+							>
+								{m.live_fork()}
+							</button>
+						{/if}
+						<button
+							type="button"
+							class="border border-stone-300 bg-white px-2 py-0.5 text-[10px] text-stone-700 hover:border-stone-500"
+							onclick={() => liveView.leaveViewer()}
+						>
+							{m.live_leave()}
+						</button>
+					{/if}
+				</div>
+			{/if}
 
 			{#if hub.assignment}
 				<div class="pointer-events-auto absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 border border-stone-300 bg-white/95 px-3 py-1.5 text-xs">

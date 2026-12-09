@@ -3,8 +3,11 @@
 	import { colorLabel } from '#lib/i18n/labels';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { Tool } from '#lib/canvas/engine';
+	import { hub } from '#lib/sim/hub.svelte';
+	import { liveView } from '#lib/sim/liveView.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { WIRE_COLORS } from '#lib/sketch/types';
+	import { ui } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
 
 	let { tool = $bindable('select') }: { tool?: Tool } = $props();
@@ -166,6 +169,35 @@
 		</button>
 
 		<div class="ml-auto flex items-center gap-1">
+			{#if hub.slug && liveView.mode !== 'viewer'}
+				<button
+					type="button"
+					title={m.tool_pin()}
+					aria-pressed={ui.commentPinMode}
+					class="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] transition-colors [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:text-[13px] {ui.commentPinMode
+						? 'bg-amber-600 text-white'
+						: 'text-stone-600 hover:bg-stone-200 hover:text-stone-900'}"
+					onclick={() => (ui.commentPinMode = !ui.commentPinMode)}
+				>
+					<Icon name="pin" size={14} />
+				</button>
+			{/if}
+			{#if liveView.mode !== 'viewer'}
+				<button
+					type="button"
+					title={liveView.mode === 'host' ? m.live_stop() : m.live_start()}
+					aria-pressed={liveView.mode === 'host'}
+					class="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] transition-colors [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:text-[13px] {liveView.mode === 'host'
+						? 'bg-emerald-700 text-white'
+						: 'text-stone-600 hover:bg-stone-200 hover:text-stone-900'}"
+					onclick={() => {
+						if (liveView.mode === 'host') void liveView.stopHost();
+						else void liveView.startHost();
+					}}
+				>
+					<Icon name="radio" size={14} />
+				</button>
+			{/if}
 			<button
 				type="button"
 				title={m.snap_hint()}

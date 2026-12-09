@@ -30,6 +30,10 @@ interface UiState {
 	serialEnding: SerialEnding;
 	/** Display part the Screen panel shows; the first one in the circuit when unset. */
 	screenPart: string | null;
+	/** When true, clicking on the canvas places a comment pin. */
+	commentPinMode: boolean;
+	/** Currently expanded comment pin ID on the canvas. */
+	activeCommentId: string | null;
 }
 
 /** Small pieces of chrome state shared by the menu bar, canvas and page. */
@@ -47,7 +51,9 @@ export const ui: UiState = $state({
 	codeFile: 'diagram.json',
 	serialBoard: null,
 	serialEnding: 'lf',
-	screenPart: null
+	screenPart: null,
+	commentPinMode: false,
+	activeCommentId: null
 });
 
 /** Key for a file in a development board's storage. */
