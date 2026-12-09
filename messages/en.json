@@ -536,5 +536,12 @@
 	"hub_dialog_projects_section": "My Cloud Projects",
 	"hub_dialog_projects_empty": "No cloud projects yet. Save your current circuit above.",
 	"hub_dialog_load_btn": "Open",
-	"hub_dialog_loading": "Loading…"
+	"hub_dialog_loading": "Loading…",
+	"hub_dialog_tab_projects": "Projects",
+	"hub_dialog_tab_catalog": "Parts Market",
+	"hub_dialog_catalog_search": "Search part name or slug…",
+	"hub_dialog_catalog_empty": "No matching catalog parts.",
+	"hub_dialog_installing": "Importing…",
+	"hub_dialog_installed": "Imported {slug}",
+	"hub_dialog_verified": "Verified"
 }

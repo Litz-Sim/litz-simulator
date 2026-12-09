@@ -536,5 +536,12 @@
 	"hub_dialog_projects_section": "我的云端项目",
 	"hub_dialog_projects_empty": "暂无云端项目，可将当前电路保存到 Hub。",
 	"hub_dialog_load_btn": "加载",
-	"hub_dialog_loading": "加载中…"
+	"hub_dialog_loading": "加载中…",
+	"hub_dialog_tab_projects": "云端项目",
+	"hub_dialog_tab_catalog": "器件集市",
+	"hub_dialog_catalog_search": "搜索器件名称或 slug…",
+	"hub_dialog_catalog_empty": "暂无匹配的集市器件。",
+	"hub_dialog_installing": "导入中…",
+	"hub_dialog_installed": "已导入 {slug}",
+	"hub_dialog_verified": "认证"
 }

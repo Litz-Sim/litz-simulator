@@ -33,6 +33,16 @@ export interface HubEntitlement {
 	status: string;
 }
 
+export interface HubCatalogItem {
+	id: string;
+	slug: string;
+	name: string;
+	kind: string;
+	summary: string;
+	verified: number;
+	latest_version: string;
+}
+
 export interface HubAssignment {
 	id: string;
 	title: string;
@@ -68,6 +78,9 @@ class HubClient {
 	loadingMe = $state(false);
 	myProjects = $state<HubProject[]>([]);
 	loadingProjects = $state(false);
+	catalogItems = $state<HubCatalogItem[]>([]);
+	loadingCatalog = $state(false);
+	installingSlug = $state<string | null>(null);
 
 	assignment = $state<HubAssignment | null>(null);
 	submitting = $state(false);
@@ -113,6 +126,27 @@ class HubClient {
 			}
 		} finally {
 			this.loadingProjects = false;
+		}
+	}
+
+	async loadCatalog(kind?: string): Promise<void> {
+		this.loadingCatalog = true;
+		this.error = null;
+		try {
+			const params = new URLSearchParams({ limit: '60' });
+			if (kind) params.set('kind', kind);
+			const resp = await fetch(`${HUB_API_BASE}/api/catalog?${params.toString()}`, {
+				credentials: 'include'
+			});
+			if (!resp.ok) {
+				this.error = `HTTP ${resp.status}`;
+				return;
+			}
+			this.catalogItems = (await resp.json()) as HubCatalogItem[];
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+		} finally {
+			this.loadingCatalog = false;
 		}
 	}
 
@@ -242,6 +276,8 @@ class HubClient {
 		const clean = slug.trim();
 		if (!clean) return false;
 		this.error = null;
+		this.status = null;
+		this.installingSlug = clean;
 		try {
 			const resp = await fetch(`${HUB_API_BASE}/api/catalog/${encodeURIComponent(clean)}`, {
 				credentials: 'include'
@@ -281,10 +317,13 @@ class HubClient {
 				images
 			});
 			installPackage(zip, `${detail.item.slug}.zip`);
+			this.status = m.hub_dialog_installed({ slug: detail.item.slug });
 			return true;
 		} catch (err) {
 			this.error = err instanceof Error ? err.message : String(err);
 			return false;
+		} finally {
+			this.installingSlug = null;
 		}
 	}
 

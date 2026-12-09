@@ -7,6 +7,22 @@
 
 	let titleInput = $state('');
 	let visibilityInput = $state<HubVisibility>('public');
+	let tab = $state<'projects' | 'catalog'>('projects');
+	let catalogSearch = $state('');
+	let catalogKind = $state('');
+
+	const filteredCatalog = $derived.by(() => {
+		const q = catalogSearch.trim().toLowerCase();
+		return hub.catalogItems.filter((item) => {
+			if (catalogKind && item.kind !== catalogKind) return false;
+			if (!q) return true;
+			return (
+				item.name.toLowerCase().includes(q) ||
+				item.slug.toLowerCase().includes(q) ||
+				item.summary.toLowerCase().includes(q)
+			);
+		});
+	});
 
 	$effect(() => {
 		if (ui.hubOpen) {
@@ -15,6 +31,7 @@
 			void hub.refreshMe().then((u) => {
 				if (u) void hub.loadMyProjects();
 			});
+			void hub.loadCatalog();
 		}
 	});
 
@@ -64,8 +81,111 @@
 				</button>
 			</div>
 
+			<div class="flex shrink-0 border-b border-stone-200 px-3 text-[12px]">
+				<button
+					type="button"
+					class="border-b-2 px-3 py-2 font-medium transition-colors {tab === 'projects'
+						? 'border-stone-800 text-stone-900'
+						: 'border-transparent text-stone-500 hover:text-stone-800'}"
+					onclick={() => (tab = 'projects')}
+				>
+					{m.hub_dialog_tab_projects()}
+				</button>
+				<button
+					type="button"
+					class="border-b-2 px-3 py-2 font-medium transition-colors {tab === 'catalog'
+						? 'border-stone-800 text-stone-900'
+						: 'border-transparent text-stone-500 hover:text-stone-800'}"
+					onclick={() => {
+						tab = 'catalog';
+						if (hub.catalogItems.length === 0) void hub.loadCatalog();
+					}}
+				>
+					{m.hub_dialog_tab_catalog()}
+				</button>
+			</div>
+
 			<div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-3 text-[12px]">
-				{#if hub.user}
+				{#if tab === 'catalog'}
+					<div class="flex flex-col gap-2 sm:flex-row">
+						<input
+							type="search"
+							bind:value={catalogSearch}
+							placeholder={m.hub_dialog_catalog_search()}
+							class="min-w-0 flex-1 border border-stone-300 bg-white px-2.5 py-1.5 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
+						/>
+						<select
+							bind:value={catalogKind}
+							class="border border-stone-300 bg-white px-2 py-1.5 text-[12px] text-stone-800 focus:border-stone-500 focus:outline-none"
+						>
+							<option value="">All</option>
+							<option value="part">part</option>
+							<option value="board">board</option>
+							<option value="mcu">mcu</option>
+						</select>
+					</div>
+
+					{#if hub.status}
+						<p class="text-[11px] text-emerald-700">{hub.status}</p>
+					{/if}
+					{#if hub.error}
+						<p class="text-[11px] text-red-700">{hub.error}</p>
+					{/if}
+
+					{#if hub.loadingCatalog}
+						<p class="border border-stone-200 bg-stone-50 px-3 py-3 text-[11px] text-stone-500">
+							{m.hub_dialog_loading()}
+						</p>
+					{:else if filteredCatalog.length === 0}
+						<p class="border border-stone-200 bg-stone-50 px-3 py-3 text-[11px] text-stone-500">
+							{m.hub_dialog_catalog_empty()}
+						</p>
+					{:else}
+						<ul class="divide-y divide-stone-200 border border-stone-200">
+							{#each filteredCatalog as item (item.slug)}
+								<li class="flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+									<div class="min-w-0">
+										<div class="flex flex-wrap items-center gap-1.5">
+											<span class="truncate font-medium text-stone-800">{item.name}</span>
+											<span class="border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[10px] text-stone-500">
+												{item.kind}
+											</span>
+											<span class="font-mono text-[10px] text-stone-400">v{item.latest_version}</span>
+											{#if item.verified === 1}
+												<span class="border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] text-emerald-700">
+													{m.hub_dialog_verified()}
+												</span>
+											{/if}
+										</div>
+										{#if item.summary}
+											<p class="mt-0.5 line-clamp-2 text-[11px] text-stone-500">{item.summary}</p>
+										{/if}
+									</div>
+									<div class="flex shrink-0 flex-wrap items-center gap-1.5">
+										<a
+											href={`${HUB_FRONT_BASE}/catalog/${encodeURIComponent(item.slug)}`}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="border border-stone-300 bg-white px-2 py-1 text-[11px] text-stone-600 hover:border-stone-400"
+										>
+											{m.hub_open_hub()}
+										</a>
+										<button
+											type="button"
+											disabled={hub.installingSlug === item.slug}
+											class="bg-[#1e201d] px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50"
+											onclick={() => void hub.installCatalogPart(item.slug)}
+										>
+											{hub.installingSlug === item.slug
+												? m.hub_dialog_installing()
+												: m.hub_catalog_install()}
+										</button>
+									</div>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				{:else if hub.user}
 					<div class="flex flex-col gap-3 border border-stone-200 bg-stone-50 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
 						<div class="flex min-w-0 items-center gap-2.5">
 							{#if hub.user.avatar_url}
