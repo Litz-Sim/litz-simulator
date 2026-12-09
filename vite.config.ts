@@ -18,13 +18,56 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+const YOSYS_CORE_CDN =
+	'https://cdn.jsdelivr.net/npm/@yowasp/yosys@0.71.188-dev.1267/gen/yosys.core.wasm';
+
+/**
+ * Cloudflare Pages rejects any single asset over 25 MiB, and `@yowasp/yosys`'s
+ * `yosys.core.wasm` is ~65 MiB. Rewrite its `new URL('./yosys.core.wasm', import.meta.url)`
+ * reference to jsDelivr in production builds so Vite does not emit the binary into `dist/`.
+ */
+function yosysExternalWasm() {
+	return {
+		name: 'litz-yosys-external-wasm',
+		enforce: 'pre' as const,
+		apply: 'build' as const,
+		transform(code: string, id: string) {
+			if (!id.includes('yosys') || !code.includes('yosys.core.wasm')) return null;
+			const updated = code.replaceAll(
+				/new\s+URL\(\s*['"]\.\/yosys\.core\.wasm['"]\s*,\s*import\.meta\.url\s*\)/g,
+				JSON.stringify(YOSYS_CORE_CDN)
+			);
+			return updated === code ? null : { code: updated, map: null };
+		},
+		generateBundle(
+			_: unknown,
+			bundle: Record<string, { type: string; code?: string }>
+		) {
+			for (const [fileName, output] of Object.entries(bundle)) {
+				if (/yosys\.core-[^/]+\.wasm$/.test(fileName)) {
+					delete bundle[fileName];
+				} else if (output.type === 'chunk' && output.code?.includes('yosys.core-')) {
+					output.code = output.code.replaceAll(
+						/new\s+URL\(\s*[`'"]assets\/yosys\.core-[^`'"]+\.wasm[`'"]\s*,\s*self\.location\.href\s*\)\.href/g,
+						JSON.stringify(YOSYS_CORE_CDN)
+					);
+				}
+			}
+		}
+	};
+}
+
 export default defineConfig({
 	// Yosys loads its WebAssembly through `new URL(..., import.meta.url)`
 	// next to its own bundle. Prebundling rewrites that URL into `.vite/deps`,
 	// where the binaries are not, so the dependency is served as-is.
 	optimizeDeps: { exclude: ['@yowasp/yosys'] },
+	worker: {
+		plugins: () => [yosysExternalWasm()]
+	},
 
 	plugins: [
+		yosysExternalWasm(),
 		tailwindcss(),
 		mdsvex({
 			heading_ids: true,
