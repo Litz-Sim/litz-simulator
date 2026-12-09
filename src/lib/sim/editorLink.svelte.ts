@@ -10,6 +10,7 @@ export interface LinkArtifact {
 	sha256: string;
 	size: number;
 	board: string | null;
+	url?: string | null;
 }
 
 interface Hello {
@@ -369,7 +370,7 @@ class EditorLink {
 		// ws:// -> http://, wss:// -> https://; the artifact route sits on the
 		// same port as the socket.
 		const base = this.#url.replace(/^ws/, 'http').replace(/\/ws$/, '');
-		const url = `${base}/artifact/${artifact.sha256}`;
+		const url = artifact.url || `${base}/artifact/${artifact.sha256}`;
 		try {
 			const response = await fetch(url, {
 				cache: 'no-store',

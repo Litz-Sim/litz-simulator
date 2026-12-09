@@ -104,6 +104,44 @@
 		}
 	}
 
+	function parseEngValue(raw: string): number | null {
+		const trimmed = raw.trim().replace(/,/g, '');
+		if (!trimmed) return null;
+		const direct = Number(trimmed);
+		if (Number.isFinite(direct)) return direct;
+
+		const multipliers: Record<string, number> = {
+			p: 1e-12,
+			n: 1e-9,
+			u: 1e-6,
+			µ: 1e-6,
+			μ: 1e-6,
+			m: 1e-3,
+			r: 1,
+			R: 1,
+			v: 1,
+			V: 1,
+			k: 1e3,
+			K: 1e3,
+			M: 1e6,
+			G: 1e9
+		};
+		// Match standard suffix (4.7k, 100n, 16M) or infix radix (4k7, 3v3, 1r5).
+		const infix = /^([+-]?\d+)([pnuµμmrRvVkKMG])(\d+)$/.exec(trimmed);
+		if (infix) {
+			const mult = multipliers[infix[2]];
+			const val = Number(`${infix[1]}.${infix[3]}`);
+			return mult !== undefined && Number.isFinite(val) ? val * mult : null;
+		}
+		const suffix = /^([+-]?(?:\d+\.?\d*|\.\d+))\s*([pnuµμmkKMG])(?:[A-Za-zΩω]*)$/.exec(trimmed);
+		if (suffix) {
+			const mult = multipliers[suffix[2]];
+			const val = Number(suffix[1]);
+			return mult !== undefined && Number.isFinite(val) ? val * mult : null;
+		}
+		return null;
+	}
+
 	function levelLabel(level: Level | null): string {
 		if (level === 'high') return m.level_high();
 		if (level === 'low') return m.level_low();
@@ -225,12 +263,21 @@
 						</div>
 					{:else if attr.type === 'number'}
 						<input
-							type="number"
-							step="any"
+							type="text"
+							inputmode="decimal"
+							autocomplete="off"
+							spellcheck="false"
 							value={String(part.attrs[attr.name] ?? attr.default)}
-							onchange={(event) =>
-								doc.setAttr(part.id, attr.name, Number(event.currentTarget.value))}
-							class="mt-0.5 w-full rounded border border-stone-300 bg-white px-2 py-1 text-[13px]"
+							onchange={(event) => {
+								const parsed = parseEngValue(event.currentTarget.value);
+								if (parsed !== null) {
+									doc.setAttr(part.id, attr.name, parsed);
+									event.currentTarget.value = String(parsed);
+								} else {
+									event.currentTarget.value = String(part.attrs[attr.name] ?? attr.default);
+								}
+							}}
+							class="mt-0.5 w-full rounded border border-stone-300 bg-white px-2 py-1 font-mono text-[13px] tabular-nums"
 						/>
 					{:else}
 						<input

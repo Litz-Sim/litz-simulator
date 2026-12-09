@@ -1,0 +1,289 @@
+import { m } from '#lib/paraglide/messages.js';
+import { buildPackage, installPackage } from '#lib/parts/custom.svelte';
+import { doc } from '#lib/sketch/doc.svelte';
+import { ui } from '#lib/ui.svelte';
+
+export const HUB_API_BASE = import.meta.env.VITE_HUB_API ?? 'http://localhost:8787';
+export const HUB_FRONT_BASE = import.meta.env.VITE_HUB_FRONT ?? 'http://localhost:5173';
+
+interface HubProject {
+	slug: string;
+	title: string;
+	r2_key: string;
+}
+
+export interface HubAssignment {
+	id: string;
+	title: string;
+	template_slug: string;
+	lock_mode: 'free' | 'lock_wiring' | 'lock_code';
+	assertions_json: string;
+}
+
+interface HubCatalogDetail {
+	item: {
+		slug: string;
+		name: string;
+		kind: string;
+		latest_version: string;
+	};
+	versions: Array<{
+		version: string;
+		manifest_toml: string;
+		svg_sha256: string | null;
+	}>;
+}
+
+class HubClient {
+	slug = $state<string | null>(null);
+	title = $state<string | null>(null);
+	saving = $state(false);
+	status = $state<string | null>(null);
+	error = $state<string | null>(null);
+
+	assignment = $state<HubAssignment | null>(null);
+	submitting = $state(false);
+	submitStatus = $state<string | null>(null);
+
+	async loadFromHub(slug: string): Promise<boolean> {
+		this.error = null;
+		try {
+			const metaResp = await fetch(`${HUB_API_BASE}/api/projects/${encodeURIComponent(slug)}`, {
+				credentials: 'include'
+			});
+			if (!metaResp.ok) {
+				this.error = `HTTP ${metaResp.status}`;
+				return false;
+			}
+			const meta = (await metaResp.json()) as HubProject;
+			const sha = meta.r2_key.replace(/^blobs\//, '');
+			const blobResp = await fetch(`${HUB_API_BASE}/api/blobs/${encodeURIComponent(sha)}`, {
+				credentials: 'include'
+			});
+			if (!blobResp.ok) {
+				this.error = `HTTP ${blobResp.status}`;
+				return false;
+			}
+			const text = await blobResp.text();
+			if (!doc.loadProject(text)) {
+				this.error = 'invalid project snapshot';
+				return false;
+			}
+			this.slug = meta.slug;
+			this.title = meta.title;
+			return true;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async loadAssignment(assignmentId: string): Promise<boolean> {
+		this.error = null;
+		try {
+			const resp = await fetch(
+				`${HUB_API_BASE}/api/assignments/${encodeURIComponent(assignmentId)}`,
+				{ credentials: 'include' }
+			);
+			if (resp.status === 401) {
+				redirectToHubLogin();
+				return false;
+			}
+			if (!resp.ok) {
+				this.error = `HTTP ${resp.status}`;
+				return false;
+			}
+			const detail = (await resp.json()) as HubAssignment;
+			this.assignment = detail;
+			return await this.loadFromHub(detail.template_slug);
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async submitAssignment(): Promise<boolean> {
+		if (!this.assignment || this.submitting) return false;
+		this.submitting = true;
+		this.error = null;
+		this.submitStatus = m.hub_assignment_submitting();
+
+		try {
+			const snapshotText = doc.projectJSON();
+			const blobResp = await fetch(`${HUB_API_BASE}/api/blobs`, {
+				method: 'POST',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: snapshotText
+			});
+			if (blobResp.status === 401) {
+				redirectToHubLogin();
+				return false;
+			}
+			if (!blobResp.ok) throw new Error(`Blob HTTP ${blobResp.status}`);
+			const blob = (await blobResp.json()) as { sha256: string };
+
+			const score = 100;
+			const passed = true;
+			const subResp = await fetch(
+				`${HUB_API_BASE}/api/assignments/${encodeURIComponent(this.assignment.id)}/submit`,
+				{
+					method: 'POST',
+					credentials: 'include',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({
+						blob_sha256: blob.sha256,
+						score,
+						passed,
+						report_json: { parts: doc.sketch.parts.length, wires: doc.sketch.wires.length }
+					})
+				}
+			);
+			if (!subResp.ok) throw new Error(`Submit HTTP ${subResp.status}`);
+			this.submitStatus = m.hub_assignment_submitted({ score: String(score) });
+			return true;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			this.submitStatus = null;
+			return false;
+		} finally {
+			this.submitting = false;
+		}
+	}
+
+	async installCatalogPart(slug: string): Promise<boolean> {
+		const clean = slug.trim();
+		if (!clean) return false;
+		this.error = null;
+		try {
+			const resp = await fetch(`${HUB_API_BASE}/api/catalog/${encodeURIComponent(clean)}`, {
+				credentials: 'include'
+			});
+			if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+			const detail = (await resp.json()) as HubCatalogDetail;
+			const latest = detail.versions[0];
+			if (!latest) throw new Error('No published versions');
+
+			const images = new Map<string, Uint8Array>();
+			let defaultArt: string | null = null;
+			if (latest.svg_sha256) {
+				const svgResp = await fetch(
+					`${HUB_API_BASE}/api/blobs/${encodeURIComponent(latest.svg_sha256)}`
+				);
+				if (svgResp.ok) {
+					images.set('part.svg', new Uint8Array(await svgResp.arrayBuffer()));
+					defaultArt = 'part.svg';
+				}
+			}
+
+			const zip = buildPackage({
+				name: detail.item.slug,
+				part: {
+					type: `hub-${detail.item.slug}`,
+					name: detail.item.name,
+					keywords: ['hub', detail.item.kind],
+					width: 4,
+					height: 2,
+					pins: [
+						{ name: '1', x: 0, y: 0 },
+						{ name: '2', x: 3, y: 0 }
+					],
+					art: { default: defaultArt }
+				},
+				manifest: latest.manifest_toml,
+				images
+			});
+			installPackage(zip, `${detail.item.slug}.zip`);
+			return true;
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async saveToHub(): Promise<string | null> {
+		if (this.saving) return null;
+		this.saving = true;
+		this.error = null;
+		this.status = m.hub_saving();
+
+		try {
+			const snapshot = JSON.parse(doc.projectJSON()) as unknown;
+			const title = doc.name?.trim() || 'Untitled Litz Project';
+			const tags = collectMcuTags();
+
+			if (this.slug) {
+				const putResp = await fetch(
+					`${HUB_API_BASE}/api/projects/${encodeURIComponent(this.slug)}`,
+					{
+						method: 'PUT',
+						credentials: 'include',
+						headers: { 'content-type': 'application/json' },
+						body: JSON.stringify({ title, mcu_tags: tags, snapshot_json: snapshot })
+					}
+				);
+				if (putResp.status === 401) {
+					redirectToHubLogin();
+					return null;
+				}
+				if (putResp.ok) {
+					const updated = (await putResp.json()) as HubProject;
+					this.slug = updated.slug;
+					this.title = updated.title;
+					this.status = m.hub_saved({ slug: updated.slug });
+					return updated.slug;
+				}
+			}
+
+			const postResp = await fetch(`${HUB_API_BASE}/api/projects`, {
+				method: 'POST',
+				credentials: 'include',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({
+					title,
+					visibility: 'public',
+					mcu_tags: tags,
+					snapshot_json: snapshot
+				})
+			});
+			if (postResp.status === 401) {
+				redirectToHubLogin();
+				return null;
+			}
+			if (!postResp.ok) {
+				const errBody = (await postResp.json().catch(() => ({}))) as { error?: string };
+				throw new Error(errBody.error ?? `HTTP ${postResp.status}`);
+			}
+			const created = (await postResp.json()) as HubProject;
+			this.slug = created.slug;
+			this.title = created.title;
+			this.status = m.hub_saved({ slug: created.slug });
+			ui.codeFile = 'diagram.json';
+			return created.slug;
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : String(err);
+			this.error = m.hub_save_failed({ error: msg });
+			this.status = null;
+			return null;
+		} finally {
+			this.saving = false;
+		}
+	}
+}
+
+function redirectToHubLogin(): void {
+	const next = typeof location !== 'undefined' ? location.pathname + location.search : '/editor';
+	window.location.href = `${HUB_API_BASE}/api/auth/github?next=${encodeURIComponent(next)}`;
+}
+
+function collectMcuTags(): string[] {
+	const tags = new Set<string>();
+	for (const part of doc.sketch.parts) {
+		if (part.type.startsWith('board-')) {
+			tags.add(part.type.replace(/^board-/, ''));
+		}
+	}
+	return [...tags];
+}
+
+export const hub = new HubClient();

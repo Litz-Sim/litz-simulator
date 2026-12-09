@@ -6,6 +6,7 @@ export type SerialEnding = 'lf' | 'cr' | 'crlf';
 
 interface UiState {
 	settingsOpen: boolean;
+	partPackagesOpen: boolean;
 	projectOpen: boolean;
 	examplesOpen: boolean;
 	/** The connect dialog for `litz connect-editor`. */
@@ -32,6 +33,7 @@ interface UiState {
 /** Small pieces of chrome state shared by the menu bar, canvas and page. */
 export const ui: UiState = $state({
 	settingsOpen: false,
+	partPackagesOpen: false,
 	projectOpen: false,
 	examplesOpen: false,
 	linkOpen: false,

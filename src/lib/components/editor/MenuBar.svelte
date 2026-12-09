@@ -4,6 +4,7 @@
 	import { canvasControl } from '#lib/canvas/control';
 	import { m } from '#lib/paraglide/messages.js';
 	import { sim } from '#lib/sim/controller.svelte';
+	import { hub } from '#lib/sim/hub.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { ui } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
@@ -171,7 +172,9 @@
 				{ separator: true },
 				{ label: m.menu_project_info(), run: () => (ui.projectOpen = true) },
 				{ label: m.menu_save_project(), hint: '⌘S', run: () => doc.save() },
+				{ label: m.hub_save_to_hub(), run: () => void hub.saveToHub() },
 				{ label: m.menu_projects(), run: () => (ui.projectsOpen = true) },
+				{ label: m.settings_parts(), run: () => (ui.partPackagesOpen = true) },
 				{ label: m.menu_import_project(), run: () => projectInput.click() },
 				{ label: m.menu_export_project(), run: exportProject },
 				{ separator: true },
@@ -326,7 +329,7 @@
 >
 	<div class="flex shrink-0 items-center gap-2 pl-1">
 		<span
-			class="grid h-7 w-7 place-items-center rounded-lg bg-[#2f6fd0] text-white shadow-sm [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-8"
+			class="grid h-7 w-7 place-items-center bg-[#1e201d] text-white [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-8"
 		>
 			<Icon name="chip" size={16} />
 		</span>

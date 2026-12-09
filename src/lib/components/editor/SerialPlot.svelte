@@ -403,12 +403,12 @@
 		</div>
 	</div>
 
-	<div class="flex shrink-0 items-center gap-1 border-t border-stone-200 px-1.5 py-1">
+	<div class="flex shrink-0 items-center gap-1.5 border-t border-stone-200 bg-stone-50 px-3 py-1.5">
 		<button
 			type="button"
 			aria-label={m.zoom_out()}
 			title={m.zoom_out()}
-			class="grid h-5 w-5 place-items-center rounded border border-stone-300 bg-white text-[12px] leading-none text-stone-600 hover:border-stone-400"
+			class="grid h-7 w-7 place-items-center rounded border border-stone-300 bg-white text-[13px] leading-none text-stone-600 hover:border-stone-400 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:w-9"
 			onclick={() => zoomBy(1 / ZOOM_STEP)}
 		>
 			−
@@ -417,14 +417,14 @@
 			type="button"
 			aria-label={m.zoom_in()}
 			title={m.zoom_in()}
-			class="grid h-5 w-5 place-items-center rounded border border-stone-300 bg-white text-[12px] leading-none text-stone-600 hover:border-stone-400"
+			class="grid h-7 w-7 place-items-center rounded border border-stone-300 bg-white text-[13px] leading-none text-stone-600 hover:border-stone-400 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:w-9"
 			onclick={() => zoomBy(ZOOM_STEP)}
 		>
 			+
 		</button>
 		<button
 			type="button"
-			class="ml-1 rounded border border-stone-300 bg-white px-1.5 py-0.5 text-[10px] text-stone-600 hover:border-stone-400"
+			class="ml-1 h-7 rounded border border-stone-300 bg-white px-2.5 text-[11px] text-stone-600 hover:border-stone-400 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:px-3"
 			onclick={fit}
 		>
 			{m.zoom_fit()}

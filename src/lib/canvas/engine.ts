@@ -5,6 +5,21 @@ import { partDef } from '#lib/parts/registry';
 import type { PinDef } from '#lib/parts/types';
 import { sim } from '#lib/sim/controller.svelte';
 
+function faultedPartIds(error: string | null): Set<string> {
+	const ids = new Set<string>();
+	if (!error) return ids;
+	const bracketMatch = /at \[([^\]]+)\]/.exec(error);
+	if (bracketMatch) {
+		for (const item of bracketMatch[1].split(',')) {
+			const partId = item.trim().split('.')[0]?.trim();
+			if (partId) ids.add(partId);
+		}
+	}
+	const partMatch = /at part '([^']+)'/.exec(error);
+	if (partMatch?.[1]) ids.add(partMatch[1]);
+	return ids;
+}
+
 /** Pressed while the pointer is down; released on pointer-up. */
 const MOMENTARY_BUTTONS: readonly string[] = [
 	'litz-pushbutton',
@@ -70,7 +85,9 @@ function panelGlass(type: string): { x: number; y: number; w: number; h: number 
 	}
 }
 
-export type Tool = 'select' | 'wire' | 'probe';
+export type Tool = 'select' | 'pan' | 'wire' | 'probe';
+
+const TOUCH_CONNECT_OFFSET_Y = -38;
 
 type Hit =
 	| { kind: 'pin'; part: PartInstance; pin: PinDef; point: Point }
@@ -448,6 +465,15 @@ export class CanvasEngine {
 			ctx.lineWidth = 2 / zoom;
 			ctx.setLineDash([7 / zoom, 5 / zoom]);
 			ctx.strokeRect(-def.width / 2 - 5, -def.height / 2 - 5, def.width + 10, def.height + 10);
+			ctx.restore();
+		}
+		if (faultedPartIds(sim.error).has(part.id)) {
+			ctx.save();
+			ctx.translate(part.x, part.y);
+			ctx.rotate((part.rotate * Math.PI) / 180);
+			ctx.strokeStyle = '#dc2626';
+			ctx.lineWidth = 2.5 / zoom;
+			ctx.strokeRect(-def.width / 2 - 4, -def.height / 2 - 4, def.width + 8, def.height + 8);
 			ctx.restore();
 		}
 	}
@@ -933,9 +959,9 @@ export class CanvasEngine {
 		ui.bottomHeight = Math.min(room, Math.max(ui.bottomHeight, 320));
 	};
 
-	#pointerPos(event: MouseEvent): Point {
+	#pointerPos(event: MouseEvent, offsetY = 0): Point {
 		const rect = this.#canvas.getBoundingClientRect();
-		return this.screenToWorld(event.clientX - rect.left, event.clientY - rect.top);
+		return this.screenToWorld(event.clientX - rect.left, event.clientY - rect.top + offsetY);
 	}
 
 	/** A world point in the part's unrotated local frame. */
@@ -1064,6 +1090,48 @@ export class CanvasEngine {
 		this.#moved = false;
 
 		if (event.button === 1 || this.#space) {
+			const view = doc.sketch.view;
+			this.#drag = {
+				kind: 'pan',
+				startX: screen.x,
+				startY: screen.y,
+				panX: view.panX,
+				panY: view.panY
+			};
+			return;
+		}
+
+		if (this.#tool === 'pan') {
+			const hit = this.#hitTest(point);
+			if (hit?.kind === 'part' && sim.running) {
+				if (MOMENTARY_BUTTONS.includes(hit.part.type)) {
+					doc.select('part', hit.part.id, false);
+					this.#pressed = hit.part.id;
+					sim.press(hit.part.id, true);
+					this.invalidate();
+					return;
+				}
+				if (LATCHING_SWITCHES.includes(hit.part.type)) {
+					doc.select('part', hit.part.id, false);
+					sim.press(hit.part.id, true);
+					sim.press(hit.part.id, false);
+					this.invalidate();
+					return;
+				}
+				if (this.#touchPanel(hit.part, point, true)) {
+					doc.select('part', hit.part.id, false);
+					this.#touching = hit.part.id;
+					this.invalidate();
+					return;
+				}
+				if (hit.part.type === 'litz-potentiometer') {
+					doc.select('part', hit.part.id, false);
+					this.#drag = { kind: 'control', partId: hit.part.id };
+					this.#turnControl(hit.part, point);
+					this.invalidate();
+					return;
+				}
+			}
 			const view = doc.sketch.view;
 			this.#drag = {
 				kind: 'pan',
@@ -1251,8 +1319,10 @@ export class CanvasEngine {
 		}
 
 		if (this.#drag?.kind === 'connect') {
-			this.#drag.point = point;
-			this.#hover = this.#hitTest(point);
+			const target =
+				event.pointerType === 'touch' ? this.#pointerPos(event, TOUCH_CONNECT_OFFSET_Y) : point;
+			this.#drag.point = target;
+			this.#hover = this.#hitTest(target);
 			this.#moved = true;
 			this.invalidate();
 			return;
@@ -1387,7 +1457,10 @@ export class CanvasEngine {
 		this.#drag = null;
 
 		if (drag?.kind === 'connect') {
-			const point = this.#pointerPos(event);
+			const point =
+				event.pointerType === 'touch'
+					? this.#pointerPos(event, TOUCH_CONNECT_OFFSET_Y)
+					: this.#pointerPos(event);
 			const hit = this.#hitTest(point);
 			const to = hit ? this.#endpointOf(hit) : null;
 			if (to && JSON.stringify(to) !== JSON.stringify(drag.from)) doc.addWire(drag.from, to);

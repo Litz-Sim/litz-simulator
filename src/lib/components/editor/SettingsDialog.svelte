@@ -2,7 +2,7 @@
 	import { untrack } from 'svelte';
 	import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { installPackage, packages, removePackage } from '#lib/parts/custom.svelte';
+	import { packages } from '#lib/parts/custom.svelte';
 	import { sim } from '#lib/sim/controller.svelte';
 	import { link } from '#lib/sim/editorLink.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
@@ -40,8 +40,6 @@
 		}
 	];
 
-	let input = $state<HTMLInputElement>();
-	let error = $state<string | null>(null);
 	let draft = $state<S3Settings>({ ...projects.settings });
 	let testState = $state<'idle' | 'ok' | 'error'>('idle');
 	/** The bucket flavour, which is a different question from where projects live. */
@@ -151,26 +149,12 @@
 
 	function close(): void {
 		ui.settingsOpen = false;
-		error = null;
 	}
 
 	async function chooseLocale(locale: 'en' | 'zh'): Promise<void> {
 		if (getLocale() === locale) return;
 		await setLocale(locale);
 		window.location.reload();
-	}
-
-	async function importFile(event: Event): Promise<void> {
-		const field = event.currentTarget as HTMLInputElement;
-		const file = field.files?.[0];
-		field.value = '';
-		if (!file) return;
-		error = null;
-		try {
-			installPackage(new Uint8Array(await file.arrayBuffer()), file.name);
-		} catch (failure) {
-			error = failure instanceof Error ? failure.message : String(failure);
-		}
 	}
 
 	function setSpeed(value: string): void {
@@ -232,13 +216,13 @@
 							type="button"
 							aria-label={m.settings_snap()}
 							aria-pressed={doc.snap}
-							class="h-6 w-11 rounded-full p-0.5 transition-colors {doc.snap
+							class="h-6 w-11 rounded-none p-0.5 transition-colors {doc.snap
 								? 'bg-stone-800'
 								: 'bg-stone-300'}"
 							onclick={() => (doc.snap = !doc.snap)}
 						>
 							<span
-								class="block h-5 w-5 rounded-full bg-white shadow transition-transform {doc.snap
+								class="block h-5 w-5 rounded-none bg-white transition-transform {doc.snap
 									? 'translate-x-5'
 									: ''}"
 							></span>
@@ -262,59 +246,26 @@
 				</section>
 
 				<section class="px-3 py-3">
-					<div class="flex items-center justify-between gap-2">
-						<h3 class="text-[11px] font-medium tracking-wide text-stone-500">
-							{m.settings_parts()}
-						</h3>
-						<input
-							bind:this={input}
-							type="file"
-							accept=".zip,application/zip"
-							class="hidden"
-							onchange={importFile}
-						/>
+					<div class="flex items-center justify-between gap-3">
+						<div class="flex items-center gap-2">
+							<h3 class="text-[11px] font-medium tracking-wide text-stone-500">
+								{m.settings_parts()}
+							</h3>
+							<span class="bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-stone-500 tabular-nums">
+								{packages.length}
+							</span>
+						</div>
 						<button
 							type="button"
-							class="flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[12px] text-stone-700 hover:border-stone-400 [@media(pointer:coarse)]:py-2"
-							onclick={() => input?.click()}
+							class="border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-700 hover:border-stone-400 [@media(pointer:coarse)]:py-2"
+							onclick={() => {
+								ui.settingsOpen = false;
+								ui.partPackagesOpen = true;
+							}}
 						>
-							<Icon name="upload" size={13} />
-							{m.settings_import()}
+							{m.settings_manage_parts()}
 						</button>
 					</div>
-					<p class="mt-1 text-[11px] text-stone-400">{m.settings_parts_hint()}</p>
-
-					{#if packages.length}
-						<ul class="mt-2 space-y-1">
-							{#each packages as entry (entry.name)}
-								<li
-									class="flex items-center gap-2 rounded border border-stone-200 bg-stone-50 px-2 py-1.5"
-								>
-									<span class="min-w-0 flex-1">
-										<span class="block truncate text-[12px] text-stone-800">{entry.name}</span>
-										<span class="block truncate font-mono text-[10px] text-stone-500">
-											{entry.types.join(', ')}
-										</span>
-									</span>
-									<button
-										type="button"
-										class="shrink-0 rounded px-1.5 py-1 text-[11px] text-stone-500 hover:bg-red-50 hover:text-red-600"
-										onclick={() => removePackage(entry.name)}
-									>
-										{m.settings_remove()}
-									</button>
-								</li>
-							{/each}
-						</ul>
-					{:else}
-						<p class="mt-2 text-[12px] text-stone-400">{m.settings_empty()}</p>
-					{/if}
-
-					{#if error}
-						<p class="mt-2 text-[11px] text-red-600">
-							{m.settings_import_failed({ detail: error })}
-						</p>
-					{/if}
 				</section>
 
 				<section class="border-t border-stone-200 px-3 py-3">

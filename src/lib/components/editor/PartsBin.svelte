@@ -5,6 +5,7 @@
 	import { categoryLabel } from '#lib/i18n/labels';
 	import { partDefsByCategory } from '#lib/parts/registry';
 	import { customParts } from '#lib/parts/custom.svelte';
+	import { hub } from '#lib/sim/hub.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import type { BoardType } from '#lib/sketch/types';
 	import Icon from './Icon.svelte';
@@ -12,6 +13,7 @@
 
 	let { onAdd }: { onAdd?: () => void } = $props();
 	let query = $state('');
+	let hubPartSlug = $state('');
 	const groups = $derived(partDefsByCategory(customParts));
 
 	const matches = $derived(
@@ -64,6 +66,27 @@
 			class="w-full rounded-md border border-stone-300 bg-white py-1.5 pr-2.5 pl-8 text-[13px] text-stone-800 outline-none placeholder:text-stone-400 focus:border-stone-500 [@media(pointer:coarse)]:py-2.5"
 		/>
 	</div>
+	<form
+		onsubmit={(e) => {
+			e.preventDefault();
+			void hub.installCatalogPart(hubPartSlug).then((ok) => {
+				if (ok) hubPartSlug = '';
+			});
+		}}
+		class="flex gap-1 px-3 pb-2"
+	>
+		<input
+			bind:value={hubPartSlug}
+			placeholder={m.hub_catalog_placeholder()}
+			class="min-w-0 flex-1 border border-stone-300 bg-white px-2 py-1 text-[11px] text-stone-800 outline-none placeholder:text-stone-400"
+		/>
+		<button
+			type="submit"
+			class="shrink-0 border border-stone-300 bg-stone-100 px-2 py-1 text-[11px] font-medium text-stone-700 hover:bg-stone-200"
+		>
+			{m.hub_catalog_install()}
+		</button>
+	</form>
 
 	<div class="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
 		{#if query.trim()}

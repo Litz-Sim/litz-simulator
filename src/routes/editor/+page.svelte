@@ -12,6 +12,7 @@
 	import Inspector from '#lib/components/editor/Inspector.svelte';
 	import MenuBar from '#lib/components/editor/MenuBar.svelte';
 	import PartsBin from '#lib/components/editor/PartsBin.svelte';
+	import PartPackagesDialog from '#lib/components/editor/PartPackagesDialog.svelte';
 	import ProjectInfoDialog from '#lib/components/editor/ProjectInfoDialog.svelte';
 	import ProjectsDialog from '#lib/components/editor/ProjectsDialog.svelte';
 	import SettingsDialog from '#lib/components/editor/SettingsDialog.svelte';
@@ -21,23 +22,46 @@
 	import { parseAttach } from '#lib/sim/attach';
 	import { sim } from '#lib/sim/controller.svelte';
 	import { link } from '#lib/sim/editorLink.svelte';
+	import { hub, HUB_FRONT_BASE } from '#lib/sim/hub.svelte';
 	import * as live from '#lib/sim/live';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { projects } from '#lib/storage/projects.svelte';
 	import { ui } from '#lib/ui.svelte';
 
 	let tool = $state<Tool>('select');
+	let embedMode = $state(false);
 	// Below the xl breakpoint the side panels become drawers over the canvas.
 	let partsOpen = $state(false);
 	let inspectorOpen = $state(false);
 	let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
 	onMount(() => {
-		if (window.matchMedia('(pointer: coarse)').matches && window.innerHeight < 900) {
-			ui.bottomHeight = 168;
+		if (window.matchMedia('(pointer: coarse)').matches) {
+			tool = 'pan';
+			if (window.innerHeight < 900) {
+				ui.bottomHeight = 168;
+			}
 		}
-		const restored = doc.loadSaved();
-		if (!restored) requestAnimationFrame(() => canvasControl.engine?.fit());
+		const params = new URLSearchParams(location.search);
+		embedMode = params.get('embed') === '1';
+		const assignmentId = params.get('assignment');
+		const hubSlug = params.get('hub');
+		const partSlug = params.get('part');
+		if (partSlug) {
+			void hub.installCatalogPart(partSlug);
+		}
+		if (assignmentId) {
+			void hub.loadAssignment(assignmentId).then((loaded) => {
+				if (loaded) requestAnimationFrame(() => canvasControl.engine?.fit());
+			});
+		} else if (hubSlug) {
+			void hub.loadFromHub(hubSlug).then((loaded) => {
+				if (loaded) requestAnimationFrame(() => canvasControl.engine?.fit());
+			});
+		} else {
+			const restored = doc.loadSaved();
+			if (!restored) requestAnimationFrame(() => canvasControl.engine?.fit());
+		}
 		// A stable handle for browser tests and for debugging a deployed build.
 		(window as unknown as { __litz?: unknown }).__litz = { doc, ui, canvasControl, sim, live };
 		// A link URL carries its own address, so a public editor attaches from
@@ -106,6 +130,7 @@
 			return;
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		if (event.key === 'v') tool = 'select';
+		else if (event.key === 'h') tool = 'pan';
 		else if (event.key === 'w') tool = 'wire';
 		else if (event.key === 'p') tool = 'probe';
 		else if (event.key === 'f') {
@@ -116,25 +141,73 @@
 
 <svelte:window onkeydown={shortcut} />
 
-<div class="flex h-dvh flex-col overflow-hidden bg-stone-100 text-stone-800">
-	<MenuBar />
-	<TabRow />
-	<Toolbar bind:tool />
+<div class="editor-sharp flex h-dvh flex-col overflow-hidden bg-stone-100 text-stone-800">
+	{#if !embedMode}
+		<MenuBar />
+		<TabRow />
+		<Toolbar bind:tool />
+	{/if}
 
 	<div class="flex min-h-0 flex-1">
-		<aside class="hidden w-[232px] shrink-0 border-r border-stone-300 bg-stone-50 xl:block">
-			<PartsBin />
-		</aside>
+		{#if !embedMode}
+			<aside class="hidden w-[232px] shrink-0 border-r border-stone-300 bg-stone-50 xl:block">
+				<PartsBin />
+			</aside>
+		{/if}
 
 		<main class="relative min-w-0 flex-1 bg-[#f7f4ec]">
 			<CanvasView {tool} />
+
+			{#if hub.assignment}
+				<div class="pointer-events-auto absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 border border-stone-300 bg-white/95 px-3 py-1.5 text-xs">
+					<span class="font-medium text-stone-800">{hub.assignment.title}</span>
+					<span class="border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-stone-600">
+						{hub.assignment.lock_mode}
+					</span>
+					<button
+						type="button"
+						disabled={hub.submitting}
+						onclick={() => void hub.submitAssignment()}
+						class="bg-[#1e201d] px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50"
+					>
+						{hub.submitting ? m.hub_assignment_submitting() : m.hub_assignment_submit()}
+					</button>
+					{#if hub.submitStatus}
+						<span class="text-[11px] text-emerald-700">{hub.submitStatus}</span>
+					{/if}
+				</div>
+			{/if}
+
+			{#if embedMode}
+				<div class="pointer-events-auto absolute top-3 right-3 z-20 flex items-center gap-2">
+					<button
+						type="button"
+						onclick={() => (sim.running ? sim.stop() : void sim.start())}
+						class="px-3 py-1.5 rounded-md text-xs font-medium shadow-md {sim.running
+							? 'bg-red-600 text-white hover:bg-red-500'
+							: 'bg-emerald-600 text-white hover:bg-emerald-500'}"
+					>
+						{sim.running ? m.hub_embed_stop() : m.hub_embed_run()}
+					</button>
+					{#if hub.slug}
+						<a
+							href={`${HUB_FRONT_BASE}/p/${encodeURIComponent(hub.slug)}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-white/95 text-stone-700 border border-stone-300 shadow-md hover:bg-white"
+						>
+							{m.hub_open_hub()}
+						</a>
+					{/if}
+				</div>
+			{/if}
 
 			<div class="pointer-events-none absolute inset-0">
 				<div class="pointer-events-auto absolute top-4 left-4 flex items-center gap-1.5">
 					<button
 						type="button"
 						title={m.parts()}
-						class="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-stone-700 shadow-lg ring-1 ring-stone-300/80 hover:bg-white xl:hidden [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+						class="flex h-9 w-9 items-center justify-center border border-stone-300 bg-white/95 text-stone-700 hover:bg-white xl:hidden [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
 						onclick={() => (partsOpen = true)}
 					>
 						<Icon name="parts" size={17} />
@@ -144,7 +217,7 @@
 				<button
 					type="button"
 					title={m.inspector()}
-					class="pointer-events-auto absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-stone-700 shadow-lg ring-1 ring-stone-300/80 hover:bg-white xl:hidden [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+					class="pointer-events-auto absolute top-4 right-4 flex h-9 w-9 items-center justify-center border border-stone-300 bg-white/95 text-stone-700 hover:bg-white xl:hidden [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
 					onclick={() => (inspectorOpen = true)}
 				>
 					<Icon name="sliders" size={17} />
@@ -245,16 +318,21 @@
 			{/if}
 		</main>
 
-		<aside class="hidden w-[280px] shrink-0 flex-col border-l border-stone-300 bg-stone-50 xl:flex">
-			<div class="min-h-0 flex-1 overflow-y-auto">
-				<Inspector />
-			</div>
-		</aside>
+		{#if !embedMode}
+			<aside class="hidden w-[280px] shrink-0 flex-col border-l border-stone-300 bg-stone-50 xl:flex">
+				<div class="min-h-0 flex-1 overflow-y-auto">
+					<Inspector />
+				</div>
+			</aside>
+		{/if}
 	</div>
 
 	<BottomPanel />
-	<StatusBar />
+	{#if !embedMode}
+		<StatusBar />
+	{/if}
 	<SettingsDialog />
+	<PartPackagesDialog />
 	<EditorLinkDialog />
 	<ProjectsDialog />
 	<ExamplesDialog />

@@ -87,6 +87,9 @@
 		URL.revokeObjectURL(url);
 	}
 
+	let filesOpen = $state(true);
+	let codeReadonly = $state(false);
+
 	const serialBoards = $derived(
 		sim.boardRuntime.map((board) => ({ id: board.id, name: board.name }))
 	);
@@ -121,12 +124,12 @@
 
 <div class="shrink-0 border-t border-stone-300 bg-stone-50">
 	<div
-		class="flex h-9 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-stone-200 bg-stone-100 px-1.5 [@media(pointer:coarse)]:h-11"
+		class="flex h-10 shrink-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] border-b border-stone-200 bg-stone-100 px-2.5 [&::-webkit-scrollbar]:hidden [@media(pointer:coarse)]:h-12"
 	>
 		{#each tabs as tab (tab.key)}
 			<button
 				type="button"
-				class="flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[12px] transition-colors [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:text-[13px] {ui.bottomTab ===
+				class="flex h-7 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12px] transition-colors [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:px-3.5 [@media(pointer:coarse)]:text-[13px] {ui.bottomTab ===
 				tab.key
 					? 'bg-white font-medium text-stone-900 shadow-sm ring-1 ring-stone-300'
 					: 'text-stone-500 hover:bg-stone-200/70 hover:text-stone-800'}"
@@ -139,11 +142,12 @@
 				{tab.label}
 			</button>
 		{/each}
-		<div class="ml-auto flex shrink-0 items-center gap-2 pl-2 text-[11px] text-stone-400">
+		<div class="ml-auto flex shrink-0 items-center gap-2 pl-3 text-[11px] text-stone-400">
 			<span class="hidden lg:inline">{doc.name}</span>
 			<button
 				type="button"
 				title={ui.bottomOpen ? m.panel_collapse() : m.panel_expand()}
+				aria-label={ui.bottomOpen ? m.panel_collapse() : m.panel_expand()}
 				class="flex h-7 w-7 items-center justify-center rounded-md text-stone-500 hover:bg-stone-200 hover:text-stone-800 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:w-9"
 				onclick={() => (ui.bottomOpen = !ui.bottomOpen)}
 			>
@@ -157,26 +161,50 @@
 			role="separator"
 			aria-orientation="horizontal"
 			aria-label={m.panel_resize()}
-			class="h-1 cursor-row-resize bg-transparent hover:bg-stone-300 [@media(pointer:coarse)]:h-3 [@media(pointer:coarse)]:bg-stone-200"
+			class="h-1.5 cursor-row-resize bg-transparent hover:bg-stone-300 [@media(pointer:coarse)]:h-3 [@media(pointer:coarse)]:bg-stone-200"
 			onpointerdown={startResize}
 		></div>
 		<div style="height: {ui.bottomHeight}px">
 			{#if ui.bottomTab === 'code'}
 				<div class="flex h-full min-h-0">
-					<div class="w-44 shrink-0 overflow-y-auto border-r border-stone-200 bg-stone-50 sm:w-52">
-						<CodeFiles />
-					</div>
+					{#if filesOpen}
+						<div class="w-40 shrink-0 overflow-y-auto border-r border-stone-200 bg-stone-50 sm:w-52">
+							<CodeFiles />
+						</div>
+					{/if}
 					<div class="flex min-h-0 min-w-0 flex-1 flex-col">
 						<div
-							class="flex h-7 shrink-0 items-center gap-2 border-b border-stone-200 bg-stone-100 px-2 text-[11px] text-stone-500"
+							class="flex h-8 shrink-0 items-center gap-2 border-b border-stone-200 bg-stone-100 px-2.5 text-[11px] text-stone-500"
 						>
+							<button
+								type="button"
+								title={m.code_files_toggle()}
+								aria-label={m.code_files_toggle()}
+								aria-pressed={filesOpen}
+								class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-stone-500 hover:bg-stone-200 hover:text-stone-900"
+								onclick={() => (filesOpen = !filesOpen)}
+							>
+								<Icon name="folder" size={13} />
+							</button>
 							<span class="truncate font-mono text-stone-700">{fileLabel}</span>
 							<span class="ml-auto shrink-0 text-[10px] text-stone-400">
 								{sim.slotName}
 							</span>
+							<button
+								type="button"
+								title={codeReadonly ? m.code_unlock_edit() : m.code_lock_edit()}
+								aria-label={codeReadonly ? m.code_unlock_edit() : m.code_lock_edit()}
+								aria-pressed={codeReadonly}
+								class="flex h-6 w-6 shrink-0 items-center justify-center rounded transition-colors {codeReadonly
+									? 'bg-stone-800 text-white'
+									: 'text-stone-500 hover:bg-stone-200 hover:text-stone-900'}"
+								onclick={() => (codeReadonly = !codeReadonly)}
+							>
+								<Icon name={codeReadonly ? 'lock' : 'unlock'} size={13} />
+							</button>
 						</div>
 						<div class="min-h-0 flex-1">
-							{#key ui.codeFile}
+							{#key `${ui.codeFile}:${codeReadonly}`}
 								{#if ui.codeFile === 'diagram.json'}
 									<CodeEditor value={diagramText} readonly />
 								{:else if asmBoard && asmProgram}
@@ -189,12 +217,14 @@
 									<CodeEditor
 										value={storageFile.text}
 										language="python"
+										readonly={codeReadonly}
 										onchange={(text: string) =>
 											doc.setBoardFile(storage.boardId, storageFile.name, text)}
 									/>
 								{:else if volume && volumeEntry && volumeText !== null}
 									<CodeEditor
 										value={volumeText}
+										readonly={codeReadonly}
 										onchange={(text: string) =>
 											doc.setVolumeFile(volume.partId, volume.path, encodeText(text))}
 									/>

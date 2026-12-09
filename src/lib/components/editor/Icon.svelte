@@ -18,7 +18,10 @@
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
 	import Gauge from '@lucide/svelte/icons/gauge';
 	import Grid3x3 from '@lucide/svelte/icons/grid-3x3';
+	import Hand from '@lucide/svelte/icons/hand';
 	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+	import Lock from '@lucide/svelte/icons/lock';
+	import LockOpen from '@lucide/svelte/icons/lock-open';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import Maximize2 from '@lucide/svelte/icons/maximize-2';
 	import Minus from '@lucide/svelte/icons/minus';
@@ -69,6 +72,9 @@
 		folder: FolderOpen,
 		gauge: Gauge,
 		grid: Grid3x3,
+		hand: Hand,
+		lock: Lock,
+		unlock: LockOpen,
 		loader: LoaderCircle,
 		log: ScrollText,
 		minus: Minus,

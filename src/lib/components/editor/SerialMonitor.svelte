@@ -246,12 +246,12 @@
 		{/each}
 	</div>
 
-	<div class="flex shrink-0 items-center gap-1 border-t border-stone-200 px-2 py-1">
+	<div class="flex shrink-0 items-center gap-2 border-t border-stone-200 bg-stone-50 px-3 py-1.5">
 		<select
 			bind:value={ui.serialEnding}
 			title={m.serial_ending()}
 			aria-label={m.serial_ending()}
-			class="h-6 rounded border border-stone-300 bg-white px-1 font-mono text-[10px] text-stone-600 [@media(pointer:coarse)]:h-8"
+			class="h-7 shrink-0 whitespace-nowrap rounded border border-stone-300 bg-white py-0 pl-2 pr-7 font-mono text-[11px] text-stone-600 [@media(pointer:coarse)]:h-9"
 		>
 			<option value="lf">LF</option>
 			<option value="cr">CR</option>
@@ -259,12 +259,12 @@
 		</select>
 		<button
 			type="button"
-			class="h-6 rounded border border-stone-300 bg-stone-100 px-2 text-[11px] hover:bg-stone-200 [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:px-3"
+			class="h-7 rounded border border-stone-300 bg-stone-100 px-2.5 text-[11px] text-stone-700 hover:bg-stone-200 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:px-3.5"
 			onclick={() => onClear()}
 		>
 			{clearLabel}
 		</button>
-		<span class="ml-auto rounded bg-stone-200 px-1.5 py-0.5 text-[10px] text-stone-500">
+		<span class="ml-auto rounded bg-stone-200 px-2 py-0.5 font-mono text-[11px] text-stone-500 tabular-nums">
 			115200
 		</span>
 	</div>

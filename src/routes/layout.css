@@ -16,6 +16,12 @@
  */
 select:not([multiple]) {
 	padding-right: 2rem;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+select::picker-icon {
+	display: none;
 }
 
 /* Taps stay taps: no double-tap zoom or grey flash on the editor chrome. */
@@ -28,4 +34,122 @@ textarea {
 
 button {
 	-webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Right-Angle Narrative (直角叙事) for /editor:
+ * Sharp 0px geometry, flat 1px architectural hairlines, and warm sage-stone
+ * drafting-table surfaces aligned with Litz Hub's light palette.
+ */
+.editor-sharp {
+	color-scheme: light;
+	--ed-bg: #f4f2eb;
+	--ed-surface: #eceae1;
+	--ed-panel: #faf9f5;
+	--ed-ink: #1e201d;
+	--ed-muted: #5a5e56;
+	--ed-line: #d4d3cb;
+	--ed-accent: #2446e8;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	background-color: var(--ed-bg);
+	color: var(--ed-ink);
+}
+
+.editor-sharp :is(button, a[href], select, [role='button']) {
+	cursor: pointer;
+}
+
+.editor-sharp :disabled {
+	cursor: not-allowed;
+}
+
+.editor-sharp ::selection {
+	background-color: rgba(36, 70, 232, 0.16);
+	color: var(--ed-ink);
+}
+
+.editor-sharp :is(input, textarea) {
+	caret-color: var(--ed-accent);
+}
+
+.editor-sharp :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+	outline: 2px solid var(--ed-accent);
+	outline-offset: 1px;
+}
+
+.editor-sharp :is(table, kbd, code, .tabular-nums) {
+	font-variant-numeric: tabular-nums;
+}
+
+.editor-sharp ::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.editor-sharp ::-webkit-scrollbar-track {
+	background: var(--ed-surface);
+}
+
+.editor-sharp ::-webkit-scrollbar-thumb {
+	background: var(--ed-line);
+	border-radius: 0px;
+}
+
+.editor-sharp ::-webkit-scrollbar-thumb:hover {
+	background: var(--ed-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.editor-sharp *,
+	.editor-sharp *::before,
+	.editor-sharp *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+.editor-sharp :is(
+	.rounded,
+	.rounded-sm,
+	.rounded-md,
+	.rounded-lg,
+	.rounded-xl,
+	.rounded-l-lg,
+	.rounded-r-lg,
+	button,
+	input,
+	select,
+	textarea
+) {
+	border-radius: 0px !important;
+}
+
+.editor-sharp :is(.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) {
+	box-shadow: none !important;
+}
+
+.editor-sharp .bg-stone-50 {
+	background-color: var(--ed-panel);
+}
+
+.editor-sharp .bg-stone-100 {
+	background-color: var(--ed-surface);
+}
+
+.editor-sharp .border-stone-200,
+.editor-sharp .border-stone-300 {
+	border-color: var(--ed-line);
+}
+
+.editor-sharp .text-stone-500,
+.editor-sharp .text-stone-600 {
+	color: var(--ed-muted);
+}
+
+.editor-sharp .text-stone-700,
+.editor-sharp .text-stone-800,
+.editor-sharp .text-stone-900 {
+	color: var(--ed-ink);
 }
