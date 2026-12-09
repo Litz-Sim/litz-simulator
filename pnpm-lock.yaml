@@ -33,8 +33,8 @@ importers:
         specifier: ^6.43.15
         version: 6.43.15
       '@litz-sim/litz':
-        specifier: ^0.16.0
-        version: 0.16.0
+        specifier: ^0.16.4
+        version: 0.16.4
       '@lucide/svelte':
         specifier: ^1.77.0
         version: 1.77.0(svelte@5.58.1(@typescript-eslint/types@8.73.0))
@@ -469,8 +469,8 @@ packages:
   '@lezer/python@1.1.19':
     resolution: {integrity: sha512-MhQIURHRytsNzP/YXnqpYKW6la6voAH3kyplTOOiCdjyFY6cWWGFVmYVdHIPrElqSDf4iCDktQCockB9FxuhzQ==}
 
-  '@litz-sim/litz@0.16.0':
-    resolution: {integrity: sha512-ranic5OyUAwDCt70IEMMrXMWsLF1wEjUekwHCtO01asJQLHK/pJeEw0Xi8j8HwxAyWH38SPnHVwjtU/5aPyhxQ==}
+  '@litz-sim/litz@0.16.4':
+    resolution: {integrity: sha512-uUEl4zEZsN3G4aBaSK+mi6zVdwzdDfrnIYLuXrhJFyvsftQ1+hxFKn/GAzk5UF/sI3A5mEDQgKPtLpu+QtAPPw==}
     engines: {node: '>=18'}
 
   '@lix-js/sdk@0.20.1':
@@ -2841,7 +2841,7 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
 
-  '@litz-sim/litz@0.16.0': {}
+  '@litz-sim/litz@0.16.4': {}
 
   '@lix-js/sdk@0.20.1':
     dependencies:
