@@ -70,6 +70,7 @@ class EditorLink {
 	/** The recipe's transcript, newest last, capped so a long build cannot grow the tab. */
 	log = $state('');
 	last = $state<LinkArtifact | null>(null);
+	activeRelayId = $state<string | null>(null);
 
 	#socket: WebSocket | null = null;
 	#url = '';
@@ -90,11 +91,22 @@ class EditorLink {
 		this.#wanted = true;
 		this.#url = parsed.url;
 		this.#token = parsed.token;
+		this.activeRelayId = null;
 		this.error = null;
 		this.#attempts = 0;
 		this.#remember(attach);
 		this.#open();
 		return true;
+	}
+
+	connectHubRelay(relayId: string, wsUrl: string): void {
+		this.#wanted = true;
+		this.#url = wsUrl;
+		this.#token = '';
+		this.activeRelayId = relayId;
+		this.error = null;
+		this.#attempts = 0;
+		this.#open();
 	}
 
 	/**
@@ -109,6 +121,7 @@ class EditorLink {
 
 	disconnect(): void {
 		this.#wanted = false;
+		this.activeRelayId = null;
 		this.#forgetStored();
 		this.#forget();
 		this.#close();
@@ -180,7 +193,9 @@ class EditorLink {
 		this.status = 'connecting';
 		// The code rides in the subprotocol, not the query: a proxy in front of a
 		// remote link logs request lines, and this one is the only credential.
-		const socket = new WebSocket(this.#url, ['litz', this.#token]);
+		const socket = this.#token
+			? new WebSocket(this.#url, ['litz', this.#token])
+			: new WebSocket(this.#url);
 		this.#socket = socket;
 		socket.onopen = () => {
 			this.status = 'online';

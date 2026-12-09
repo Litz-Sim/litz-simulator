@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
+	import { link } from '#lib/sim/editorLink.svelte';
 	import { hub, HUB_FRONT_BASE, type HubVisibility } from '#lib/sim/hub.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { ui } from '#lib/ui.svelte';
@@ -235,6 +236,59 @@
 							</button>
 						</div>
 					</div>
+
+					<section class="space-y-2 border border-stone-200 p-3">
+						<div class="flex items-center justify-between gap-2">
+							<h3 class="text-[12px] font-medium text-stone-800">{m.hub_dialog_relays_section()}</h3>
+							{#if hub.loadingRelays}
+								<span class="text-[11px] text-stone-400">{m.hub_dialog_loading()}</span>
+							{/if}
+						</div>
+						{#if hub.relays.length === 0}
+							<p class="text-[11px] text-stone-500">{m.hub_dialog_relays_empty()}</p>
+						{:else}
+							<ul class="divide-y divide-stone-200 border border-stone-200">
+								{#each hub.relays as relay (relay.id)}
+									{@const attached = link.activeRelayId === relay.id && link.status !== 'offline'}
+									<li class="flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+										<div class="flex min-w-0 items-center gap-2">
+											<span
+												class="h-2 w-2 shrink-0 rounded-full {relay.online ? 'bg-emerald-500' : 'bg-stone-300'}"
+											></span>
+											<span class="truncate font-medium text-stone-800">{relay.label}</span>
+											<span class="border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[10px] text-stone-600">
+												{relay.online ? m.hub_dialog_relay_online() : m.hub_dialog_relay_offline()}
+											</span>
+											{#if attached}
+												<span class="border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] text-emerald-700">
+													{m.hub_dialog_relay_connected()}
+												</span>
+											{/if}
+										</div>
+										<div class="flex shrink-0 items-center gap-1.5">
+											{#if attached}
+												<button
+													type="button"
+													class="border border-stone-300 bg-white px-2 py-1 text-[11px] text-stone-700 hover:border-stone-400"
+													onclick={() => hub.disconnectRelay()}
+												>
+													{m.hub_dialog_relay_disconnect()}
+												</button>
+											{:else}
+												<button
+													type="button"
+													class="bg-[#1e201d] px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90"
+													onclick={() => hub.connectRelay(relay.id)}
+												>
+													{m.hub_dialog_relay_connect()}
+												</button>
+											{/if}
+										</div>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</section>
 
 					<section class="space-y-2.5 border border-stone-200 p-3">
 						<div class="text-[12px] font-medium text-stone-800">{m.hub_dialog_save_section()}</div>

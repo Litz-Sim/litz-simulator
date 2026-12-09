@@ -543,5 +543,12 @@
 	"hub_dialog_catalog_empty": "暂无匹配的集市器件。",
 	"hub_dialog_installing": "导入中…",
 	"hub_dialog_installed": "已导入 {slug}",
-	"hub_dialog_verified": "认证"
+	"hub_dialog_verified": "认证",
+	"hub_dialog_relays_section": "EditorLink 中继",
+	"hub_dialog_relays_empty": "暂无中继令牌，可在 Hub 工作台创建。",
+	"hub_dialog_relay_online": "CLI 在线",
+	"hub_dialog_relay_offline": "CLI 离线",
+	"hub_dialog_relay_connect": "连接",
+	"hub_dialog_relay_disconnect": "断开",
+	"hub_dialog_relay_connected": "已连接"
 }

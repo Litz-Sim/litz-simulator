@@ -543,5 +543,12 @@
 	"hub_dialog_catalog_empty": "No matching catalog parts.",
 	"hub_dialog_installing": "Importing…",
 	"hub_dialog_installed": "Imported {slug}",
-	"hub_dialog_verified": "Verified"
+	"hub_dialog_verified": "Verified",
+	"hub_dialog_relays_section": "EditorLink Relays",
+	"hub_dialog_relays_empty": "No relay tokens yet. Create one in Hub Workspace.",
+	"hub_dialog_relay_online": "CLI Online",
+	"hub_dialog_relay_offline": "CLI Offline",
+	"hub_dialog_relay_connect": "Connect",
+	"hub_dialog_relay_disconnect": "Disconnect",
+	"hub_dialog_relay_connected": "Connected"
 }

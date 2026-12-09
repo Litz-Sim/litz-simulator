@@ -1,6 +1,7 @@
 import { m } from '#lib/paraglide/messages.js';
 import { buildPackage, installPackage } from '#lib/parts/custom.svelte';
 import { sim } from '#lib/sim/controller.svelte';
+import { link } from '#lib/sim/editorLink.svelte';
 import { doc } from '#lib/sketch/doc.svelte';
 import { ui } from '#lib/ui.svelte';
 
@@ -44,6 +45,14 @@ export interface HubCatalogItem {
 	latest_version: string;
 }
 
+export interface HubRelay {
+	id: string;
+	label: string;
+	online: boolean;
+	last_seen_at: number | null;
+	created_at: number;
+}
+
 export interface HubAssignment {
 	id: string;
 	title: string;
@@ -82,6 +91,8 @@ class HubClient {
 	catalogItems = $state<HubCatalogItem[]>([]);
 	loadingCatalog = $state(false);
 	installingSlug = $state<string | null>(null);
+	relays = $state<HubRelay[]>([]);
+	loadingRelays = $state(false);
 
 	assignment = $state<HubAssignment | null>(null);
 	submitting = $state(false);
@@ -102,14 +113,49 @@ class HubClient {
 			const data = (await resp.json()) as { user: HubUser; entitlement: HubEntitlement };
 			this.user = data.user;
 			this.entitlement = data.entitlement;
+			void this.loadRelays(true);
 			return data.user;
 		} catch {
 			this.user = null;
 			this.entitlement = null;
+			this.relays = [];
 			return null;
 		} finally {
 			this.loadingMe = false;
 		}
+	}
+
+	async loadRelays(autoConnect = false): Promise<void> {
+		if (!this.user) {
+			this.relays = [];
+			return;
+		}
+		this.loadingRelays = true;
+		try {
+			const resp = await fetch(`${HUB_API_BASE}/api/relay/tokens`, {
+				credentials: 'include'
+			});
+			if (!resp.ok) return;
+			const list = (await resp.json()) as HubRelay[];
+			this.relays = list;
+			if (autoConnect && link.status === 'offline') {
+				const onlineRelay = list.find((r) => r.online);
+				if (onlineRelay) {
+					this.connectRelay(onlineRelay.id);
+				}
+			}
+		} finally {
+			this.loadingRelays = false;
+		}
+	}
+
+	connectRelay(relayId: string): void {
+		const wsBase = HUB_API_BASE.replace(/^http/i, 'ws').replace(/\/$/, '');
+		link.connectHubRelay(relayId, `${wsBase}/api/relay/ws?token_id=${encodeURIComponent(relayId)}`);
+	}
+
+	disconnectRelay(): void {
+		link.disconnect();
 	}
 
 	async loadMyProjects(): Promise<void> {
