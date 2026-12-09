@@ -177,6 +177,21 @@ class HubClient {
 			}
 			const meta = (await metaResp.json()) as HubProject;
 			const sha = meta.r2_key.replace(/^blobs\//, '');
+			return await this.loadBlob(sha, meta.slug, meta.title, meta.visibility ?? 'public');
+		} catch (err) {
+			this.error = err instanceof Error ? err.message : String(err);
+			return false;
+		}
+	}
+
+	async loadBlob(
+		sha: string,
+		slug: string | null = null,
+		title: string | null = null,
+		visibility: HubVisibility = 'public'
+	): Promise<boolean> {
+		this.error = null;
+		try {
 			const blobResp = await fetch(`${HUB_API_BASE}/api/blobs/${encodeURIComponent(sha)}`, {
 				credentials: 'include'
 			});
@@ -189,9 +204,9 @@ class HubClient {
 				this.error = 'invalid project snapshot';
 				return false;
 			}
-			this.slug = meta.slug;
-			this.title = meta.title;
-			this.visibility = meta.visibility ?? 'public';
+			this.slug = slug;
+			this.title = title;
+			this.visibility = visibility;
 			return true;
 		} catch (err) {
 			this.error = err instanceof Error ? err.message : String(err);

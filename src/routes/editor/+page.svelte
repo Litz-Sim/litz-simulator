@@ -47,6 +47,7 @@
 		embedMode = params.get('embed') === '1';
 		const assignmentId = params.get('assignment');
 		const hubSlug = params.get('hub');
+		const blobSha = params.get('blob');
 		const partSlug = params.get('part');
 		if (partSlug) {
 			void hub.installCatalogPart(partSlug);
@@ -56,6 +57,10 @@
 		}
 		if (assignmentId) {
 			void hub.loadAssignment(assignmentId).then((loaded) => {
+				if (loaded) requestAnimationFrame(() => canvasControl.engine?.fit());
+			});
+		} else if (blobSha) {
+			void hub.loadBlob(blobSha).then((loaded) => {
 				if (loaded) requestAnimationFrame(() => canvasControl.engine?.fit());
 			});
 		} else if (hubSlug) {
