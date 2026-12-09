@@ -5,6 +5,7 @@
 	import { packages } from '#lib/parts/custom.svelte';
 	import { sim } from '#lib/sim/controller.svelte';
 	import { link } from '#lib/sim/editorLink.svelte';
+	import { hub } from '#lib/sim/hub.svelte';
 	import { doc } from '#lib/sketch/doc.svelte';
 	import { Cloudflare } from '#lib/storage/cloudflare';
 	import { projects } from '#lib/storage/projects.svelte';
@@ -261,6 +262,30 @@
 							onclick={() => {
 								ui.settingsOpen = false;
 								ui.partPackagesOpen = true;
+							}}
+						>
+							{m.settings_manage_parts()}
+						</button>
+					</div>
+				</section>
+
+				<section class="border-t border-stone-200 px-3 py-3">
+					<div class="flex items-center justify-between gap-3">
+						<div class="flex min-w-0 items-center gap-2">
+							<h3 class="text-[13px] font-medium text-stone-800">{m.hub_dialog_title()}</h3>
+							{#if hub.user}
+								<span class="inline-flex items-center gap-1 border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[11px] text-stone-700">
+									<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+									@{hub.user.login}
+								</span>
+							{/if}
+						</div>
+						<button
+							type="button"
+							class="shrink-0 border border-stone-300 bg-white px-2.5 py-1 text-[12px] text-stone-700 hover:border-stone-400 [@media(pointer:coarse)]:py-2"
+							onclick={() => {
+								ui.settingsOpen = false;
+								ui.hubOpen = true;
 							}}
 						>
 							{m.settings_manage_parts()}

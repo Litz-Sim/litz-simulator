@@ -66,7 +66,7 @@
 
 			<div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-3 text-[12px]">
 				{#if hub.user}
-					<div class="flex items-center justify-between gap-3 border border-stone-200 bg-stone-50 px-3 py-2.5">
+					<div class="flex flex-col gap-3 border border-stone-200 bg-stone-50 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
 						<div class="flex min-w-0 items-center gap-2.5">
 							{#if hub.user.avatar_url}
 								<img
@@ -75,8 +75,8 @@
 									class="h-8 w-8 shrink-0 border border-stone-300 object-cover"
 								/>
 							{/if}
-							<div class="min-w-0">
-								<div class="flex items-center gap-1.5">
+							<div class="min-w-0 flex-1">
+								<div class="flex flex-wrap items-center gap-1.5">
 									<span class="truncate font-medium text-stone-800">
 										{hub.user.name || hub.user.login}
 									</span>
@@ -89,7 +89,7 @@
 								<div class="truncate text-[11px] text-stone-500">@{hub.user.login}</div>
 							</div>
 						</div>
-						<div class="flex shrink-0 items-center gap-1.5">
+						<div class="flex flex-wrap items-center gap-1.5 sm:shrink-0">
 							<button
 								type="button"
 								disabled={hub.loadingMe}
@@ -185,17 +185,17 @@
 						{:else}
 							<ul class="divide-y divide-stone-200 border border-stone-200">
 								{#each hub.myProjects as proj (proj.slug)}
-									<li class="flex items-center justify-between gap-3 px-3 py-2">
+									<li class="flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
 										<div class="min-w-0">
 											<div class="flex items-center gap-1.5">
 												<span class="truncate font-medium text-stone-800">{proj.title}</span>
-												<span class="border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[10px] text-stone-500">
+												<span class="shrink-0 border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[10px] text-stone-500">
 													{proj.visibility}
 												</span>
 											</div>
 											<div class="truncate font-mono text-[10px] text-stone-400">{proj.slug}</div>
 										</div>
-										<div class="flex shrink-0 items-center gap-1.5">
+										<div class="flex shrink-0 flex-wrap items-center gap-1.5">
 											<a
 												href={`${HUB_FRONT_BASE}/p/${encodeURIComponent(proj.slug)}`}
 												target="_blank"
