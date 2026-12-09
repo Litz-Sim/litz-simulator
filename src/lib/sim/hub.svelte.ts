@@ -10,10 +10,27 @@ export const HUB_FRONT_BASE =
 	import.meta.env.VITE_HUB_FRONT ??
 	(import.meta.env.DEV ? 'http://localhost:5173' : 'https://hub.litzsim.top');
 
-interface HubProject {
+export type HubVisibility = 'public' | 'unlisted' | 'private';
+
+export interface HubProject {
 	slug: string;
 	title: string;
+	visibility: HubVisibility;
 	r2_key: string;
+	updated_at?: number;
+}
+
+export interface HubUser {
+	id: string;
+	github_id: number;
+	login: string;
+	name: string;
+	avatar_url: string;
+}
+
+export interface HubEntitlement {
+	plan: 'free' | 'plus' | 'pro';
+	status: string;
 }
 
 export interface HubAssignment {
@@ -41,13 +58,78 @@ interface HubCatalogDetail {
 class HubClient {
 	slug = $state<string | null>(null);
 	title = $state<string | null>(null);
+	visibility = $state<HubVisibility>('public');
 	saving = $state(false);
 	status = $state<string | null>(null);
 	error = $state<string | null>(null);
 
+	user = $state<HubUser | null>(null);
+	entitlement = $state<HubEntitlement | null>(null);
+	loadingMe = $state(false);
+	myProjects = $state<HubProject[]>([]);
+	loadingProjects = $state(false);
+
 	assignment = $state<HubAssignment | null>(null);
 	submitting = $state(false);
 	submitStatus = $state<string | null>(null);
+
+	async refreshMe(): Promise<HubUser | null> {
+		this.loadingMe = true;
+		try {
+			const resp = await fetch(`${HUB_API_BASE}/api/auth/me`, {
+				credentials: 'include'
+			});
+			if (!resp.ok) {
+				this.user = null;
+				this.entitlement = null;
+				this.myProjects = [];
+				return null;
+			}
+			const data = (await resp.json()) as { user: HubUser; entitlement: HubEntitlement };
+			this.user = data.user;
+			this.entitlement = data.entitlement;
+			return data.user;
+		} catch {
+			this.user = null;
+			this.entitlement = null;
+			return null;
+		} finally {
+			this.loadingMe = false;
+		}
+	}
+
+	async loadMyProjects(): Promise<void> {
+		if (!this.user) {
+			this.myProjects = [];
+			return;
+		}
+		this.loadingProjects = true;
+		try {
+			const resp = await fetch(`${HUB_API_BASE}/api/projects/mine`, {
+				credentials: 'include'
+			});
+			if (resp.ok) {
+				this.myProjects = (await resp.json()) as HubProject[];
+			}
+		} finally {
+			this.loadingProjects = false;
+		}
+	}
+
+	login(): void {
+		redirectToHubLogin();
+	}
+
+	async logout(): Promise<void> {
+		await fetch(`${HUB_API_BASE}/api/auth/logout`, {
+			method: 'POST',
+			credentials: 'include'
+		}).catch(() => {});
+		this.user = null;
+		this.entitlement = null;
+		this.myProjects = [];
+		this.status = null;
+	}
 
 	async loadFromHub(slug: string): Promise<boolean> {
 		this.error = null;
@@ -75,6 +157,7 @@ class HubClient {
 			}
 			this.slug = meta.slug;
 			this.title = meta.title;
+			this.visibility = meta.visibility ?? 'public';
 			return true;
 		} catch (err) {
 			this.error = err instanceof Error ? err.message : String(err);
@@ -205,7 +288,7 @@ class HubClient {
 		}
 	}
 
-	async saveToHub(): Promise<string | null> {
+	async saveToHub(options?: { title?: string; visibility?: HubVisibility }): Promise<string | null> {
 		if (this.saving) return null;
 		this.saving = true;
 		this.error = null;
@@ -213,7 +296,8 @@ class HubClient {
 
 		try {
 			const snapshot = JSON.parse(doc.projectJSON()) as unknown;
-			const title = doc.name?.trim() || 'Untitled Litz Project';
+			const title = options?.title?.trim() || doc.name?.trim() || 'Untitled Litz Project';
+			const visibility = options?.visibility ?? this.visibility;
 			const tags = collectMcuTags();
 
 			if (this.slug) {
@@ -223,20 +307,24 @@ class HubClient {
 						method: 'PUT',
 						credentials: 'include',
 						headers: { 'content-type': 'application/json' },
-						body: JSON.stringify({ title, mcu_tags: tags, snapshot_json: snapshot })
+						body: JSON.stringify({ title, visibility, mcu_tags: tags, snapshot_json: snapshot })
 					}
 				);
 				if (putResp.status === 401) {
 					redirectToHubLogin();
 					return null;
 				}
-				if (putResp.ok) {
-					const updated = (await putResp.json()) as HubProject;
-					this.slug = updated.slug;
-					this.title = updated.title;
-					this.status = m.hub_saved({ slug: updated.slug });
-					return updated.slug;
+				if (!putResp.ok) {
+					const errBody = (await putResp.json().catch(() => ({}))) as { error?: string };
+					throw new Error(errBody.error ?? `HTTP ${putResp.status}`);
 				}
+				const updated = (await putResp.json()) as HubProject;
+				this.slug = updated.slug;
+				this.title = updated.title;
+				this.visibility = updated.visibility ?? visibility;
+				this.status = m.hub_saved({ slug: updated.slug });
+				void this.loadMyProjects();
+				return updated.slug;
 			}
 
 			const postResp = await fetch(`${HUB_API_BASE}/api/projects`, {
@@ -245,7 +333,7 @@ class HubClient {
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
 					title,
-					visibility: 'public',
+					visibility,
 					mcu_tags: tags,
 					snapshot_json: snapshot
 				})
@@ -261,8 +349,10 @@ class HubClient {
 			const created = (await postResp.json()) as HubProject;
 			this.slug = created.slug;
 			this.title = created.title;
+			this.visibility = created.visibility ?? visibility;
 			this.status = m.hub_saved({ slug: created.slug });
 			ui.codeFile = 'diagram.json';
+			void this.loadMyProjects();
 			return created.slug;
 		} catch (err) {
 			const msg = err instanceof Error ? err.message : String(err);
@@ -276,7 +366,7 @@ class HubClient {
 }
 
 function redirectToHubLogin(): void {
-	const next = typeof location !== 'undefined' ? location.pathname + location.search : '/editor';
+	const next = typeof location !== 'undefined' ? location.href : 'https://editor.litzsim.top/editor';
 	window.location.href = `${HUB_API_BASE}/api/auth/github?next=${encodeURIComponent(next)}`;
 }
 

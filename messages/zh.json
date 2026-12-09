@@ -519,5 +519,22 @@
 	"code_lock_edit": "锁定代码（只读）",
 	"code_unlock_edit": "解锁代码编辑",
 	"code_files_toggle": "切换文件列表",
-	"settings_manage_parts": "管理…"
+	"settings_manage_parts": "管理…",
+	"hub_dialog_title": "Litz Hub 云端连接",
+	"hub_dialog_btn": "Hub",
+	"hub_dialog_signin_hint": "通过 GitHub 登录 Litz Hub 后，编辑器将自动通过浏览器 Cookie 同步您的账号、套餐与云端项目。",
+	"hub_dialog_signin_btn": "使用 GitHub 登录",
+	"hub_dialog_refresh": "刷新状态",
+	"hub_dialog_logout": "退出登录",
+	"hub_dialog_save_section": "保存当前电路到 Hub",
+	"hub_dialog_title_label": "项目标题",
+	"hub_dialog_visibility_label": "可见性",
+	"hub_dialog_vis_public": "公开（画廊展示）",
+	"hub_dialog_vis_unlisted": "不公开列表（仅链接可见）",
+	"hub_dialog_vis_private": "私有（需 Plus / Pro）",
+	"hub_dialog_update_btn": "更新云端项目",
+	"hub_dialog_projects_section": "我的云端项目",
+	"hub_dialog_projects_empty": "暂无云端项目，可将当前电路保存到 Hub。",
+	"hub_dialog_load_btn": "加载",
+	"hub_dialog_loading": "加载中…"
 }

@@ -8,6 +8,7 @@
 	import CanvasView from '#lib/components/editor/CanvasView.svelte';
 	import EditorLinkDialog from '#lib/components/editor/EditorLinkDialog.svelte';
 	import ExamplesDialog from '#lib/components/editor/ExamplesDialog.svelte';
+	import HubDialog from '#lib/components/editor/HubDialog.svelte';
 	import Icon from '#lib/components/editor/Icon.svelte';
 	import Inspector from '#lib/components/editor/Inspector.svelte';
 	import MenuBar from '#lib/components/editor/MenuBar.svelte';
@@ -49,6 +50,9 @@
 		const partSlug = params.get('part');
 		if (partSlug) {
 			void hub.installCatalogPart(partSlug);
+		}
+		if (!embedMode) {
+			void hub.refreshMe();
 		}
 		if (assignmentId) {
 			void hub.loadAssignment(assignmentId).then((loaded) => {
@@ -337,4 +341,5 @@
 	<ProjectsDialog />
 	<ExamplesDialog />
 	<ProjectInfoDialog />
+	<HubDialog />
 </div>

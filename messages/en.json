@@ -519,5 +519,22 @@
 	"code_lock_edit": "Lock code (read-only)",
 	"code_unlock_edit": "Unlock code editing",
 	"code_files_toggle": "Toggle file list",
-	"settings_manage_parts": "Manage…"
+	"settings_manage_parts": "Manage…",
+	"hub_dialog_title": "Litz Hub",
+	"hub_dialog_btn": "Hub",
+	"hub_dialog_signin_hint": "Sign in to Litz Hub with GitHub so the editor can read your session cookie and sync cloud projects.",
+	"hub_dialog_signin_btn": "Sign in with GitHub",
+	"hub_dialog_refresh": "Refresh",
+	"hub_dialog_logout": "Sign out",
+	"hub_dialog_save_section": "Save current circuit to Hub",
+	"hub_dialog_title_label": "Title",
+	"hub_dialog_visibility_label": "Visibility",
+	"hub_dialog_vis_public": "Public (Gallery)",
+	"hub_dialog_vis_unlisted": "Unlisted (Link only)",
+	"hub_dialog_vis_private": "Private (Plus / Pro)",
+	"hub_dialog_update_btn": "Update Cloud Project",
+	"hub_dialog_projects_section": "My Cloud Projects",
+	"hub_dialog_projects_empty": "No cloud projects yet. Save your current circuit above.",
+	"hub_dialog_load_btn": "Open",
+	"hub_dialog_loading": "Loading…"
 }

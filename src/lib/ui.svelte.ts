@@ -13,6 +13,8 @@ interface UiState {
 	linkOpen: boolean;
 	/** The bucket browser for projects kept in S3. */
 	projectsOpen: boolean;
+	/** Litz Hub account, cloud projects, and sync dialog. */
+	hubOpen: boolean;
 	bottomOpen: boolean;
 	bottomTab: BottomTab;
 	/** Height in pixels of the open bottom panel; dragging the divider changes it. */
@@ -38,6 +40,7 @@ export const ui: UiState = $state({
 	examplesOpen: false,
 	linkOpen: false,
 	projectsOpen: false,
+	hubOpen: false,
 	bottomOpen: true,
 	bottomTab: 'code',
 	bottomHeight: 216,

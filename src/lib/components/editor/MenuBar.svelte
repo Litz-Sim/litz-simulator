@@ -364,6 +364,20 @@
 	<div class="ml-auto flex shrink-0 items-center gap-2 pl-2">
 		<button
 			type="button"
+			title={m.hub_dialog_title()}
+			aria-label={m.hub_dialog_title()}
+			class="flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 text-[12px] text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-50 [@media(pointer:coarse)]:h-10"
+			onclick={() => (ui.hubOpen = true)}
+		>
+			<span
+				class="h-1.5 w-1.5 rounded-full {hub.user ? 'bg-emerald-500' : 'bg-stone-300'}"
+			></span>
+			<span class="max-w-[110px] truncate">
+				{hub.user ? `@${hub.user.login}` : m.hub_dialog_btn()}
+			</span>
+		</button>
+		<button
+			type="button"
 			title={m.settings()}
 			aria-label={m.settings()}
 			class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10"
