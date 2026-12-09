@@ -6,7 +6,6 @@
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, getTextDirection, locales, localizeHref } from '#lib/paraglide/runtime.js';
-	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -20,7 +19,6 @@
 
 <svelte:head>
 	<title>{m.app_title()}</title>
-	<link rel="icon" href={favicon} />
 </svelte:head>
 
 {@render children()}
