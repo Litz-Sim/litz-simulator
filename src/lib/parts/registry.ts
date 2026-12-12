@@ -1,4 +1,5 @@
 import * as art from './art';
+import { AUDIO_AND_TIMING_PARTS } from './library/audio-and-timing';
 import { BOARD_PARTS } from './library/board-parts';
 import { COMMS_PARTS } from './library/comms';
 import { DISPLAY_PARTS } from './library/displays';
@@ -375,7 +376,8 @@ const CATALOG: PartDef[] = [
 	...OUTPUT_PARTS,
 	...LOGIC_PARTS,
 	...COMMS_PARTS,
-	...INSTRUMENT_PARTS
+	...INSTRUMENT_PARTS,
+	...AUDIO_AND_TIMING_PARTS
 ];
 
 /**

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
-	import { installPackage, packages, removePackage } from '#lib/parts/custom.svelte';
+	import { customSpice, installPackage, packages, removePackage } from '#lib/parts/custom.svelte';
 	import { ui } from '#lib/ui.svelte';
 	import Icon from './Icon.svelte';
 
@@ -91,6 +91,13 @@
 									<span class="block truncate font-mono text-[11px] text-stone-500">
 										{entry.types.join(', ')}
 									</span>
+									{#each entry.types as partType (partType)}
+										{#if customSpice[partType]}
+											<span class="mt-0.5 block truncate font-mono text-[10px] text-emerald-700">
+												SPICE: {customSpice[partType].libraryName} ({customSpice[partType].subcircuit})
+											</span>
+										{/if}
+									{/each}
 								</span>
 								<button
 									type="button"

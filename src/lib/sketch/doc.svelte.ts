@@ -1,6 +1,7 @@
 import { m } from '#lib/paraglide/messages.js';
 import { boardDef } from '#lib/parts/breadboard';
 import { partDef } from '#lib/parts/registry';
+import type { VendorSpiceBinding } from '#lib/parts/spice';
 import { snapToGrid } from './geometry';
 import {
 	DEFAULT_PROBE_COLOR,
@@ -916,8 +917,26 @@ class DocumentStore {
 				for (const id of parts) delete volumes[id];
 				this.sketch.volumes = volumes;
 			}
+			if (this.sketch.vendorModels) {
+				const vendorModels = { ...this.sketch.vendorModels };
+				for (const id of parts) delete vendorModels[id];
+				this.sketch.vendorModels = vendorModels;
+			}
 		});
 		this.selected = [];
+	}
+
+	vendorModel(partId: string): VendorSpiceBinding | null {
+		return this.sketch.vendorModels?.[partId] ?? null;
+	}
+
+	setVendorModel(partId: string, binding: VendorSpiceBinding | null): void {
+		this.mutate(() => {
+			const next = { ...(this.sketch.vendorModels ?? {}) };
+			if (binding) next[partId] = binding;
+			else delete next[partId];
+			this.sketch.vendorModels = next;
+		});
 	}
 
 	#touchesAny(endpoint: Endpoint, parts: Set<string>, boards: Set<string>): boolean {
@@ -1016,6 +1035,7 @@ class DocumentStore {
 						programs: normalizePrograms(sketch.programs),
 						probes: normalizeProbes(sketch.probes),
 						volumes: normalizeVolumes(sketch.volumes),
+						vendorModels: normalizeVendorModels(sketch.vendorModels),
 						comments: normalizeComments(sketch.comments)
 					}
 				});
@@ -1068,7 +1088,8 @@ class DocumentStore {
 				view: parsed.view ?? this.sketch.view,
 				programs: normalizePrograms(parsed.programs),
 				probes: normalizeProbes(parsed.probes),
-				volumes: normalizeVolumes(parsed.volumes)
+				volumes: normalizeVolumes(parsed.volumes),
+				vendorModels: normalizeVendorModels(parsed.vendorModels)
 			};
 			this.sketch = next;
 			this.selected = [];
@@ -1105,7 +1126,8 @@ class DocumentStore {
 								...sketch,
 								programs: normalizePrograms(sketch.programs),
 								probes: normalizeProbes(sketch.probes),
-								volumes: normalizeVolumes(sketch.volumes)
+								volumes: normalizeVolumes(sketch.volumes),
+								vendorModels: normalizeVendorModels(sketch.vendorModels)
 							}
 						};
 					});
@@ -1217,6 +1239,33 @@ function normalizeComments(raw: unknown): SketchComment[] {
 			resolved: Boolean(r.resolved),
 			createdAt: typeof r.createdAt === 'number' ? r.createdAt : Math.floor(Date.now() / 1000)
 		});
+	}
+	return out;
+}
+
+function normalizeVendorModels(raw: unknown): Record<string, VendorSpiceBinding> {
+	if (!raw || typeof raw !== 'object') return {};
+	const out: Record<string, VendorSpiceBinding> = {};
+	for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+		if (!value || typeof value !== 'object') continue;
+		const v = value as Record<string, unknown>;
+		if (
+			typeof v.library === 'string' &&
+			typeof v.libraryName === 'string' &&
+			typeof v.subcircuit === 'string' &&
+			Array.isArray(v.mapping)
+		) {
+			const mapping = v.mapping.filter(
+				(pair): pair is [string, string] =>
+					Array.isArray(pair) && pair.length === 2 && typeof pair[0] === 'string' && typeof pair[1] === 'string'
+			);
+			out[id] = {
+				library: v.library,
+				libraryName: v.libraryName,
+				subcircuit: v.subcircuit,
+				mapping
+			};
+		}
 	}
 	return out;
 }

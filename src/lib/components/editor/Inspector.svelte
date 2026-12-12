@@ -2,7 +2,14 @@
 	import { boardDef } from '#lib/parts/breadboard';
 	import { boardName, categoryLabel, colorLabel } from '#lib/i18n/labels';
 	import { m } from '#lib/paraglide/messages.js';
-	import { partDef } from '#lib/parts/registry';
+	import { spiceForPartType } from '#lib/parts/custom.svelte';
+	import { isBuiltinPart, partDef } from '#lib/parts/registry';
+	import {
+		buildPassiveManifest,
+		parseSpiceLibrary,
+		resolvePinMapping,
+		type VendorSpiceBinding
+	} from '#lib/parts/spice';
 	import { sim } from '#lib/sim/controller.svelte';
 	import type { Level, PartState } from '#lib/sim/backend';
 	import { livePart } from '#lib/sim/live';
@@ -154,6 +161,77 @@
 		if (level === 'low') return 'bg-stone-500';
 		if (level === 'high-z') return 'bg-amber-400';
 		return 'bg-stone-200';
+	}
+
+	let spiceInput = $state<HTMLInputElement>();
+	let spiceError = $state<string | null>(null);
+	const activeSpice = $derived(
+		part ? (doc.vendorModel(part.id) ?? spiceForPartType(part.type)) : null
+	);
+	const hasInstanceSpice = $derived(Boolean(part && doc.vendorModel(part.id)));
+	const spiceSubckts = $derived(activeSpice ? parseSpiceLibrary(activeSpice.library) : []);
+
+	function ensureCustomManifest(partType: string, name: string, pins: NonNullable<typeof def>['pins']): void {
+		if (isBuiltinPart(partType)) return;
+		const file = `${partType}.toml`;
+		if (!sim.manifests.some((entry) => entry.name === file)) {
+			sim.addManifest(file, buildPassiveManifest(partType, name, pins));
+		}
+	}
+
+	async function uploadSpice(event: Event): Promise<void> {
+		const field = event.currentTarget as HTMLInputElement;
+		const file = field.files?.[0];
+		field.value = '';
+		if (!file || !part || !def) return;
+		spiceError = null;
+		const library = await file.text();
+		const subckts = parseSpiceLibrary(library);
+		if (subckts.length === 0) {
+			spiceError = m.spice_no_subckt();
+			return;
+		}
+		const chosen = subckts[0];
+		try {
+			const mapping = resolvePinMapping(chosen, def.pins);
+			ensureCustomManifest(part.type, def.name, def.pins);
+			sim.bindVendorModel(part.id, {
+				library,
+				libraryName: file.name,
+				subcircuit: chosen.name,
+				mapping
+			});
+		} catch (error) {
+			spiceError = error instanceof Error ? error.message : String(error);
+		}
+	}
+
+	function selectSpiceSubcircuit(name: string): void {
+		if (!part || !def || !activeSpice) return;
+		const chosen = spiceSubckts.find((s) => s.name === name);
+		if (!chosen) return;
+		spiceError = null;
+		try {
+			const mapping = resolvePinMapping(chosen, def.pins);
+			ensureCustomManifest(part.type, def.name, def.pins);
+			sim.bindVendorModel(part.id, {
+				...activeSpice,
+				subcircuit: chosen.name,
+				mapping
+			});
+		} catch (error) {
+			spiceError = error instanceof Error ? error.message : String(error);
+		}
+	}
+
+	function remapSpicePin(index: number, partPin: string): void {
+		if (!part || !def || !activeSpice) return;
+		const nextMapping: [string, string][] = activeSpice.mapping.map(([mPin, pPin], idx) =>
+			idx === index ? [mPin, partPin] : [mPin, pPin]
+		);
+		const next: VendorSpiceBinding = { ...activeSpice, mapping: nextMapping };
+		ensureCustomManifest(part.type, def.name, def.pins);
+		sim.bindVendorModel(part.id, next);
 	}
 </script>
 
@@ -321,6 +399,87 @@
 
 		{#if sim.running}
 			<PartControls {part} />
+		{/if}
+
+		{#if !def.chip}
+			<div class="mt-3 rounded border border-stone-200 bg-stone-50 p-2">
+				<div class="flex items-center justify-between gap-2">
+					<span class="text-[11px] font-medium text-stone-600">{m.section_spice()}</span>
+					<div class="flex items-center gap-1">
+						<input
+							bind:this={spiceInput}
+							type="file"
+							accept=".lib,.cir,.mod,.sp,.sub,.spice,.txt"
+							class="hidden"
+							onchange={uploadSpice}
+						/>
+						<button
+							type="button"
+							class="rounded border border-stone-300 bg-white px-1.5 py-0.5 text-[11px] text-stone-700 hover:border-stone-400"
+							onclick={() => spiceInput?.click()}
+						>
+							{activeSpice ? m.spice_replace() : m.spice_attach()}
+						</button>
+						{#if hasInstanceSpice}
+							<button
+								type="button"
+								class="rounded border border-red-200 bg-red-50 px-1.5 py-0.5 text-[11px] text-red-700 hover:bg-red-100"
+								onclick={() => sim.unbindVendorModel(part.id)}
+							>
+								{m.spice_remove()}
+							</button>
+						{/if}
+					</div>
+				</div>
+
+				{#if activeSpice}
+					<p class="mt-1.5 truncate font-mono text-[11px] text-stone-700">
+						{activeSpice.libraryName}
+						{#if !hasInstanceSpice}
+							<span class="ml-1 font-sans text-[10px] text-stone-400">({m.spice_from_package()})</span>
+						{/if}
+					</p>
+					<label class="mt-1.5 block">
+						<span class="block text-[10px] text-stone-500">{m.spice_subcircuit()}</span>
+						{#if spiceSubckts.length > 1}
+							<select
+								value={activeSpice.subcircuit}
+								onchange={(event) => selectSpiceSubcircuit(event.currentTarget.value)}
+								class="mt-0.5 w-full rounded border border-stone-300 bg-white px-1.5 py-0.5 font-mono text-[11px]"
+							>
+								{#each spiceSubckts as subckt (subckt.name)}
+									<option value={subckt.name}>{subckt.name}</option>
+								{/each}
+							</select>
+						{:else}
+							<span class="block font-mono text-[11px] text-stone-700">{activeSpice.subcircuit}</span>
+						{/if}
+					</label>
+					<p class="mt-1.5 text-[10px] text-stone-500">{m.spice_mapping()}</p>
+					<ul class="mt-0.5 space-y-1">
+						{#each activeSpice.mapping as [modelPin, partPin], index (modelPin)}
+							<li class="flex items-center justify-between gap-1 text-[11px]">
+								<span class="truncate font-mono text-stone-600">{modelPin}</span>
+								<span class="text-stone-400">→</span>
+								<select
+									value={partPin}
+									onchange={(event) => remapSpicePin(index, event.currentTarget.value)}
+									class="w-24 rounded border border-stone-300 bg-white px-1 py-0.5 font-mono text-[11px]"
+								>
+									{#each def.pins as pin (pin.name)}
+										<option value={pin.name}>{pin.name}</option>
+									{/each}
+								</select>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="mt-1 text-[11px] text-stone-400">{m.spice_none()}</p>
+				{/if}
+				{#if spiceError}
+					<p class="mt-1 text-[11px] text-red-600">{spiceError}</p>
+				{/if}
+			</div>
 		{/if}
 
 		<p class="mt-3 text-[11px] text-stone-500">{m.section_pins()}</p>

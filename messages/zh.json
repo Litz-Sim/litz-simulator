@@ -579,5 +579,14 @@
 	"hub_comment_jump": "定位",
 	"hub_fork_btn": "Fork",
 	"hub_live_section": "Live View 实时围观",
-	"hub_live_desc": "向老师或队友实时单向广播你的电路、代码与串口输出。"
+	"hub_live_desc": "向老师或队友实时单向广播你的电路、代码与串口输出。",
+	"section_spice": "厂商 SPICE 模型",
+	"spice_attach": "导入 SPICE…",
+	"spice_replace": "替换…",
+	"spice_remove": "移除",
+	"spice_subcircuit": "子电路 (.subckt)",
+	"spice_mapping": "引脚映射",
+	"spice_none": "未绑定厂商 SPICE 模型。",
+	"spice_from_package": "来自元件包",
+	"spice_no_subckt": "文件中未找到 .subckt 子电路定义。"
 }

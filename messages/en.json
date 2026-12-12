@@ -579,5 +579,14 @@
 	"hub_comment_jump": "Focus",
 	"hub_fork_btn": "Fork",
 	"hub_live_section": "Live View (Read-only Broadcast)",
-	"hub_live_desc": "Stream your circuit, code, and serial output in real time for teachers or teammates."
+	"hub_live_desc": "Stream your circuit, code, and serial output in real time for teachers or teammates.",
+	"section_spice": "Vendor SPICE",
+	"spice_attach": "Attach SPICE…",
+	"spice_replace": "Replace…",
+	"spice_remove": "Remove",
+	"spice_subcircuit": "Subcircuit",
+	"spice_mapping": "Pin mapping",
+	"spice_none": "No vendor SPICE model attached.",
+	"spice_from_package": "From package",
+	"spice_no_subckt": "No .subckt definition found in that file."
 }

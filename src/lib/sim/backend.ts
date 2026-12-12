@@ -209,6 +209,16 @@ export interface SimBackend {
 	storageFiles(part: string): VolumeFileBytes[];
 	/** The MCU's own flash as the run left it, or null when it keeps none. */
 	flashImage(board?: number | string): Uint8Array | null;
+	/** Bind a part to a vendor SPICE subcircuit. */
+	bindVendorModel(
+		target: string,
+		library: string,
+		subcircuit: string,
+		mapping: [string, string][],
+		name?: string
+	): void;
+	/** Drop a part's vendor SPICE binding. */
+	unbindVendorModel(target: string): boolean;
 	dispose(): void;
 }
 
@@ -363,6 +373,12 @@ export class NullBackend implements SimBackend {
 
 	flashImage(): Uint8Array | null {
 		return null;
+	}
+
+	bindVendorModel(): void {}
+
+	unbindVendorModel(): boolean {
+		return false;
 	}
 
 	dispose(): void {}

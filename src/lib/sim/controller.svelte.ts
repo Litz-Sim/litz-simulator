@@ -2,6 +2,8 @@ import { canvasControl } from '#lib/canvas/control';
 import { m } from '#lib/paraglide/messages.js';
 import { isPanelPart } from '#lib/parts/panels';
 import { partDef } from '#lib/parts/registry';
+import { spiceForPartType } from '#lib/parts/custom.svelte';
+import type { VendorSpiceBinding } from '#lib/parts/spice';
 import { doc } from '#lib/sketch/doc.svelte';
 import { toLitzDiagram } from '#lib/sketch/export';
 import { ui } from '#lib/ui.svelte';
@@ -371,6 +373,18 @@ class SimController {
 				this.#backend.dispose();
 				return;
 			}
+			for (const part of doc.sketch.parts) {
+				const vendor = doc.vendorModel(part.id) ?? spiceForPartType(part.type);
+				if (vendor) {
+					this.#backend.bindVendorModel(
+						part.id,
+						vendor.library,
+						vendor.subcircuit,
+						vendor.mapping,
+						vendor.libraryName
+					);
+				}
+			}
 			this.#pythonPlans = new Map(plans);
 			this.chipInfo = this.#backend.chipInfo();
 			this.boardRuntime = this.#backend.boards();
@@ -576,6 +590,34 @@ class SimController {
 		this.manifests = this.manifests.filter((entry) => entry.name !== name);
 		this.#saveManifests();
 		if (this.running || this.loading) this.reset();
+	}
+
+	bindVendorModel(partId: string, binding: VendorSpiceBinding): void {
+		doc.setVendorModel(partId, binding);
+		if (this.running) {
+			try {
+				this.#backend.bindVendorModel(
+					partId,
+					binding.library,
+					binding.subcircuit,
+					binding.mapping,
+					binding.libraryName
+				);
+			} catch (error) {
+				this.actionError = errorText(error);
+			}
+		}
+	}
+
+	unbindVendorModel(partId: string): void {
+		doc.setVendorModel(partId, null);
+		if (this.running) {
+			try {
+				this.#backend.unbindVendorModel(partId);
+			} catch (error) {
+				this.actionError = errorText(error);
+			}
+		}
 	}
 
 	/** A pushbutton the user presses on the canvas. */

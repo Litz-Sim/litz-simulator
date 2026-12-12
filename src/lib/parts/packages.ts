@@ -1,4 +1,5 @@
 import { unzipSync } from 'fflate';
+import { parseSpiceLibrary, resolvePinMapping, type VendorSpiceBinding } from './spice';
 import type { PinDef } from './types';
 
 /**
@@ -76,6 +77,8 @@ export interface PackagePart {
 	art: PackageArt;
 	/** The manifest text this part's behavior comes from, when it has one. */
 	manifest: string | null;
+	/** Optional vendor SPICE subcircuit binding for this part. */
+	spice: VendorSpiceBinding | null;
 }
 
 export interface ParsedPackage {
@@ -272,6 +275,8 @@ export function parsePackage(bytes: Uint8Array, fallbackName = 'package'): Parse
 			? entry.keywords.filter((word): word is string => typeof word === 'string')
 			: [];
 
+		const spice = readSpice(entry.spice, files, pins, `${what} spice`);
+
 		return {
 			type,
 			name: entry.name.trim(),
@@ -281,11 +286,75 @@ export function parsePackage(bytes: Uint8Array, fallbackName = 'package'): Parse
 			height,
 			pins,
 			art,
-			manifest
+			manifest,
+			spice
 		};
 	});
 
 	return { name, parts, images };
+}
+
+function readSpice(
+	value: unknown,
+	files: Record<string, Uint8Array>,
+	pins: PinDef[],
+	what: string
+): VendorSpiceBinding | null {
+	if (value === undefined || value === null) return null;
+	let libraryPath: string;
+	let requestedSubcircuit: string | undefined;
+	let explicitMapping: [string, string][] | undefined;
+	if (typeof value === 'string') {
+		libraryPath = safePath(value, what);
+	} else if (isRecord(value)) {
+		if (typeof value.library !== 'string' || value.library.trim() === '') {
+			fail(`${what}.library must be a SPICE file path`);
+		}
+		libraryPath = safePath(value.library, `${what}.library`);
+		if (value.subcircuit !== undefined) {
+			if (typeof value.subcircuit !== 'string' || value.subcircuit.trim() === '') {
+				fail(`${what}.subcircuit must be a non-empty string`);
+			}
+			requestedSubcircuit = value.subcircuit.trim();
+		}
+		if (value.mapping !== undefined) {
+			if (!Array.isArray(value.mapping)) fail(`${what}.mapping must be a list of [modelPin, partPin] pairs`);
+			explicitMapping = value.mapping.map((pair, idx) => {
+				if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || typeof pair[1] !== 'string') {
+					fail(`${what}.mapping[${idx}] must be [modelPin, partPin]`);
+				}
+				return [pair[0], pair[1]];
+			});
+		}
+	} else {
+		fail(`${what} must be a SPICE path or object`);
+	}
+	const raw = files[libraryPath];
+	if (!raw) fail(`${what} points at a missing file: ${libraryPath}`);
+	const library = new TextDecoder().decode(raw);
+	const subcircuits = parseSpiceLibrary(library);
+	if (subcircuits.length === 0) fail(`${libraryPath} has no .subckt definition`);
+	const chosen = requestedSubcircuit
+		? subcircuits.find((s) => s.name.toLowerCase() === requestedSubcircuit!.toLowerCase())
+		: subcircuits.length === 1
+			? subcircuits[0]
+			: undefined;
+	if (!chosen) {
+		if (requestedSubcircuit) fail(`${libraryPath} has no .subckt named ${requestedSubcircuit}`);
+		fail(`${libraryPath} defines multiple subcircuits; set ${what}.subcircuit`);
+	}
+	let mapping: [string, string][];
+	try {
+		mapping = resolvePinMapping(chosen, pins, explicitMapping);
+	} catch (error) {
+		fail(error instanceof Error ? error.message : String(error));
+	}
+	return {
+		library,
+		libraryName: libraryPath.split('/').pop() || libraryPath,
+		subcircuit: chosen.name,
+		mapping
+	};
 }
 
 function artPaths(art: PackageArt): string[] {

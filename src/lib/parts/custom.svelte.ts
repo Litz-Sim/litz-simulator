@@ -13,6 +13,7 @@ import {
 	type PinRule,
 	type RangeRule
 } from './packages';
+import { buildPassiveManifest, type VendorSpiceBinding } from './spice';
 import { isBuiltinPart, registerCustomPart, unregisterCustomPart } from './registry';
 import type { PartDef, PinDef } from './types';
 
@@ -33,8 +34,13 @@ export interface InstalledPackage {
 
 export const packages = $state<InstalledPackage[]>(readInstalled());
 export const customParts = $state<PartDef[]>([]);
+export const customSpice = $state<Record<string, VendorSpiceBinding>>({});
 /** Why the last install failed; read `message`, null once it works. */
 export const packageError = $state<{ message: string | null }>({ message: null });
+
+export function spiceForPartType(type: string): VendorSpiceBinding | null {
+	return customSpice[type] ?? null;
+}
 
 function readInstalled(): InstalledPackage[] {
 	if (typeof localStorage === 'undefined') return [];
@@ -162,7 +168,19 @@ function apply(parsed: ParsedPackage): string[] {
 		const def = defOf(parsed, part);
 		registerCustomPart(def);
 		customParts.push(def);
-		if (part.manifest) sim.addManifest(manifestName(part.type), part.manifest);
+		if (part.manifest) {
+			sim.addManifest(manifestName(part.type), part.manifest);
+		} else if (part.spice) {
+			sim.addManifest(
+				manifestName(part.type),
+				buildPassiveManifest(part.type, part.name, part.pins)
+			);
+		}
+		if (part.spice) {
+			customSpice[part.type] = part.spice;
+		} else {
+			delete customSpice[part.type];
+		}
 	}
 	return parsed.parts.map((part) => part.type);
 }
@@ -199,6 +217,7 @@ export function removePackage(name: string): void {
 	for (const type of entry.types) {
 		unregisterCustomPart(type);
 		sim.removeManifest(manifestName(type));
+		delete customSpice[type];
 	}
 	forgetArt(entry.name);
 	packages.splice(packages.indexOf(entry), 1);
@@ -226,6 +245,12 @@ export interface PackageDraft {
 		};
 	};
 	manifest?: string | null;
+	spice?: {
+		libraryName: string;
+		library: string;
+		subcircuit?: string;
+		mapping?: [string, string][];
+	} | null;
 	/** Image bytes by the path `art` refers to. */
 	images: Map<string, Uint8Array>;
 }
@@ -233,6 +258,7 @@ export interface PackageDraft {
 /** Build a zip a builder can preview, install or download. */
 export function buildPackage(draft: PackageDraft): Uint8Array {
 	const part = draft.part;
+	const spicePath = draft.spice ? `spice/${draft.spice.libraryName}` : null;
 	const files: Record<string, Uint8Array> = {
 		'part.json': new TextEncoder().encode(
 			JSON.stringify(
@@ -257,7 +283,16 @@ export function buildPackage(draft: PackageDraft): Uint8Array {
 								...(part.art.ranges?.length ? { ranges: part.art.ranges } : {}),
 								...(part.art.pins?.length ? { pins: part.art.pins } : {})
 							},
-							...(draft.manifest ? { manifest: 'manifest.toml' } : {})
+							...(draft.manifest ? { manifest: 'manifest.toml' } : {}),
+							...(spicePath
+								? {
+										spice: {
+											library: spicePath,
+											...(draft.spice?.subcircuit ? { subcircuit: draft.spice.subcircuit } : {}),
+											...(draft.spice?.mapping?.length ? { mapping: draft.spice.mapping } : {})
+										}
+									}
+								: {})
 						}
 					]
 				},
@@ -267,6 +302,7 @@ export function buildPackage(draft: PackageDraft): Uint8Array {
 		)
 	};
 	if (draft.manifest) files['manifest.toml'] = new TextEncoder().encode(draft.manifest);
+	if (spicePath && draft.spice) files[spicePath] = new TextEncoder().encode(draft.spice.library);
 	for (const [path, bytes] of draft.images) files[path] = bytes;
 	return zipSync(files, { level: 6 });
 }

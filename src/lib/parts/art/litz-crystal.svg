@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -24 52 58">
+  <defs>
+    <linearGradient id="can" x1="-20" y1="0" x2="20" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ca4ab" />
+      <stop offset="0.35" stop-color="#e5eaee" />
+      <stop offset="0.7" stop-color="#b8c0c7" />
+      <stop offset="1" stop-color="#868e96" />
+    </linearGradient>
+  </defs>
+  <line x1="-10" y1="12" x2="-10" y2="28" stroke="#b7bdc2" stroke-width="2.8" stroke-linecap="round" />
+  <line x1="10" y1="12" x2="10" y2="28" stroke="#b7bdc2" stroke-width="2.8" stroke-linecap="round" />
+  <rect x="-22" y="8" width="44" height="6" rx="2.5" fill="#7d858c" stroke="#53595e" stroke-width="1" />
+  <rect x="-18" y="-18" width="36" height="28" rx="9" fill="url(#can)" stroke="#5c6369" stroke-width="1.2" />
+  <rect x="-14" y="-14" width="28" height="20" rx="6" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.45" />
+  <text x="0" y="-3" text-anchor="middle" dominant-baseline="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="7.5" fill="#2d3236">XTAL</text>
+</svg>

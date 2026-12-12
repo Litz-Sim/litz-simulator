@@ -119,4 +119,36 @@ describe('parsePackage', () => {
 			)
 		).toThrow(/names no pin/);
 	});
+
+	it('reads a part with a vendor SPICE library and subcircuit', () => {
+		const parsed = parsePackage(
+			packageWith(
+				{
+					spice: {
+						library: 'spice/led.lib',
+						subcircuit: 'CUSTOM_LED',
+						mapping: [
+							['1', 'A'],
+							['2', 'C']
+						]
+					}
+				},
+				{
+					'spice/led.lib': new TextEncoder().encode(
+						'.subckt CUSTOM_LED 1 2\nD1 1 2 DMOD\n.ends\n'
+					)
+				}
+			),
+			'spice-pack.zip'
+		);
+		expect(parsed.parts[0].spice).toEqual({
+			library: '.subckt CUSTOM_LED 1 2\nD1 1 2 DMOD\n.ends\n',
+			libraryName: 'led.lib',
+			subcircuit: 'CUSTOM_LED',
+			mapping: [
+				['1', 'A'],
+				['2', 'C']
+			]
+		});
+	});
 });

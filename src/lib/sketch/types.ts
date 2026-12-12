@@ -156,6 +156,11 @@ export interface Sketch {
 	probes?: ProbeInstance[];
 	/** Files the host puts on a microSD card or W25Q flash, keyed by part id. */
 	volumes?: Record<string, VolumeFile[]>;
+	/** Vendor SPICE subcircuit bindings keyed by part id. */
+	vendorModels?: Record<
+		string,
+		{ library: string; libraryName: string; subcircuit: string; mapping: [string, string][] }
+	>;
 	/** Review comments and canvas pins saved inside the project document. */
 	comments?: SketchComment[];
 }

@@ -323,6 +323,20 @@ export class LitzBackend implements SimBackend {
 		return this.#session?.flashImage(board) ?? null;
 	}
 
+	bindVendorModel(
+		target: string,
+		library: string,
+		subcircuit: string,
+		mapping: [string, string][],
+		name?: string
+	): void {
+		this.#session?.bindVendorModel(target, library, subcircuit, mapping, name);
+	}
+
+	unbindVendorModel(target: string): boolean {
+		return this.#session?.unbindVendorModel(target) ?? false;
+	}
+
 	dispose(): void {
 		this.#session?.close();
 		this.#session = null;
