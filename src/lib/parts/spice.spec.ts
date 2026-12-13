@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildPassiveManifest, parseSpiceLibrary, resolvePinMapping } from './spice';
+import {
+	buildPassiveManifest,
+	buildSpiceManifest,
+	extractManifestSpiceLibrary,
+	parseSpiceLibrary,
+	resolvePinMapping
+} from './spice';
 
 const SAMPLE_LIB = `
 * Vendor op-amp model
@@ -74,5 +80,36 @@ describe('buildPassiveManifest', () => {
 		expect(toml).toContain('[pins."A"]');
 		expect(toml).toContain('kind = "passive"');
 		expect(toml).toContain('engine = "analog"');
+	});
+});
+
+describe('buildSpiceManifest', () => {
+	it('builds a declarative backend = "spice" manifest with mapping', () => {
+		const toml = buildSpiceManifest(
+			'custom-tl072',
+			'TL072',
+			[
+				{ name: 'IN_P', x: -10, y: -10 },
+				{ name: 'IN_N', x: -10, y: 10 },
+				{ name: 'OUT', x: 10, y: 0 }
+			],
+			{
+				library: '.subckt TL072 INP INN OUT\n.ends',
+				libraryName: 'tl072.lib',
+				subcircuit: 'TL072',
+				mapping: [
+					['INP', 'IN_P'],
+					['INN', 'IN_N'],
+					['OUT', 'OUT']
+				]
+			}
+		);
+		expect(toml).toContain('backend = "spice"');
+		expect(toml).toContain('[spice]');
+		expect(toml).toContain('library = "tl072.lib"');
+		expect(toml).toContain('subcircuit = "TL072"');
+		expect(toml).toContain('[spice.mapping]');
+		expect(toml).toContain('"INP" = "IN_P"');
+		expect(extractManifestSpiceLibrary(toml)).toBe('tl072.lib');
 	});
 });

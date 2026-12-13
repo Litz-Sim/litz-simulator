@@ -45,11 +45,13 @@ export interface BoardImageBytes {
 	rom?: Uint8Array;
 }
 
+export type ManifestSpec = string | { toml: string; schematic?: string; spice?: string };
+
 export interface LoadOptions {
 	/** Solve the analog network instead of treating every net as digital. */
 	analog?: boolean;
 	/** Custom part/board TOML manifests, applied when the session boots. */
-	manifests?: string[];
+	manifests?: ManifestSpec[];
 	/** Files to format onto a storage part, keyed by diagram id. */
 	storage?: Record<string, VolumeFileBytes[]>;
 }

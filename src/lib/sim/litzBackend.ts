@@ -65,7 +65,7 @@ export class LitzBackend implements SimBackend {
 			boot: assets?.boot ?? null,
 			ptable: assets?.ptable ?? null,
 			analog: options?.analog ?? false,
-			manifests: options?.manifests ?? [],
+			manifests: (options?.manifests ?? []) as unknown as string[],
 			storage: options?.storage ?? {}
 		});
 		const chip = this.#session.chip();

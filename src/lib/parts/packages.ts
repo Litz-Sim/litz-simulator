@@ -1,5 +1,10 @@
 import { unzipSync } from 'fflate';
-import { parseSpiceLibrary, resolvePinMapping, type VendorSpiceBinding } from './spice';
+import {
+	extractManifestSpiceLibrary,
+	parseSpiceLibrary,
+	resolvePinMapping,
+	type VendorSpiceBinding
+} from './spice';
 import type { PinDef } from './types';
 
 /**
@@ -275,7 +280,14 @@ export function parsePackage(bytes: Uint8Array, fallbackName = 'package'): Parse
 			? entry.keywords.filter((word): word is string => typeof word === 'string')
 			: [];
 
-		const spice = readSpice(entry.spice, files, pins, `${what} spice`);
+		const manifestSpicePath =
+			!entry.spice && manifest ? extractManifestSpiceLibrary(manifest) : null;
+		const spice = readSpice(
+			entry.spice ?? (manifestSpicePath ? { library: manifestSpicePath } : undefined),
+			files,
+			pins,
+			`${what} spice`
+		);
 
 		return {
 			type,

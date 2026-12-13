@@ -49,7 +49,9 @@ function readManifests(): ManifestEntry[] {
 				typeof entry === 'object' &&
 				entry !== null &&
 				typeof (entry as ManifestEntry).name === 'string' &&
-				typeof (entry as ManifestEntry).text === 'string'
+				typeof (entry as ManifestEntry).text === 'string' &&
+				((entry as ManifestEntry).spice === undefined ||
+					typeof (entry as ManifestEntry).spice === 'string')
 		);
 	} catch {
 		return [];
@@ -90,6 +92,7 @@ export interface ProbeEntry {
 export interface ManifestEntry {
 	name: string;
 	text: string;
+	spice?: string;
 }
 
 export interface BoardInfo {
@@ -365,7 +368,9 @@ class SimController {
 				},
 				{
 					analog: this.analog,
-					manifests: this.manifests.map((entry) => entry.text),
+					manifests: this.manifests.map((entry) =>
+						entry.spice ? { toml: entry.text, spice: entry.spice } : entry.text
+					),
 					storage
 				}
 			);
@@ -374,7 +379,15 @@ class SimController {
 				return;
 			}
 			for (const part of doc.sketch.parts) {
-				const vendor = doc.vendorModel(part.id) ?? spiceForPartType(part.type);
+				const hasDeclarativeSpice = this.manifests.some(
+					(entry) =>
+						entry.name === `${part.type}.toml` &&
+						Boolean(entry.spice) &&
+						/^\s*backend\s*=\s*["']spice["']/m.test(entry.text)
+				);
+				const vendor =
+					doc.vendorModel(part.id) ??
+					(hasDeclarativeSpice ? null : spiceForPartType(part.type));
 				if (vendor) {
 					this.#backend.bindVendorModel(
 						part.id,
@@ -569,14 +582,15 @@ class SimController {
 		if (this.running || this.loading) this.reset();
 	}
 
-	addManifest(name: string, text: string): boolean {
+	addManifest(name: string, text: string, spice?: string): boolean {
 		const trimmedName = name.trim();
 		if (!trimmedName || !text.trim()) return false;
 		const next = [
 			...this.manifests.filter((entry) => entry.name !== trimmedName),
 			{
 				name: trimmedName,
-				text
+				text,
+				...(spice ? { spice } : {})
 			}
 		];
 		this.manifests = next;

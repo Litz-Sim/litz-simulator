@@ -126,3 +126,52 @@ export function buildPassiveManifest(type: string, name: string, pins: PinDef[])
 	lines.push('engine = "analog"');
 	return lines.join('\n');
 }
+
+/**
+ * Build a declarative `[simulation] backend = "spice"` + `[spice]` manifest for a custom part.
+ */
+export function buildSpiceManifest(
+	type: string,
+	name: string,
+	pins: PinDef[],
+	binding: VendorSpiceBinding
+): string {
+	const lines = [
+		'[part]',
+		`id = ${JSON.stringify(type)}`,
+		`name = ${JSON.stringify(name)}`,
+		'version = "1.0.0"',
+		''
+	];
+	for (const pin of pins) {
+		lines.push(`[pins.${JSON.stringify(pin.name)}]`);
+		lines.push('kind = "passive"');
+		if (pin.label) lines.push(`label = ${JSON.stringify(pin.label)}`);
+		lines.push('');
+	}
+	lines.push('[simulation]');
+	lines.push('backend = "spice"');
+	lines.push('');
+	lines.push('[spice]');
+	lines.push(`library = ${JSON.stringify(binding.libraryName)}`);
+	if (binding.subcircuit) {
+		lines.push(`subcircuit = ${JSON.stringify(binding.subcircuit)}`);
+	}
+	if (binding.mapping.length > 0) {
+		lines.push('');
+		lines.push('[spice.mapping]');
+		for (const [modelPin, partPin] of binding.mapping) {
+			lines.push(`${JSON.stringify(modelPin)} = ${JSON.stringify(partPin)}`);
+		}
+	}
+	return lines.join('\n');
+}
+
+/**
+ * Extract the relative `library` path from a manifest that declares `backend = "spice"`.
+ */
+export function extractManifestSpiceLibrary(toml: string): string | null {
+	if (!/^\s*backend\s*=\s*["']spice["']/m.test(toml)) return null;
+	const match = /^\s*library\s*=\s*["']([^"']+)["']/m.exec(toml);
+	return match?.[1]?.trim() || null;
+}

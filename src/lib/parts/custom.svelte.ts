@@ -13,7 +13,7 @@ import {
 	type PinRule,
 	type RangeRule
 } from './packages';
-import { buildPassiveManifest, type VendorSpiceBinding } from './spice';
+import { buildSpiceManifest, type VendorSpiceBinding } from './spice';
 import { isBuiltinPart, registerCustomPart, unregisterCustomPart } from './registry';
 import type { PartDef, PinDef } from './types';
 
@@ -169,11 +169,12 @@ function apply(parsed: ParsedPackage): string[] {
 		registerCustomPart(def);
 		customParts.push(def);
 		if (part.manifest) {
-			sim.addManifest(manifestName(part.type), part.manifest);
+			sim.addManifest(manifestName(part.type), part.manifest, part.spice?.library);
 		} else if (part.spice) {
 			sim.addManifest(
 				manifestName(part.type),
-				buildPassiveManifest(part.type, part.name, part.pins)
+				buildSpiceManifest(part.type, part.name, part.pins, part.spice),
+				part.spice.library
 			);
 		}
 		if (part.spice) {
