@@ -50,4 +50,38 @@ describe('part registry', () => {
 		expect(supply.pins.map((pin) => pin.name)).toEqual(['+', '-']);
 		expect(supply.attrs.map((attr) => attr.name)).toEqual(['voltage', 'current_limit']);
 	});
+
+	it('includes all v0.17.0 catalog parts with exact pin names', () => {
+		const expected: Record<string, string[]> = {
+			'litz-fuse': ['1', '2'],
+			'litz-bridge-rectifier': ['AC1', 'AC2', '+', '-'],
+			'litz-tvs': ['A', 'C'],
+			'litz-transformer': ['P1', 'P2', 'S1', 'S2'],
+			'litz-pmos': ['G', 'D', 'S'],
+			'litz-schottky-1n5819': ['A', 'C'],
+			'litz-schottky-ss34': ['A', 'C'],
+			'litz-bjt-2n3904': ['C', 'B', 'E'],
+			'litz-bjt-2n3906': ['C', 'B', 'E'],
+			'litz-7805': ['VI', 'GND', 'VO'],
+			'litz-ams1117-3v3': ['VI', 'GND', 'VO'],
+			'litz-lm358': ['VOUTA', 'VINA-', 'VINA+', 'VSS', 'VDD', 'VOUTB', 'VINB-', 'VINB+'],
+			'litz-74hc74': [
+				'1CLR', '1D', '1CLK', '1PRE', '1Q', '1QN', 'GND',
+				'VCC', '2CLR', '2D', '2CLK', '2PRE', '2Q', '2QN'
+			],
+			'litz-74hc245': [
+				'DIR', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'GND',
+				'VCC', 'OE', 'B0', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'
+			],
+			'litz-pattern-generator': ['OUT', 'GND'],
+			'litz-i2c-slave': ['VCC', 'GND', 'SCL', 'SDA'],
+			'litz-spi-slave': ['VCC', 'GND', 'CS', 'SCK', 'MOSI', 'MISO']
+		};
+		for (const [type, pins] of Object.entries(expected)) {
+			const def = partDef(type);
+			expect(def.type).toBe(type);
+			expect(def.category).not.toBe('Other');
+			expect(def.pins.map((p) => p.name)).toEqual(pins);
+		}
+	});
 });

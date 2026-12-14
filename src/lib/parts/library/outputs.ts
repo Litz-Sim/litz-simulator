@@ -1479,5 +1479,258 @@ export const OUTPUT_PARTS: PartDef[] = [
 			{ name: 'phase', type: 'string', default: '0' }
 		],
 		draw: (ctx, part) => drawSignalGenerator(ctx, part)
+	},
+	{
+		type: 'litz-pmos',
+		name: 'P-MOSFET',
+		category: 'Logic',
+		keywords: ['pmos', 'mosfet', 'p-channel', 'transistor', 'fet'],
+		width: 52,
+		height: 64,
+		pins: [
+			{ name: 'G', label: 'gate', x: -20, y: 42 },
+			{ name: 'D', label: 'drain', x: 0, y: 42 },
+			{ name: 'S', label: 'source', x: 20, y: 42 }
+		],
+		attrs: [
+			{ name: 'channel', type: 'enum', values: ['p'], default: 'p' },
+			{ name: 'vth', type: 'number', default: 2.0 },
+			{ name: 'k', type: 'number', default: 0.01 },
+			{ name: 'lambda', type: 'number', default: 0.0 }
+		],
+		draw: (ctx, part) => drawMosfet(ctx, part)
+	},
+	{
+		type: 'litz-7805',
+		name: '7805 regulator',
+		category: 'Power',
+		keywords: ['7805', 'lm7805', 'regulator', '5v', 'linear', 'power'],
+		width: 66,
+		height: 92,
+		pins: [
+			{ name: 'VI', label: 'input', x: -18, y: 44 },
+			{ name: 'GND', label: 'ground', x: 0, y: 44 },
+			{ name: 'VO', label: 'output', x: 18, y: 44 }
+		],
+		attrs: [{ name: 'variant', type: 'enum', values: ['7805'], default: '7805' }],
+		draw: (ctx, part) => drawRegulator(ctx, part)
+	},
+	{
+		type: 'litz-ams1117-3v3',
+		name: 'AMS1117-3.3 LDO',
+		category: 'Power',
+		keywords: ['ams1117', 'ldo', '3.3v', 'regulator', 'power'],
+		width: 66,
+		height: 92,
+		pins: [
+			{ name: 'VI', label: 'input', x: -18, y: 44 },
+			{ name: 'GND', label: 'ground', x: 0, y: 44 },
+			{ name: 'VO', label: 'output', x: 18, y: 44 }
+		],
+		attrs: [{ name: 'variant', type: 'enum', values: ['AMS1117-3.3'], default: 'AMS1117-3.3' }],
+		draw: (ctx, part) => drawRegulator(ctx, part)
+	},
+	{
+		type: 'litz-schottky-1n5819',
+		name: '1N5819 Schottky diode',
+		category: 'Passives',
+		keywords: ['1n5819', 'schottky', 'diode', 'rectifier'],
+		width: 84,
+		height: 24,
+		pins: [
+			{ name: 'A', label: 'anode', x: -40, y: 0 },
+			{ name: 'C', label: 'cathode', x: 40, y: 0 }
+		],
+		attrs: [{ name: 'vf', type: 'number', default: 0.3 }],
+		draw: (ctx) => drawZenerSymbol(ctx)
+	},
+	{
+		type: 'litz-schottky-ss34',
+		name: 'SS34 Schottky diode',
+		category: 'Passives',
+		keywords: ['ss34', 'schottky', 'diode', 'rectifier'],
+		width: 84,
+		height: 24,
+		pins: [
+			{ name: 'A', label: 'anode', x: -40, y: 0 },
+			{ name: 'C', label: 'cathode', x: 40, y: 0 }
+		],
+		attrs: [{ name: 'vf', type: 'number', default: 0.45 }],
+		draw: (ctx) => drawZenerSymbol(ctx)
+	},
+	{
+		type: 'litz-tvs',
+		name: 'TVS diode',
+		category: 'Passives',
+		keywords: ['tvs', 'esd', 'diode', 'clamp', 'protection'],
+		width: 84,
+		height: 24,
+		pins: [
+			{ name: 'A', label: 'anode', x: -40, y: 0 },
+			{ name: 'C', label: 'cathode', x: 40, y: 0 }
+		],
+		attrs: [
+			{ name: 'vz', type: 'number', default: 12.0 },
+			{ name: 'bidirectional', type: 'bool', default: false }
+		],
+		draw: (ctx) => drawZenerSymbol(ctx)
+	},
+	{
+		type: 'litz-bridge-rectifier',
+		name: 'Bridge rectifier',
+		category: 'Passives',
+		keywords: ['bridge', 'rectifier', 'diode', 'ac', 'dc'],
+		width: 88,
+		height: 76,
+		pins: [
+			{ name: 'AC1', label: 'AC input 1', x: -40, y: -20 },
+			{ name: 'AC2', label: 'AC input 2', x: -40, y: 20 },
+			{ name: '+', label: 'DC positive', x: 40, y: -20 },
+			{ name: '-', label: 'DC negative', x: 40, y: 20 }
+		],
+		attrs: [{ name: 'vf', type: 'number', default: 0.7 }],
+		draw: (ctx) => {
+			ctx.save();
+			ctx.lineCap = 'round';
+			ctx.strokeStyle = LEAD;
+			ctx.lineWidth = 2.8;
+			for (const y of [-20, 20]) {
+				leg(ctx, -32, y, -40, y);
+				leg(ctx, 32, y, 40, y);
+				pad(ctx, -40, y);
+				pad(ctx, 40, y);
+			}
+			const body = ctx.createLinearGradient(0, -30, 0, 30);
+			body.addColorStop(0, '#363b3f');
+			body.addColorStop(1, '#17191b');
+			ctx.fillStyle = body;
+			ctx.strokeStyle = '#0b0c0d';
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.roundRect(-32, -30, 64, 60, 4);
+			ctx.fill();
+			ctx.stroke();
+			label(ctx, 'BRIDGE', 0, -4, 8, '#e7e2d6');
+			label(ctx, '~  + -', 0, 10, 7, '#a8b0b6');
+			ctx.restore();
+		}
+	},
+	{
+		type: 'litz-transformer',
+		name: 'Transformer',
+		category: 'Passives',
+		keywords: ['transformer', 'coil', 'winding', 'isolation', 'ratio'],
+		width: 96,
+		height: 72,
+		pins: [
+			{ name: 'P1', label: 'primary 1', x: -44, y: -18 },
+			{ name: 'P2', label: 'primary 2', x: -44, y: 18 },
+			{ name: 'S1', label: 'secondary 1', x: 44, y: -18 },
+			{ name: 'S2', label: 'secondary 2', x: 44, y: 18 }
+		],
+		attrs: [{ name: 'ratio', type: 'number', default: 1.0 }],
+		draw: (ctx, part) => {
+			const ratio = String(part.attrs.ratio ?? '1');
+			ctx.save();
+			ctx.lineCap = 'round';
+			ctx.strokeStyle = EDGE;
+			ctx.lineWidth = 2.4;
+			for (const y of [-18, 18]) {
+				leg(ctx, -44, y, -20, y);
+				leg(ctx, 20, y, 44, y);
+			}
+			for (let i = 0; i < 3; i++) {
+				const cy = -12 + i * 12;
+				ctx.beginPath();
+				ctx.arc(-20, cy, 6, -Math.PI / 2, Math.PI / 2);
+				ctx.stroke();
+				ctx.beginPath();
+				ctx.arc(20, cy, 6, Math.PI / 2, (Math.PI * 3) / 2);
+				ctx.stroke();
+			}
+			ctx.lineWidth = 2;
+			leg(ctx, -4, -22, -4, 22);
+			leg(ctx, 4, -22, 4, 22);
+			label(ctx, `1:${ratio}`, 0, 30, 7, '#5f5a4e');
+			ctx.restore();
+		}
+	},
+	{
+		type: 'litz-bjt-2n3904',
+		name: '2N3904 NPN BJT',
+		category: 'Passives',
+		keywords: ['2n3904', 'bjt', 'npn', 'transistor', 'to-92'],
+		width: 52,
+		height: 62,
+		pins: [
+			{ name: 'C', label: 'collector', x: -20, y: 40 },
+			{ name: 'B', label: 'base', x: 0, y: 40 },
+			{ name: 'E', label: 'emitter', x: 20, y: 40 }
+		],
+		attrs: [
+			{ name: 'polarity', type: 'enum', values: ['npn'], default: 'npn' },
+			{ name: 'beta', type: 'number', default: 200.0 },
+			{ name: 'vbe', type: 'number', default: 0.7 },
+			{ name: 'early_voltage', type: 'number', default: 100.0 }
+		],
+		draw: (ctx) => {
+			ctx.save();
+			ctx.lineCap = 'round';
+			ctx.strokeStyle = LEAD;
+			ctx.lineWidth = 2.8;
+			for (const x of [-20, 0, 20]) leg(ctx, x, 8, x, 40);
+			ctx.fillStyle = '#23272a';
+			ctx.strokeStyle = '#0b0c0d';
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(-22, 8);
+			ctx.lineTo(-22, -8);
+			ctx.arc(0, -8, 22, Math.PI, 0, false);
+			ctx.lineTo(22, 8);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			label(ctx, '2N3904', 0, -2, 7.5, '#cfd6db');
+			ctx.restore();
+		}
+	},
+	{
+		type: 'litz-bjt-2n3906',
+		name: '2N3906 PNP BJT',
+		category: 'Passives',
+		keywords: ['2n3906', 'bjt', 'pnp', 'transistor', 'to-92'],
+		width: 52,
+		height: 62,
+		pins: [
+			{ name: 'C', label: 'collector', x: -20, y: 40 },
+			{ name: 'B', label: 'base', x: 0, y: 40 },
+			{ name: 'E', label: 'emitter', x: 20, y: 40 }
+		],
+		attrs: [
+			{ name: 'polarity', type: 'enum', values: ['pnp'], default: 'pnp' },
+			{ name: 'beta', type: 'number', default: 200.0 },
+			{ name: 'vbe', type: 'number', default: 0.7 },
+			{ name: 'early_voltage', type: 'number', default: 100.0 }
+		],
+		draw: (ctx) => {
+			ctx.save();
+			ctx.lineCap = 'round';
+			ctx.strokeStyle = LEAD;
+			ctx.lineWidth = 2.8;
+			for (const x of [-20, 0, 20]) leg(ctx, x, 8, x, 40);
+			ctx.fillStyle = '#23272a';
+			ctx.strokeStyle = '#0b0c0d';
+			ctx.lineWidth = 1.2;
+			ctx.beginPath();
+			ctx.moveTo(-22, 8);
+			ctx.lineTo(-22, -8);
+			ctx.arc(0, -8, 22, Math.PI, 0, false);
+			ctx.lineTo(22, 8);
+			ctx.closePath();
+			ctx.fill();
+			ctx.stroke();
+			label(ctx, '2N3906', 0, -2, 7.5, '#cfd6db');
+			ctx.restore();
+		}
 	}
 ];

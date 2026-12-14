@@ -1,5 +1,13 @@
 import { loadLitz, type Display, type Litz, type Session } from '@litz-sim/litz';
 import { m } from '#lib/paraglide/messages.js';
+import {
+	runFidelityMonteCarlo,
+	runScopeFft,
+	runScopeMath,
+	type MonteCarloReport,
+	type ScopeFftReport,
+	type ScopeMathReport
+} from './wasmAbi';
 import type {
 	AssemblyReport,
 	BoardRuntimeInfo,
@@ -33,6 +41,7 @@ function runtimePromise(): Promise<Litz> {
 export class LitzBackend implements SimBackend {
 	readonly kind = 'litz-wasm';
 
+	#litz: Litz | null = null;
 	#session: Session | null = null;
 	#chipName = '';
 	#chipInfo: ChipInfo | null = null;
@@ -54,6 +63,7 @@ export class LitzBackend implements SimBackend {
 		}
 		const litz = await runtimePromise();
 		this.dispose();
+		this.#litz = litz;
 		this.#session = litz.createSession({
 			diagram: diagramJson,
 			app,
@@ -337,9 +347,33 @@ export class LitzBackend implements SimBackend {
 		return this.#session?.unbindVendorModel(target) ?? false;
 	}
 
+	scopeFft(probe: string, fftSize?: number, hannWindow?: boolean): ScopeFftReport | null {
+		if (!this.#litz || !this.#session) return null;
+		return runScopeFft(this.#litz, this.#session, { probe, fftSize, hannWindow });
+	}
+
+	scopeMath(
+		left: string,
+		op: 'add' | 'sub' | 'mul' | 'div' | 'abs',
+		right?: string
+	): ScopeMathReport | null {
+		if (!this.#litz || !this.#session) return null;
+		return runScopeMath(this.#litz, this.#session, { left, right, op });
+	}
+
+	fidelityMonteCarlo(
+		part: string,
+		pin: string,
+		opts?: { runs?: number; tolerancePct?: number; seed?: number; gaussian?: boolean }
+	): MonteCarloReport | null {
+		if (!this.#litz || !this.#session) return null;
+		return runFidelityMonteCarlo(this.#litz, this.#session, { part, pin, ...opts });
+	}
+
 	dispose(): void {
 		this.#session?.close();
 		this.#session = null;
+		this.#litz = null;
 		this.#chipName = '';
 		this.#chipInfo = null;
 		this.#displayCache.clear();

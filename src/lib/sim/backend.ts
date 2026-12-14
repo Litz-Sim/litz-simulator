@@ -1,3 +1,13 @@
+import type { MonteCarloReport, ScopeFftReport, ScopeMathReport } from './wasmAbi';
+
+export type {
+	MonteCarloReport,
+	ScopeFftBin,
+	ScopeFftReport,
+	ScopeMathReport,
+	ScopeMathStats
+} from './wasmAbi';
+
 /**
  * The simulation slot.
  *
@@ -221,6 +231,17 @@ export interface SimBackend {
 	): void;
 	/** Drop a part's vendor SPICE binding. */
 	unbindVendorModel(target: string): boolean;
+	scopeFft(probe: string, fftSize?: number, hannWindow?: boolean): ScopeFftReport | null;
+	scopeMath(
+		left: string,
+		op: 'add' | 'sub' | 'mul' | 'div' | 'abs',
+		right?: string
+	): ScopeMathReport | null;
+	fidelityMonteCarlo(
+		part: string,
+		pin: string,
+		opts?: { runs?: number; tolerancePct?: number; seed?: number; gaussian?: boolean }
+	): MonteCarloReport | null;
 	dispose(): void;
 }
 
@@ -381,6 +402,18 @@ export class NullBackend implements SimBackend {
 
 	unbindVendorModel(): boolean {
 		return false;
+	}
+
+	scopeFft(): ScopeFftReport | null {
+		return null;
+	}
+
+	scopeMath(): ScopeMathReport | null {
+		return null;
+	}
+
+	fidelityMonteCarlo(): MonteCarloReport | null {
+		return null;
 	}
 
 	dispose(): void {}

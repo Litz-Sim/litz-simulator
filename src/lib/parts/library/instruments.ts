@@ -123,5 +123,71 @@ export const INSTRUMENT_PARTS: PartDef[] = [
 		attrs: [{ name: 'mode', type: 'enum', values: ['voltage', 'current'], default: 'voltage' }],
 		artAttr: 'mode',
 		draw: (ctx, part) => drawMultimeter(ctx, part)
+	},
+	{
+		type: 'litz-pattern-generator',
+		name: 'Pattern generator',
+		category: 'Modules',
+		keywords: ['pattern', 'generator', 'bitstream', 'digital', 'stimulus'],
+		width: 110,
+		height: 82,
+		pins: [
+			{ name: 'OUT', label: 'bitstream output', x: -30, y: 40 },
+			{ name: 'GND', label: 'reference', x: 30, y: 40 }
+		],
+		attrs: [
+			{ name: 'pattern', type: 'string', default: '10101010' },
+			{ name: 'frequency', type: 'string', default: '1k' },
+			{ name: 'repeat', type: 'bool', default: true },
+			{ name: 'amplitude', type: 'string', default: '3.3' },
+			{ name: 'offset', type: 'string', default: '0' }
+		],
+		draw: (ctx, part) => {
+			const freq = String(part.attrs.frequency ?? '1k');
+			ctx.save();
+			ctx.lineCap = 'round';
+			const board = ctx.createLinearGradient(0, -34, 0, 24);
+			board.addColorStop(0, '#2b63a8');
+			board.addColorStop(1, '#173f72');
+			ctx.fillStyle = board;
+			ctx.strokeStyle = '#12325c';
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.roundRect(-46, -34, 92, 58, 4);
+			ctx.fill();
+			ctx.stroke();
+
+			ctx.strokeStyle = '#9aa2a9';
+			ctx.lineWidth = 2.8;
+			ctx.beginPath();
+			ctx.moveTo(-30, 24);
+			ctx.lineTo(-30, 40);
+			ctx.moveTo(30, 24);
+			ctx.lineTo(30, 40);
+			ctx.stroke();
+
+			ctx.fillStyle = '#10201a';
+			ctx.beginPath();
+			ctx.roundRect(-38, -28, 76, 26, 2);
+			ctx.fill();
+
+			ctx.strokeStyle = '#7ee2a8';
+			ctx.lineWidth = 1.8;
+			ctx.beginPath();
+			ctx.moveTo(-32, -8);
+			ctx.lineTo(-20, -8);
+			ctx.lineTo(-20, -22);
+			ctx.lineTo(-8, -22);
+			ctx.lineTo(-8, -8);
+			ctx.lineTo(4, -8);
+			ctx.lineTo(4, -22);
+			ctx.lineTo(16, -22);
+			ctx.lineTo(16, -8);
+			ctx.lineTo(32, -8);
+			ctx.stroke();
+
+			label(ctx, `PAT ${freq}`, 0, 12, 7, '#cfe0ff');
+			ctx.restore();
+		}
 	}
 ];

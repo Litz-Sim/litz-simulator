@@ -463,6 +463,71 @@ export const LOGIC_PARTS: PartDef[] = [
 		]
 	}),
 	logicPart({
+		type: 'litz-74hc74',
+		name: '74HC74',
+		label: '74HC74',
+		keywords: ['74hc74', 'flip-flop', 'd-type', 'latch', 'logic'],
+		bodyWidth: 112,
+		left: [
+			pin('1CLR'),
+			pin('1D'),
+			pin('1CLK'),
+			pin('1PRE'),
+			pin('1Q'),
+			pin('1QN'),
+			pin('GND')
+		],
+		right: [
+			pin('VCC'),
+			pin('2CLR'),
+			pin('2D'),
+			pin('2CLK'),
+			pin('2PRE'),
+			pin('2Q'),
+			pin('2QN')
+		]
+	}),
+	logicPart({
+		type: 'litz-74hc245',
+		name: '74HC245',
+		label: '74HC245',
+		keywords: ['74hc245', 'transceiver', 'bus', 'buffer', 'logic'],
+		bodyWidth: 112,
+		left: [
+			pin('DIR'),
+			pin('A0'),
+			pin('A1'),
+			pin('A2'),
+			pin('A3'),
+			pin('A4'),
+			pin('A5'),
+			pin('A6'),
+			pin('A7'),
+			pin('GND')
+		],
+		right: [
+			pin('VCC'),
+			pin('OE'),
+			pin('B0'),
+			pin('B1'),
+			pin('B2'),
+			pin('B3'),
+			pin('B4'),
+			pin('B5'),
+			pin('B6'),
+			pin('B7')
+		]
+	}),
+	logicPart({
+		type: 'litz-lm358',
+		name: 'LM358 dual op-amp',
+		label: 'LM358',
+		keywords: ['lm358', 'opamp', 'op-amp', 'amplifier', 'analog'],
+		bodyWidth: 100,
+		left: [pin('VOUTA'), pin('VINA-'), pin('VINA+'), pin('VSS')],
+		right: [pin('VDD'), pin('VOUTB'), pin('VINB-'), pin('VINB+')]
+	}),
+	logicPart({
 		type: 'litz-74hc238',
 		name: '74HC238',
 		label: '74HC238',

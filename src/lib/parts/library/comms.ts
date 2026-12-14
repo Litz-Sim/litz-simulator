@@ -604,5 +604,77 @@ export const COMMS_PARTS: PartDef[] = [
 		],
 		attrs: [{ name: 'size', type: 'string', default: '4MB' }],
 		draw: (ctx, _part, zoom) => drawSpiFlash(ctx, zoom)
+	},
+	{
+		type: 'litz-i2c-slave',
+		name: 'I2C slave',
+		category: 'Modules',
+		keywords: ['i2c', 'slave', 'peripheral', 'bus', 'register'],
+		width: 100,
+		height: 110,
+		pins: [
+			{ name: 'VCC', x: -48, y: -22 },
+			{ name: 'GND', x: -48, y: 22 },
+			{ name: 'SCL', label: 'I2C clock', x: 48, y: -22 },
+			{ name: 'SDA', label: 'I2C data', x: 48, y: 22 }
+		],
+		attrs: [{ name: 'regs', type: 'string', default: '' }],
+		draw: (ctx, _part, zoom) => {
+			ctx.save();
+			sideLegs(ctx, [-22, 22], -30, -48);
+			sideLegs(ctx, [-22, 22], 30, 48);
+			const body = ctx.createLinearGradient(0, -40, 0, 40);
+			body.addColorStop(0, '#2c5a8c');
+			body.addColorStop(1, '#173a5e');
+			ctx.fillStyle = body;
+			ctx.strokeStyle = '#0e2539';
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.roundRect(-30, -40, 60, 80, 4);
+			ctx.fill();
+			ctx.stroke();
+			if (zoom >= 0.7) {
+				label(ctx, 'I2C', 0, -6, 9, '#e0ecf8');
+				label(ctx, 'SLAVE', 0, 8, 7, '#a8c6e0');
+			}
+			ctx.restore();
+		}
+	},
+	{
+		type: 'litz-spi-slave',
+		name: 'SPI slave',
+		category: 'Modules',
+		keywords: ['spi', 'slave', 'peripheral', 'bus', 'register'],
+		width: 100,
+		height: 110,
+		pins: [
+			{ name: 'VCC', x: -48, y: -30 },
+			{ name: 'GND', x: -48, y: 0 },
+			{ name: 'CS', label: 'chip select, active low', x: -48, y: 30 },
+			{ name: 'SCK', label: 'SPI clock', x: 48, y: -30 },
+			{ name: 'MOSI', label: 'SPI data in', x: 48, y: 0 },
+			{ name: 'MISO', label: 'SPI data out', x: 48, y: 30 }
+		],
+		attrs: [{ name: 'regs', type: 'string', default: '' }],
+		draw: (ctx, _part, zoom) => {
+			ctx.save();
+			sideLegs(ctx, [-30, 0, 30], -30, -48);
+			sideLegs(ctx, [-30, 0, 30], 30, 48);
+			const body = ctx.createLinearGradient(0, -42, 0, 42);
+			body.addColorStop(0, '#2f6b5a');
+			body.addColorStop(1, '#183f34');
+			ctx.fillStyle = body;
+			ctx.strokeStyle = '#0f2b24';
+			ctx.lineWidth = 1.4;
+			ctx.beginPath();
+			ctx.roundRect(-30, -42, 60, 84, 4);
+			ctx.fill();
+			ctx.stroke();
+			if (zoom >= 0.7) {
+				label(ctx, 'SPI', 0, -6, 9, '#e0f4ee');
+				label(ctx, 'SLAVE', 0, 8, 7, '#a8dccb');
+			}
+			ctx.restore();
+		}
 	}
 ];
